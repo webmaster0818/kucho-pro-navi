@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/company/aircon-frontier" },
 };
 
-const UPDATED = "2026年11月19日";
+const UPDATED = "2026年12月2日";
 
 const toc = [
   { id: "summary", label: "エアコンフロンティアとは" },
@@ -110,7 +110,7 @@ const articleJsonLd = {
   headline:
     "エアコンフロンティアの口コミ・評判は？業務用エアコンの料金・対応エリアを解説【2026年10月】",
   datePublished: "2026-06-10",
-  dateModified: "2026-11-19",
+  dateModified: "2026-12-02",
   author: { "@type": "Organization", name: "空調プロナビ編集部" },
   publisher: { "@type": "Organization", name: "空調プロナビ" },
 };
@@ -152,7 +152,7 @@ export default function Page() {
           <div className="mt-4 flex items-center gap-3 text-sm text-slate-500">
             <span>空調プロナビ編集部</span>
             <span className="text-slate-300">|</span>
-            <time dateTime="2026-11-19">最終更新：{UPDATED}</time>
+            <time dateTime="2026-12-02">最終更新：{UPDATED}</time>
           </div>
         </header>
 
@@ -173,11 +173,13 @@ export default function Page() {
         <div className="max-w-3xl mx-auto px-5 pt-8">
           <p className="text-[1.05rem] leading-8 text-slate-700">
             <strong className="font-semibold text-slate-900">エアコンフロンティア</strong>
-            は、横浜市中区のアトム冷熱工業株式会社（1946年（昭和21年）2月創業・特定建設業許可 第64687号）が2014年（平成26年）に立ち上げた、業務用エアコンの販売と取り付け工事のECサイトです。
+            は、横浜市中区のアトム冷熱工業株式会社（1946年（昭和21年）2月創業・特定建設業許可 第64687号）が2014年（平成26年）に立ち上げた、業務用エアコンの販売と取り付け工事のECサイトです。公式サイトは
+            <a href="https://aircon-f.co.jp/" target="_blank" rel="nofollow noopener" className="text-teal-700 underline underline-offset-2">aircon-f.co.jp</a>
+            で、工事は全国に対応しています。
             公式サイトの会社概要では、運営会社の事業内容を冷暖房機・空調機器・冷凍冷蔵装置の卸小売・販売・設計施工・保守メンテナンスとしており、問い合わせは0120-620-500（平日9:00〜17:30）で受け付けています。
             出典：
             <a href="https://aircon-f.co.jp/company.php" target="_blank" rel="nofollow noopener" className="text-teal-700 underline underline-offset-2">エアコンフロンティア「会社概要」</a>
-            （2026年11月19日確認）
+            （2026年12月2日確認）
           </p>
           <p className="mt-4 text-[1.05rem] leading-8 text-slate-700">
             本記事では、エアコンフロンティアについて、実際に公開されている利用者の口コミ、料金やリースの仕組み、対応エリア、メリット・デメリットを、評価されている点と注意点の両面から中立的にまとめています。
@@ -191,7 +193,7 @@ export default function Page() {
         {/* 即答 */}
         <div className="max-w-3xl mx-auto px-5 pt-8">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <p className="font-bold text-slate-900 mb-3">エアコンフロンティアとは（2026年10月27日確認）</p>
+            <p className="font-bold text-slate-900 mb-3">エアコンフロンティアとは（2026年12月2日確認）</p>
             <ul className="space-y-3 text-[0.95rem] leading-7 text-slate-700 list-disc pl-5">
               <li>
                 横浜市のアトム冷熱工業株式会社（創業1946年・特定建設業許可 第64687号）が運営する、業務用エアコンの機器販売と取り付け工事の専門サイトです。公式サイトによると2014年に開設されました。
@@ -204,7 +206,7 @@ export default function Page() {
               </li>
             </ul>
             <p className="mt-3 text-xs text-slate-400">
-              出典：<a href="https://aircon-f.co.jp/" target="_blank" rel="nofollow noopener" className="underline">エアコンフロンティア公式サイト</a>、<a href="https://aircon-f.co.jp/deals/lease.php" target="_blank" rel="nofollow noopener" className="underline">リースのご案内</a>（2026年10月27日確認）
+              出典：<a href="https://aircon-f.co.jp/" target="_blank" rel="nofollow noopener" className="underline">エアコンフロンティア公式サイト</a>、<a href="https://aircon-f.co.jp/deals/lease.php" target="_blank" rel="nofollow noopener" className="underline">リースのご案内</a>（2026年12月2日確認）
             </p>
           </div>
         </div>
