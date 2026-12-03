@@ -107,16 +107,8 @@ export default function HorsepowerGuidePage() {
           業務用エアコンの馬力・kW換算早見表（1馬力≒2.8kW）と選び方
         </h1>
         <p className="text-gray-600 mb-8 leading-relaxed">
-          <strong>業務用エアコンの馬力は「1馬力≒冷房能力2.8kW」で換算します</strong>（ダイキン公式の換算値）。<strong>10馬力は28.0kW</strong>（P280形）、6馬力は16.0kW（P160形）、5馬力は14.0kWです（P140形＝14.0kWは、ダイキン公式の表では「4馬力相当」と表記）。反対に<strong>10kWは約3.6馬力</strong>で、機種クラスでは4馬力（P112形・11.2kW）が目安です。4.5kWは約1.6馬力で1.8馬力（P45形）、20kWは約7.1馬力で8馬力（P224形・22.4kW）が目安です。すぐ下の早見表は、ダイキン公式の馬力とP形の対応にもとづいています。kW→馬力の換算表の各行から、kW別・馬力別の詳しいページへ進めます。換算したうえで、床面積・用途に応じた選び方をご確認ください。
+          <strong>業務用エアコンの馬力早見表：1.5馬力＝4.0kW（P40形）、2馬力＝5.0kW（P50形）、2.5馬力＝6.3kW（P63形）、3馬力＝8.0kW（P80形）、4馬力＝11.2kW（P112形）、6馬力＝16.0kW（P160形）、8馬力＝22.4kW（P224形）、10馬力＝28.0kW（P280形）</strong>です（ダイキン公式の表。2026年12月3日確認）。P140形（14.0kW）は、同じ表では「4馬力相当」と表記されています。1馬力≒2.8kWで換算すると5馬力です。kWから馬力を求めるときは2.8で割り、<strong>10kWは約3.6馬力</strong>で、機種クラスでは4馬力（P112形・11.2kW）が目安です。4.5kWは約1.6馬力で1.8馬力（P45形）、20kWは約7.1馬力で8馬力（P224形・22.4kW）が目安です。床面積の目安を含む早見表はすぐ下、kW→馬力の換算表はその先にあり、各行から馬力別・kW別の詳しいページへ進めます。
         </p>
-        <div id="mikata" className="mb-8 rounded-lg border border-[#1E40AF]/30 bg-blue-50 p-4 text-sm text-gray-700 leading-relaxed">
-          <p className="font-bold text-gray-900 mb-1">カタログ・見積書での馬力の見方</p>
-          <p>
-            業務用エアコンの容量は「P80形」のような<strong>形式（P形）</strong>で表され、Pの後の数字は冷房能力（kW）の10倍です。ダイキン公式「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/28" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの選び方</a>」は「エアコン容量を示す数値は冷房最大能力です。（例：P40形は4.0kW）」としています。
-            たとえばP80形は8.0kWで3馬力相当、P160形は16.0kWで6馬力相当、P280形は28.0kWで10馬力相当です。馬力が書かれていない見積書では、P形の数字を10で割ってkWを出し、2.8で割ると馬力のおおよその値になります（1馬力≒2.8kWは同社「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/49" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの設置費用</a>」。いずれも2026年11月15日確認）。
-          </p>
-        </div>
-
         {/* 馬力→kW 早見表（冒頭の即答） */}
         <section id="quick" className="mb-10">
           <h2 className="text-xl font-bold text-gray-800 mb-4">馬力→kW 換算早見表（ダイキン公式のP形対応）</h2>
@@ -145,9 +137,17 @@ export default function HorsepowerGuidePage() {
             </table>
           </div>
           <p className="text-xs text-gray-500 mt-3 leading-relaxed">
-            出典：ダイキン公式「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/28" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの選び方</a>」の形式（P形）と馬力の対応・用途別の床面積の目安（一般事務所＝算出基準冷房負荷105〜230W/㎡）、1馬力≒2.8kWは「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/49" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの設置費用</a>」（article/28 は2026年11月1日、article/49 は2026年10月28日確認）。冷房能力はP形の数字÷10（例：P40形＝4.0kW）です。P140形の馬力は同ページの表の表記（4馬力相当）のとおりです。1馬力≒2.8kWで換算すると、14.0kWは5.0馬力です。床面積は目安で、建物・用途・発熱量により負荷が変わります。
+            出典：ダイキン公式「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/28" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの選び方</a>」の形式（P形）と馬力の対応・用途別の床面積の目安（一般事務所＝算出基準冷房負荷105〜230W/㎡）、1馬力≒2.8kWは「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/49" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの設置費用</a>」（いずれも2026年12月3日確認）。冷房能力はP形の数字÷10（例：P40形＝4.0kW）です。P140形の馬力は同ページの表の表記（4馬力相当）のとおりです。1馬力≒2.8kWで換算すると、14.0kWは5.0馬力です。床面積は目安で、建物・用途・発熱量により負荷が変わります。
           </p>
         </section>
+
+        <div id="mikata" className="mb-8 rounded-lg border border-[#1E40AF]/30 bg-blue-50 p-4 text-sm text-gray-700 leading-relaxed">
+          <p className="font-bold text-gray-900 mb-1">カタログ・見積書での馬力の見方</p>
+          <p>
+            業務用エアコンの容量は「P80形」のような<strong>形式（P形）</strong>で表され、Pの後の数字は冷房能力（kW）の10倍です。ダイキン公式「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/28" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの選び方</a>」は「エアコン容量を示す数値は冷房最大能力です。（例：P40形は4.0kW）」としています。
+            たとえばP80形は8.0kWで3馬力相当、P160形は16.0kWで6馬力相当、P280形は28.0kWで10馬力相当です。馬力が書かれていない見積書では、P形の数字を10で割ってkWを出し、2.8で割ると馬力のおおよその値になります（1馬力≒2.8kWは同社「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/49" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの設置費用</a>」。いずれも2026年12月3日確認）。
+          </p>
+        </div>
 
         {/* 馬力クラス別ページへの導線 */}
         <section className="mb-10">
