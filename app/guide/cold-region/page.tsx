@@ -88,6 +88,22 @@ const series = [
   },
 ];
 
+const sugoZuba: [string, string, string][] = [
+  ["容量", "P80〜P160形", "P80〜P160形（P160形はHシリーズのみ）"],
+  ["暖房できる外気温", "−25℃まで（湿球温度）", "−25℃まで（DH・H共通）"],
+  ["霜取り中の暖房", "公式ページに記載なし", "DHシリーズは途切れない（外気温−10℃まで）"],
+  [
+    "連続暖房",
+    "最大6時間（外気温−20℃・室温20℃、S-ラウンドフロー〈センシング〉接続時）",
+    "Hシリーズは最大10時間（外気温−15℃の同社試験室での最大運転時間）。DHシリーズは24時間の連続暖房運転を確認（外気温−10℃まで）",
+  ],
+  [
+    "吹き出し温度・能力",
+    "最高60℃、立ち上がり5分で50℃（外気温2℃・室内温度20℃などの条件つき）",
+    "外気温−15℃でも定格能力同等（ピーク時）をキープ",
+  ],
+];
+
 const compareRows = [
   ["ダイキン スゴ暖ZEAS", "P80〜P160形", "−25℃（湿球）", "最大6時間（外気温−20℃）"],
   ["三菱電機 ズバ暖スリム", "P80〜P160形", "−25℃", "Hシリーズ最大10時間（外気温−15℃）／DHシリーズは霜取り中も暖房（−10℃まで）"],
@@ -136,17 +152,46 @@ export default function ColdRegionPage() {
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
           寒冷地向け業務用エアコン5社比較｜暖房できる外気温と霜取り中の暖房
         </h1>
-        <UpdatedNote />
+        <UpdatedNote checked="2026-12-04" label="スゴ暖・ズバ暖のメーカー公式ページ" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">
-            寒冷地向けの業務用エアコンは、ダイキン「スゴ暖ZEAS」、三菱電機「ズバ暖スリム」、日立「寒さ知らず」、パナソニック「フル暖 XEPHY」、三菱重工「暖ガンハイパーインバータ」の5シリーズを各社が公式に掲載しています。5シリーズとも外気温−25℃まで暖房運転できると案内されており、違いが出るのは「霜取り中も暖房を続けられるか」「連続して暖房できる時間」「凍結対策が標準かオプションか」です。並びはメーカー名の順で、順位ではありません。
-          </p>
-          <p className="text-gray-800 leading-relaxed mt-3">
             <strong>スゴ暖とズバ暖の違い：</strong>
             ダイキン「スゴ暖ZEAS」と三菱電機「ズバ暖スリム」は、どちらも外気温−25℃まで暖房運転に対応しています（スゴ暖ZEASは湿球温度の表記）。
-            スゴ暖ZEASは、最大6時間の連続暖房運転（外気温度−20℃・室温20℃・S-ラウンドフロー〈センシング〉タイプ室内機接続時）と、最高60℃・立ち上がり5分で50℃の高温風を案内しています。
-            ズバ暖スリムは、外気温−15℃でも定格能力同等（ピーク時）をキープし、DHシリーズは霜取り中も暖房が途切れない仕組み（外気温−10℃まで）、Hシリーズは最大10時間の連続暖房（外気温−15℃の同社試験室での最大運転時間）を案内しています。
-            測定条件が違うため、連続運転の時間どうしを単純に比べることはできません（両社の公式ページ、2026年11月13日確認）。
+            違いは霜取りと連続暖房の案内です。
+            <strong>
+              霜取り中も暖房を続ける方式を案内しているのはズバ暖スリムのDHシリーズ（外気温−10℃まで）
+            </strong>
+            で、スゴ暖ZEASは最大6時間、ズバ暖スリムのHシリーズは最大10時間の連続暖房を案内しています。
+          </p>
+          <div className="overflow-x-auto mt-4">
+            <table className="w-full text-sm bg-white border border-blue-200">
+              <thead className="bg-blue-100 text-gray-900">
+                <tr>
+                  {["比べる点", "ダイキン スゴ暖ZEAS", "三菱電機 ズバ暖スリム"].map((h) => (
+                    <th key={h} className="px-3 py-2 text-left font-bold">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sugoZuba.map(([k, s, z]) => (
+                  <tr key={k} className="border-t border-blue-100 align-top">
+                    <th scope="row" className="px-3 py-2 text-left font-bold text-gray-800 whitespace-nowrap">{k}</th>
+                    <td className="px-3 py-2 text-gray-700">{s}</td>
+                    <td className="px-3 py-2 text-gray-700">{z}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-700 leading-relaxed mt-3">
+            測定条件が違うため、連続運転の時間どうしを単純に比べることはできません（
+            <a href="https://www.ac.daikin.co.jp/shopoffice/products/sugodanzeas" target="_blank" rel="noopener noreferrer" className="text-[#1E40AF] underline">ダイキン公式</a>
+            ・
+            <a href="https://www.mitsubishielectric.co.jp/ldm/slim/outdoorunit/zuba/" target="_blank" rel="noopener noreferrer" className="text-[#1E40AF] underline">三菱電機公式</a>
+            、2026年12月4日確認）。
+          </p>
+          <p className="text-gray-800 leading-relaxed mt-4">
+            寒冷地向けの業務用エアコンは、ダイキン「スゴ暖ZEAS」、三菱電機「ズバ暖スリム」、日立「寒さ知らず」、パナソニック「フル暖 XEPHY」、三菱重工「暖ガンハイパーインバータ」の5シリーズを各社が公式に掲載しています。5シリーズとも外気温−25℃まで暖房運転できると案内されており、違いが出るのは「霜取り中も暖房を続けられるか」「連続して暖房できる時間」「凍結対策が標準かオプションか」です。並びはメーカー名の順で、順位ではありません。
           </p>
         </div>
 
