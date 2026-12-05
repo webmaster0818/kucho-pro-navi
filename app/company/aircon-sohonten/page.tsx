@@ -164,13 +164,13 @@ export default function Page() {
                 施工は東京・神奈川・埼玉・千葉の1都3県で、機器販売のみは全国に対応しています。メーカー保証1年に加えて、独自の3年工事保証が無料で付きます。公式サイトでは施工実績を「50,000件以上」としています。
               </li>
               <li>
-                名前の似た「エアコン総本舗」は、株式会社フジテック（東京都品川区東五反田）が運営する別の会社です。詳しくは
+                名前の似た「エアコン総本舗」は、株式会社フジテック（東京都千代田区一番町）が運営する別の会社です。詳しくは
                 <Link href="/company/aircon-sohonpo/" className="text-teal-700 underline underline-offset-4">エアコン総本舗の会社ページ</Link>
                 をご覧ください。
               </li>
             </ul>
             <p className="mt-3 text-xs text-slate-400">
-              出典：<a href="https://www.1981airconsohonten.jp/" target="_blank" rel="nofollow noopener" className="underline">エアコン総本店公式サイト</a>、<a href="https://www.1981airconsohonten.jp/law/" target="_blank" rel="nofollow noopener" className="underline">同 特定商取引表記</a>、<a href="https://ac.fj-tec.co.jp/law/" target="_blank" rel="nofollow noopener" className="underline">エアコン総本舗 特定商取引法に基づく表記</a>（2026年10月27日確認）
+              出典：<a href="https://www.1981airconsohonten.jp/" target="_blank" rel="nofollow noopener" className="underline">エアコン総本店公式サイト</a>、<a href="https://www.1981airconsohonten.jp/law/" target="_blank" rel="nofollow noopener" className="underline">同 特定商取引表記</a>、<a href="https://ac.fj-tec.co.jp/law/" target="_blank" rel="nofollow noopener" className="underline">エアコン総本舗 特定商取引法に基づく表記</a>（2026年10月27日確認。エアコン総本舗の所在地は2026年12月5日に再確認）
             </p>
           </div>
         </div>

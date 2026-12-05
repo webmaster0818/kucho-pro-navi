@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/company/aircon-sohonpo" },
 };
 
-const UPDATED = "2026年10月27日";
+const UPDATED = "2026年12月5日";
 
 const toc = [
   { id: "summary", label: "エアコン総本舗とは" },
@@ -87,7 +87,7 @@ const faqs = [
   },
   {
     q: "運営会社はどこですか？",
-    a: "エアコン総本舗は、東京都品川区に本社を置く株式会社フジテック（2004年設立）が運営する業務用エアコンの専門店です。首都圏に複数の実店舗を構え、ネット完結型でありながら現地調査や自社の工事体制を重視しています。",
+    a: "エアコン総本舗は、東京都千代田区に本社を置く株式会社フジテック（2004年設立）が運営する業務用エアコンの専門店です。首都圏に複数の実店舗を構え、ネット完結型でありながら現地調査や自社の工事体制を重視しています。",
   },
 ];
 
@@ -97,7 +97,7 @@ const articleJsonLd = {
   headline:
     "エアコン総本舗の口コミ・評判は？業務用エアコンの料金・対応エリアを解説【2026年10月】",
   datePublished: "2026-06-10",
-  dateModified: "2026-10-27",
+  dateModified: "2026-12-05",
   author: { "@type": "Organization", name: "空調プロナビ編集部" },
   publisher: { "@type": "Organization", name: "空調プロナビ" },
 };
@@ -139,7 +139,7 @@ export default function Page() {
           <div className="mt-4 flex items-center gap-3 text-sm text-slate-500">
             <span>空調プロナビ編集部</span>
             <span className="text-slate-300">|</span>
-            <time dateTime="2026-10-27">最終更新：{UPDATED}</time>
+            <time dateTime="2026-12-05">最終更新：{UPDATED}</time>
           </div>
         </header>
 
@@ -159,10 +159,9 @@ export default function Page() {
         {/* Lead */}
         <div className="max-w-3xl mx-auto px-5 pt-8">
           <p className="text-[1.05rem] leading-8 text-slate-700">
-            業務用エアコンの入れ替えでは、費用の抑制と工事品質の確保を両立させることが重要です。
-            本記事では、業務用エアコンの販売・設置を手がける
-            <strong className="font-semibold text-slate-900">エアコン総本舗</strong>
-            （運営：株式会社フジテック）について、実際に公開されている利用者の口コミ、料金、対応エリア、メリット・デメリットを、評価されている点と注意点の両面から中立的にまとめています。
+            <strong className="font-semibold text-slate-900">エアコン総本舗は、株式会社フジテック（東京都千代田区一番町・2004年設立）が運営する業務用・家庭用エアコンの販売と取り付け工事の専門店です。</strong>
+            公式サイトでは、工事エリアを東京・神奈川・埼玉・千葉・群馬・静岡・山梨ほかとし、年間6,000件以上・累計63,000件超の施工実績を掲げています（公式サイト・会社概要、2026年12月5日確認）。
+            本記事では、エアコン総本舗について、実際に公開されている利用者の口コミ、料金、対応エリア、メリット・デメリットを、評価されている点と注意点の両面から中立的にまとめています。
           </p>
           <p className="mt-4 text-sm leading-7 text-slate-500">
             ※本記事の口コミは、各掲載サイトで公開されている内容を、出典ページを明記したうえで原文のまま引用したものです。料金や対応内容は時期・地域・契約条件により変わるため、最新の情報は公式サイトや無料見積もりでご確認ください（口コミの出典確認日：2026年10月21日）。
@@ -173,10 +172,10 @@ export default function Page() {
         {/* 即答 */}
         <div className="max-w-3xl mx-auto px-5 pt-8">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <p className="font-bold text-slate-900 mb-3">エアコン総本舗とは・エアコン総本店との違い（2026年10月27日確認）</p>
+            <p className="font-bold text-slate-900 mb-3">エアコン総本舗とは・エアコン総本店との違い（2026年12月5日確認）</p>
             <ul className="space-y-3 text-[0.95rem] leading-7 text-slate-700 list-disc pl-5">
               <li>
-                エアコン総本舗は、株式会社フジテック（東京都品川区東五反田）が運営する業務用・家庭用エアコンの販売と取り付け工事の専門店です。公式サイトは <a href="https://ac.fj-tec.co.jp/" target="_blank" rel="nofollow noopener" className="text-teal-700 underline underline-offset-4">ac.fj-tec.co.jp</a>、電話は0120-366-244です。
+                エアコン総本舗は、株式会社フジテック（東京都千代田区一番町）が運営する業務用・家庭用エアコンの販売と取り付け工事の専門店です。公式サイトは <a href="https://ac.fj-tec.co.jp/" target="_blank" rel="nofollow noopener" className="text-teal-700 underline underline-offset-4">ac.fj-tec.co.jp</a>、電話は0120-366-244です。
               </li>
               <li>
                 公式サイトの工事エリアは東京・神奈川・埼玉・千葉・群馬・静岡・山梨ほかです。他社で購入した商品や持ち込み品の取り付け、工事のみの依頼、エアコンの修理は受け付けていません。
@@ -188,7 +187,7 @@ export default function Page() {
               </li>
             </ul>
             <p className="mt-3 text-xs text-slate-400">
-              出典：<a href="https://ac.fj-tec.co.jp/" target="_blank" rel="nofollow noopener" className="underline">エアコン総本舗公式サイト</a>、<a href="https://ac.fj-tec.co.jp/law/" target="_blank" rel="nofollow noopener" className="underline">同 特定商取引法に基づく表記</a>、<a href="https://www.1981airconsohonten.jp/law/" target="_blank" rel="nofollow noopener" className="underline">エアコン総本店 特定商取引表記</a>（2026年10月27日確認）
+              出典：<a href="https://ac.fj-tec.co.jp/" target="_blank" rel="nofollow noopener" className="underline">エアコン総本舗公式サイト</a>、<a href="https://ac.fj-tec.co.jp/law/" target="_blank" rel="nofollow noopener" className="underline">同 特定商取引法に基づく表記</a>、<a href="https://ac.fj-tec.co.jp/%e4%bc%9a%e7%a4%be%e6%a6%82%e8%a6%81/" target="_blank" rel="nofollow noopener" className="underline">同 会社概要</a>、<a href="https://www.1981airconsohonten.jp/law/" target="_blank" rel="nofollow noopener" className="underline">エアコン総本店 特定商取引表記</a>（エアコン総本舗は2026年12月5日、エアコン総本店は2026年10月27日確認）
             </p>
           </div>
         </div>
@@ -229,7 +228,7 @@ export default function Page() {
             <p className="leading-8 text-slate-700">
               エアコン総本舗は、飲食店・オフィス・クリニック・店舗など、事業者向けの
               <strong className="font-semibold">業務用エアコン</strong>
-              の販売と設置・入替工事をワンストップで手がける専門店です。運営は、東京都品川区に本社を構える株式会社フジテックです。2004年の創業以来、首都圏を中心に数多くの業務用・ハウジングエアコンの工事を手がけ、年間6,000件以上、累計63,000件を超える施工実績を積み重ねています。
+              の販売と設置・入替工事をワンストップで手がける専門店です。運営は、東京都千代田区に本社を構える株式会社フジテックです。2004年の創業以来、首都圏を中心に数多くの業務用・ハウジングエアコンの工事を手がけ、年間6,000件以上、累計63,000件を超える施工実績を積み重ねています。
             </p>
             <p className="mt-4 leading-8 text-slate-700">
               ダイキン・パナソニック・三菱電機・三菱重工・日立・東芝（日本キヤリア）など主要メーカーの機種を幅広く扱い、市場調査と格安仕入れによる価格設定を掲げているのが特徴です。ネット完結型でありながら、首都圏に複数の実店舗を構え、現地調査や自社の工事体制を重視しています。
@@ -247,7 +246,7 @@ export default function Page() {
                   {[
                     ["サービス名", "エアコン総本舗（業務用エアコン専門店）"],
                     ["運営会社", "株式会社フジテック"],
-                    ["本社所在地", "東京都品川区東五反田4-7-26 塚本ビル1F"],
+                    ["本社所在地", "東京都千代田区一番町4-25 相模屋第五ビル7階"],
                     ["設立", "2004年1月（創業2004年）"],
                     ["対応エリア", "東京・神奈川・埼玉・千葉・群馬・静岡・山梨 ほか（随時拡大中）"],
                     ["取扱メーカー", "ダイキン／パナソニック／三菱電機／三菱重工／日立／東芝（日本キヤリア） ほか"],
