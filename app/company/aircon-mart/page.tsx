@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/company/aircon-mart" },
 };
 
-const UPDATED = "2026年10月21日";
+const UPDATED = "2026年12月7日";
 
 const toc = [
   { id: "summary", label: "エアコンマートとは" },
@@ -92,7 +92,7 @@ const articleJsonLd = {
   "@type": "Article",
   headline: "エアコンマートの口コミ・評判は？料金・対応エリアを調査",
   datePublished: "2026-06-10",
-  dateModified: "2026-10-21",
+  dateModified: "2026-12-07",
   author: { "@type": "Organization", name: "空調プロナビ編集部" },
   publisher: { "@type": "Organization", name: "空調プロナビ" },
 };
@@ -143,7 +143,7 @@ export default function Page() {
           <div className="mt-4 flex items-center gap-3 text-sm text-slate-500">
             <span>空調プロナビ編集部</span>
             <span className="text-slate-300">|</span>
-            <time dateTime="2026-10-21">最終更新：{UPDATED}</time>
+            <time dateTime="2026-12-07">最終更新：{UPDATED}</time>
           </div>
         </header>
 
@@ -216,6 +216,8 @@ export default function Page() {
                 <tbody>
                   {[
                     ["サービス名", "エアコンマート（業務用エアコン通販＋工事）"],
+                    ["運営会社", "株式会社日昌設備工業"],
+                    ["本社所在地", "大阪府松原市阿保2丁目122-4 日昌ビル2F（大阪店）"],
                     ["公式サイト", "https://aircon-mart.com/"],
                     ["拠点", "大阪に実店舗／東京・神奈川に拠点"],
                     ["取り扱い", "新品＋中古（整備済み・1年保証あり）の業務用エアコン"],
@@ -238,7 +240,9 @@ export default function Page() {
               <a href="https://aircon-mart.com/" target="_blank" rel="nofollow noopener" className="underline">トップページ</a>
               ・
               <a href="https://aircon-mart.com/guide/" target="_blank" rel="nofollow noopener" className="underline">ご利用ガイド（中古1年保証）</a>
-              、2026-10-21確認）。運営会社の正式名称は公式の会社概要でご確認ください。実績は公称値で、内容は変更される場合があります。
+              、2026-10-21確認）、
+              <a href="https://aircon-mart.com/profile/" target="_blank" rel="nofollow noopener" className="underline">会社案内</a>
+              （運営会社・本社所在地、2026-12-07確認）。実績は公称値で、内容は変更される場合があります。
             </p>
           </section>
 
