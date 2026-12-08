@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
-const CHECKED = "2026-11-18";
+const CHECKED = "2026-12-08";
 const SRC_LABEL = "国税庁・e-Gov法令検索ほか";
 
 const TITLE = "業務用エアコンの耐用年数は6年・13年・15年｜器具備品と建物附属設備の分かれ目（22kW）";
@@ -54,6 +54,8 @@ const faqs = [
 const sources = [
   { label: "国税庁 確定申告書等作成コーナー よくある質問「耐用年数（器具・備品）（その1）」", url: "https://www.keisan.nta.go.jp/r5yokuaru/aoiroshinkoku/hitsuyokeihi/genkashokyakuhi/taiyonensukigu1.html" },
   { label: "国税庁 確定申告書等作成コーナー よくある質問「耐用年数表」", url: "https://www.keisan.nta.go.jp/r5yokuaru/aoiroshinkoku/hitsuyokeihi/genkashokyakuhi/taiyonensuhyo.html" },
+  { label: "国税庁 減価償却資産の償却率等表（PDF）", url: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/pdf/2100_02.pdf" },
+  { label: "国税庁 タックスアンサー No.2100 減価償却のあらまし", url: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm" },
   { label: "e-Gov法令検索 減価償却資産の耐用年数等に関する省令（別表第一 建物附属設備）", url: "https://laws.e-gov.go.jp/law/340M50000040015" },
   { label: "国税庁 耐用年数の適用等に関する取扱通達 第2章第2節（2-2-4 冷房、暖房、通風又はボイラー設備）", url: `${NTA_TSU}02_02.htm` },
   { label: "国税庁 耐用年数の適用等に関する取扱通達 第2章第7節（2-7-4 冷房用又は暖房用機器）", url: `${NTA_TSU}02_07.htm` },
@@ -74,6 +76,10 @@ export default function UsefulLifePage() {
           <p className="text-gray-800 leading-relaxed">
             業務用エアコンの法定耐用年数は、税法上の区分によって6年・13年・15年に分かれます。器具及び備品の「冷房用・暖房用機器」に当たる場合は6年、建物附属設備の「冷暖房設備」に当たる場合は、冷凍機の出力が22kW以下なら13年、それを超えると15年です。
             国税庁の通達では、パッケージドタイプのエアーコンディショナーでも、ダクトを通じて相当広範囲にわたって冷房するものは建物附属設備に当たるとしています。22kWは冷房能力ではなく、冷凍機に直結する電動機の出力です。
+          </p>
+          <p className="text-gray-800 leading-relaxed mt-3">
+            減価償却の定額法の償却率（平成19年4月1日以後に取得したもの）は、耐用年数6年で0.167、13年で0.077、15年で0.067です（国税庁「減価償却資産の償却率等表」）。
+            国税庁のタックスアンサー No.2100（所得税）では、平成28年4月1日以後に取得した建物附属設備の償却方法は定額法としています（いずれも2026年12月8日確認）。
           </p>
         </div>
 
