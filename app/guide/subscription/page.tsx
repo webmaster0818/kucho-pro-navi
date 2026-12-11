@@ -5,8 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
-const CHECKED = "2026-11-20";
-const SRC_LABEL = "ダイキン工業の公式ページ（ZEAS Connect）";
+const CHECKED = "2026-12-11";
+const SRC_LABEL = "ダイキン工業の公式ページ（ZEAS Connect・リース・サブスク）";
 
 const TITLE = "業務用エアコンのサブスク｜ダイキン ZEAS Connect の月額に含まれるもの・リースとの違い・中途解約";
 const DESC =
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 const ZC_TOP = "https://www.ac.daikin.co.jp/shopoffice/zeas_connect";
 const ZC_FAQ = "https://www.ac.daikin.co.jp/shopoffice/zeas_connect/faq";
 const ZC_PLAN = "https://www.ac.daikin.co.jp/shopoffice/zeas_connect/modal/plan";
+const DK_LEASE = "https://www.ac.daikin.co.jp/customercenter/lease";
 
 const includeRows = [
   ["エアコン機器本体＋設置工事費", "含まれる。本体は「標準タイプ」「省エネタイプ」「寒冷地向けタイプ」の3種類から選ぶ"],
@@ -65,6 +66,7 @@ const sources = [
   { label: "ダイキン工業 業務用エアコンのサブスクリプション ZEAS Connect", url: ZC_TOP },
   { label: "ダイキン工業 ZEAS Connect よくあるご質問", url: ZC_FAQ },
   { label: "ダイキン工業 ZEAS Connect 基本プラン", url: ZC_PLAN },
+  { label: "ダイキン工業 ダイキンのリース・サブスク（リース・サブスクメニュー例）", url: DK_LEASE },
 ];
 
 export default function SubscriptionPage() {
@@ -79,8 +81,8 @@ export default function SubscriptionPage() {
         <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">
-            業務用エアコンのサブスク（定額利用サービス）は、機器を購入せず、本体・設置工事費・修理の保証などを月額で利用する契約です。ダイキン工業は「ZEAS Connect」の名称で提供しており、契約は提携ファイナンス会社（三井住友ファイナンス&リース株式会社・SMFLレンタル株式会社）と結びます。
-            契約期間は3〜7年（8〜10年は個別相談）で、所定の解約金と事務手数料を払えば中途解約もできます。この点が、原則として中途解約できないリースとの大きな違いです。一方で、撤去・返還の費用は含まれず、フロン排出抑制法の管理者としての義務は利用者に残ります。
+            ZEAS Connect は、ダイキン工業の業務用エアコンのサブスクリプション（定額利用サービス）です。機器を購入せず、エアコン本体と設置工事費、無償修理サービス（提携ファイナンス会社の「安心保証」）、空調管理サポートを月額料金で利用します。契約は提携ファイナンス会社（三井住友ファイナンス&リース株式会社・SMFLレンタル株式会社）と結び、契約期間は3〜7年（8〜10年は個別相談）、所定の解約金と事務手数料（月額3か月相当）を払えば途中解約もできます。
+            ダイキンのリースとの違いは、途中解約と満了後の扱いです。ダイキンは ZEAS Connect のほかに、空調機全般が対象の通常リース「ビジネスリース」（契約期間4〜9年・故障時の修理は有償）と、修理保証付きの「安心保証リース」（4〜10年・修理は無償）を用意しており、この2つは途中解約ができず、満了後は再リースか機器の返却です。ZEAS Connect は満了後に継続する場合、改めて契約して最新機種に入れ替えます。撤去・返還の費用は含まれず、フロン排出抑制法の管理者としての義務は利用者に残ります。
           </p>
         </div>
 
@@ -88,14 +90,14 @@ export default function SubscriptionPage() {
           caption="ZEAS Connect の月額に含まれるもの・含まれないもの"
           head={["項目", "ダイキン公式の記載（要旨）"]}
           rows={includeRows}
-          note="ダイキン公式の ZEAS Connect トップページ・基本プラン・よくあるご質問の記載を、当サイトが項目ごとに整理しました。月額料金は機種と現地の据付状況で異なり、契約には提携ファイナンス会社の事前審査が必要です。2026年11月20日確認。"
+          note="ダイキン公式の ZEAS Connect トップページ・基本プラン・よくあるご質問の記載を、当サイトが項目ごとに整理しました。月額料金は機種と現地の据付状況で異なり、契約には提携ファイナンス会社の事前審査が必要です。2026年12月11日確認。"
         />
 
         <DataTable
           caption="リースとサブスク（ZEAS Connect）の違い"
           head={["項目", "リース（所有権移転外ファイナンス・リース）", "ZEAS Connect（サブスク）"]}
           rows={compareRows}
-          note="ダイキン公式「ZEAS Connect よくあるご質問」の比較表より。会計処理の記載について、ダイキンは「中小企業の会計に関する指針」で借手は賃貸借処理ができるとされていること、上場会社等や会計監査人を設置する会社には同指針が適用されないことを注記し、税務・会計面の処理は税理士・会計士・監査法人等に確認するよう案内しています。2026年11月20日確認。"
+          note="ダイキン公式「ZEAS Connect よくあるご質問」の比較表より。会計処理の記載について、ダイキンは「中小企業の会計に関する指針」で借手は賃貸借処理ができるとされていること、上場会社等や会計監査人を設置する会社には同指針が適用されないことを注記し、税務・会計面の処理は税理士・会計士・監査法人等に確認するよう案内しています。2026年12月11日確認。"
         />
 
         <section className="mb-8">
