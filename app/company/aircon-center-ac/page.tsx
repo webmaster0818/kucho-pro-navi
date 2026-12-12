@@ -5,13 +5,13 @@ import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
   title:
-    "エアコンセンターACの口コミ・評判は？料金・対応エリアを調査【2026年10月】",
+    "エアコンセンターACの評判・口コミは？保証年数・リース料・運営会社を公式で確認",
   description:
-    "業務用エアコン専門店「エアコンセンターAC」（運営：株式会社ミタデン）の口コミ・評判をまとめました。比較サイト掲載の口コミ、本体＋工事一括やリースの仕組み、対応エリア、メリット・デメリット、向いている事業者まで中立的に解説します。",
+    "業務用エアコン専門店「エアコンセンターAC」（運営：株式会社ミタデン）の評判・口コミを、良い声と低評価の共通点の両方からまとめました。工事3年・本体1年の保証、有償の10年延長保証、リース料の目安（33万円の契約で7年なら月5,280円）を公式サイトで確認しています。",
   alternates: { canonical: "/company/aircon-center-ac" },
 };
 
-const UPDATED = "2026年11月17日";
+const UPDATED = "2026年12月12日";
 
 const toc = [
   { id: "summary", label: "エアコンセンターACとは" },
@@ -20,7 +20,7 @@ const toc = [
   { id: "bad", label: "注意点" },
   { id: "merit", label: "メリット・デメリット" },
   { id: "fit", label: "向いている事業者・向いていない事業者" },
-  { id: "price", label: "料金・リースの仕組み" },
+  { id: "price", label: "リース料の目安と保証の範囲" },
   { id: "flow", label: "問い合わせから設置までの流れ" },
   { id: "faq", label: "よくある質問" },
   { id: "summary-last", label: "まとめ" },
@@ -75,6 +75,10 @@ const faqs = [
     a: "本体価格に工事費を含めて一括で購入する方法のほか、初期費用0円で導入できるリース契約が用意されています。機種・馬力・台数・設置場所で費用が変わるため、正確な金額は無料の現地調査・見積もりでご確認ください。",
   },
   {
+    q: "エアコンセンターACの保証は何年ですか？",
+    a: "公式サイトによると、工事はエアコンセンターACが施工した箇所について3年間、エアコン本体は1年間のメーカー保証です。有償の延長保証に加入すると、本体の保証はメーカー保証を含めて10年になります（一部対象外の商品あり。2026-12-12確認）。",
+  },
+  {
     q: "運営会社はどこですか？",
     a: "「エアコンセンターAC」は株式会社ミタデンが運営する業務用エアコンの専門店です。公式サイトでは「全国対応520拠点」「年間施工数15,000件」「お客様満足度98％」と公称しています（https://www.e-aircon.jp/ 2026-10-21確認）。",
   },
@@ -84,9 +88,9 @@ const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline:
-    "エアコンセンターACの口コミ・評判は？料金・対応エリアを調査",
+    "エアコンセンターACの評判・口コミは？保証年数・リース料・運営会社を公式で確認",
   datePublished: "2026-06-10",
-  dateModified: "2026-11-17",
+  dateModified: "2026-12-12",
   author: { "@type": "Organization", name: "空調プロナビ編集部" },
   publisher: { "@type": "Organization", name: "空調プロナビ" },
 };
@@ -121,14 +125,14 @@ export default function Page() {
             業務用エアコン業者の口コミ・評判
           </p>
           <h1 className="text-[1.7rem] leading-snug md:text-[2.1rem] md:leading-tight font-bold text-slate-900">
-            エアコンセンターACの口コミ・評判は？
+            エアコンセンターACの評判・口コミは？
             <br className="hidden md:block" />
-            料金・対応エリアを調査
+            保証年数・リース料・運営会社を公式で確認
           </h1>
           <div className="mt-4 flex items-center gap-3 text-sm text-slate-500">
             <span>空調プロナビ編集部</span>
             <span className="text-slate-300">|</span>
-            <time dateTime="2026-11-17">最終更新：{UPDATED}</time>
+            <time dateTime="2026-12-12">最終更新：{UPDATED}</time>
           </div>
         </header>
 
@@ -148,6 +152,19 @@ export default function Page() {
         {/* Lead */}
         <div className="max-w-3xl mx-auto px-5 pt-8">
           <p className="text-[1.05rem] leading-8 text-slate-700">
+            <strong className="font-semibold text-slate-900">エアコンセンターACの評判</strong>
+            は、比較サイト「コピー機Gメン」の記事でGoogleマップ★4.7（305件）と紹介されています。
+            同じ記事は、★1〜2の口コミが7件ほどあり、「連絡が遅い／来ない」「追加費用が想定より高かった」などが共通点だったとも書いています。
+            保証は、公式サイトによると
+            <strong className="font-semibold text-slate-900">工事が3年間、エアコン本体が1年間（メーカー保証）</strong>
+            で、本体は有償で最大10年まで延長できます。
+            出典：
+            <a href={GMEN_URL} target="_blank" rel="nofollow noopener" className="text-teal-700 underline underline-offset-2">コピー機Gメンの記事</a>
+            ・
+            <a href="https://www.e-aircon.jp/abouts/afterservice/" target="_blank" rel="nofollow noopener" className="text-teal-700 underline underline-offset-2">公式「アフターサービス」</a>
+            （2026年12月12日確認）
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-8 text-slate-700">
             <strong className="font-semibold text-slate-900">エアコンセンターAC</strong>
             は、1967年創業の株式会社ミタデン（東京本店：東京都目黒区）の空調事業部が運営する業務用エアコンの販売・工事サービスです。
             公式サイトの会社概要には、
@@ -156,7 +173,7 @@ export default function Page() {
             利用者の口コミでは、説明の分かりやすさや、現場確認・補助金の説明・保証内容を評価する声が見られます（下記「良い口コミ・評判」）。
             出典：
             <a href="https://www.e-aircon.jp/abouts/about_ac.html" target="_blank" rel="nofollow noopener" className="text-teal-700 underline underline-offset-2">エアコンセンターAC「エアコンセンターACとは（会社概要）」</a>
-            （2026年11月17日確認）
+            （2026年12月12日確認）
           </p>
           <p className="mt-4 text-[1.05rem] leading-8 text-slate-700">
             本記事では、業務用エアコンの専門店として知られる
@@ -244,6 +261,11 @@ export default function Page() {
               比較サイト「コピー機Gメン」の記事では、エアコンセンターACのGoogleマップの評価を
               <strong className="font-semibold">★4.7（305件）</strong>
               と紹介しています（同記事の記載。当サイトでの直接確認ではなく、件数・評価は変動します）。同記事に掲載された口コミでは、価格の安さに加え、説明の分かりやすさや、現場確認・補助金の説明・保証内容を評価する声が見られました。以下は同ページの口コミを原文のまま引用したものです（満足度の表記も同ページのものです）。
+            </p>
+            <p className="leading-8 text-slate-700 mb-6">
+              公式サイトにも「お客様のお声」があり、2026年12月12日時点の掲載数は11,180件です（
+              <a href="https://www.e-aircon.jp/review/" target="_blank" rel="nofollow noopener" className="underline">公式「全国のお客様のお声」</a>
+              ）。取引後のアンケートを運営会社が掲載しているもので、都道府県別・商品別に読めます。
             </p>
             <div className="grid gap-4">
               {goodReviews.map((r, i) => (
@@ -357,14 +379,64 @@ export default function Page() {
           {/* Price */}
           <section id="price" className="scroll-mt-24">
             <h2 className="text-2xl font-bold text-slate-900 border-l-4 border-teal-600 pl-4 mb-5">
-              料金・リースの仕組み
+              リース料の目安と保証の範囲
             </h2>
             <p className="leading-8 text-slate-700">
               業務用エアコンは、機種の馬力（能力）・台数・設置場所・既存機の撤去有無などで費用が大きく変わります。エアコンセンターACでは、本体と工事をまとめて購入する方法と、
               <strong className="font-semibold">初期費用0円で導入できるリース契約</strong>
               の両方が選べます。導入時のまとまった出費を抑えたい場合は、リースが選択肢になります。
             </p>
+            <h3 className="mt-8 font-bold text-slate-900">リース料の目安（通常リース・税込・1か月あたり）</h3>
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200">
+              <table className="w-full text-[0.95rem]">
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    {["契約価格", "4年", "5年", "6年", "7年"].map((h) => (
+                      <th key={h} className="px-4 py-3 text-left font-semibold whitespace-nowrap">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["33万円", "8,140円", "6,710円", "5,940円", "5,280円"],
+                    ["55万円", "13,530円", "11,220円", "9,790円", "8,800円"],
+                    ["110万円", "26,950円", "22,330円", "19,470円", "17,600円"],
+                    ["220万円", "53,900円", "44,660円", "38,940円", "35,200円"],
+                  ].map((r) => (
+                    <tr key={r[0]} className="border-t border-slate-100 text-slate-700">
+                      {r.map((c, i) => (
+                        <td key={i} className="px-4 py-3 whitespace-nowrap">{c}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="mt-4 leading-8 text-slate-700">
+              公式の「2026年9月現在」の目安です。リースは契約価格33万円以上が対象で、期間は4〜7年です。修理保証付きのリースもあり、33万円の契約なら月5,610円（7年）〜8,690円（4年）です。公式は、リースは一般に途中解約ができないと案内しています。
+            </p>
+            <p className="mt-3 text-xs text-slate-400">
+              出典：
+              <a href="https://www.e-aircon.jp/abouts/ac-pay/" target="_blank" rel="nofollow noopener" className="underline">公式「お支払・配送」</a>
+              ・
+              <a href="https://www.e-aircon.jp/abouts/ac-pay/lease.html" target="_blank" rel="nofollow noopener" className="underline">公式「業務用エアコンリースのご案内」</a>
+              （2026-12-12確認）。機種により金額と期間は異なります。
+            </p>
+            <h3 className="mt-8 font-bold text-slate-900">保証の範囲</h3>
+            <ul className="mt-3 space-y-2 text-slate-700 text-[0.95rem] leading-7 list-disc pl-6">
+              <li>工事：エアコンセンターACが施工した箇所は3年間。工事保証書が発行されます。4年目以降は基本的に有料です</li>
+              <li>本体：1年間のメーカー保証。有償の延長保証に入ると、メーカー保証を含めて10年になります（一部対象外の商品あり）</li>
+              <li>延長保証の対象外：室内機と室外機をつなぐ配管、ドレン排水管、配線など工事に関するもの</li>
+              <li>本体だけを購入して取付工事を自分で手配した場合、施工の不具合は保証されません</li>
+            </ul>
+            <p className="mt-3 text-xs text-slate-400">
+              出典：
+              <a href="https://www.e-aircon.jp/abouts/afterservice/" target="_blank" rel="nofollow noopener" className="underline">公式「アフターサービス」</a>
+              ・
+              <a href="https://www.e-aircon.jp/abouts/afterservice/extended-warranty.html" target="_blank" rel="nofollow noopener" className="underline">公式「延長保証制度のご案内」</a>
+              （2026-12-12確認）
+            </p>
+            <p className="mt-8 leading-8 text-slate-700">
               正確な金額は、無料の現地調査と見積もりでご確認ください。複数業者から相見積もりを取り、本体価格・工事費・保証年数・アフター対応を同じ条件で比較することをおすすめします。補助金を利用できる場合もあるため、対応の可否を相談時にご確認ください。
             </p>
             <p className="mt-3 text-xs text-slate-400">
