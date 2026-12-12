@@ -102,6 +102,11 @@ export default function NotStartingPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span>室内機・室外機の形名（銘板に記載）</li>
           </ul>
           <p className="text-sm text-gray-600 mt-4 leading-relaxed">
+            漏電修理の窓口を調べている場合は、
+            <Link href="/company/denki-koujikouji-110/" className="text-[#1E40AF] underline">電気工事110番の評判と料金</Link>
+            もご覧ください。
+          </p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">
             動くが冷えない場合は
             <Link href="/guide/not-cooling/" className="text-[#1E40AF] underline">業務用エアコンが冷えないときの確認事項</Link>
             、コードの読み方は

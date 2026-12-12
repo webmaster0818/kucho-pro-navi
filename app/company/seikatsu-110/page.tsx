@@ -523,6 +523,7 @@ export default function Page() {
             <h2 className="text-lg font-bold text-slate-900 mb-4">関連ページ</h2>
             <div className="grid sm:grid-cols-2 gap-3">
               {[
+                { href: "/company/denki-koujikouji-110/", label: "電気工事110番（同じ運営会社）の評判・口コミ" },
                 { href: "/ranking", label: "業務用エアコン業者ランキング" },
                 { href: "/ranking/lease", label: "リースで選ぶ業務用エアコン" },
                 { href: "/guide/cost", label: "業務用エアコンの費用相場" },
