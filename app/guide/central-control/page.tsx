@@ -113,6 +113,8 @@ export default function CentralControlPage() {
             <Link href="/guide/fron-law/" className="text-[#1E40AF] underline">フロン排出抑制法と業務用エアコン</Link>
             、国等の調達で求められる常時監視システムの要件は
             <Link href="/guide/green-purchasing/" className="text-[#1E40AF] underline">グリーン購入法と業務用エアコン</Link>
+            、セントラル空調と個別空調の違いは
+            <Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>
             、リモコンに表示される異常の意味は
             <Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>
             でご説明しています。

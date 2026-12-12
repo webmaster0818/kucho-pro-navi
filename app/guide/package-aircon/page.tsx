@@ -118,6 +118,10 @@ export default function PackageAirconPage() {
             <Link href="/guide/type/" className="text-[#1E40AF] underline">機種タイプ比較</Link>
             、各社のシリーズは
             <Link href="/maker/" className="text-[#1E40AF] underline">メーカー別のシリーズ一覧</Link>
+            、部屋ごとに個別運転する方式は
+            <Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>
+            、建物全体を1か所の熱源で空調する方式は
+            <Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>
             、費用の目安は
             <Link href="/guide/cost/" className="text-[#1E40AF] underline">費用相場ガイド</Link>
             にまとめています。

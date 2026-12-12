@@ -111,6 +111,8 @@ export default function ElectricityCostPage() {
             <Link href="/guide/r22/" className="text-[#1E40AF] underline">R22冷媒の業務用エアコン</Link>
             、APFとCOPの見方は
             <Link href="/guide/apf-cop/" className="text-[#1E40AF] underline">APFとCOPの違い</Link>
+            、電力の使用量が少ないガス式の空調は
+            <Link href="/guide/ghp/" className="text-[#1E40AF] underline">GHP（ガスヒートポンプエアコン）とは</Link>
             、設定温度の目安は
             <Link href="/guide/set-temperature/" className="text-[#1E40AF] underline">業務用エアコンの設定温度</Link>
             にまとめています。

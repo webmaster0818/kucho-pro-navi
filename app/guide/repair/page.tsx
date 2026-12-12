@@ -135,6 +135,8 @@ export default function RepairPage() {
             <Link href="/guide/not-cooling/" className="text-[#1E40AF] underline">業務用エアコンが冷えないとき</Link>
             、臭いの原因は
             <Link href="/guide/odor/" className="text-[#1E40AF] underline">業務用エアコンの臭い</Link>
+            、水漏れの原因と応急処置は
+            <Link href="/guide/water-leak/" className="text-[#1E40AF] underline">業務用エアコンの水漏れ</Link>
             、修理か入れ替えかの判断は
             <Link href="/guide/r22/" className="text-[#1E40AF] underline">R22冷媒の業務用エアコン</Link>
             と

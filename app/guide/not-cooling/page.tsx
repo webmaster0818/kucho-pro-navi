@@ -138,6 +138,8 @@ export default function NotCoolingPage() {
             <Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>
             、運転自体が始まらない場合は
             <Link href="/guide/not-starting/" className="text-[#1E40AF] underline">業務用エアコンがつかないときの確認事項</Link>
+            、室内機から水が漏れる場合は
+            <Link href="/guide/water-leak/" className="text-[#1E40AF] underline">業務用エアコンの水漏れ</Link>
             、設定温度の目安は
             <Link href="/guide/set-temperature/" className="text-[#1E40AF] underline">業務用エアコンの設定温度</Link>
             でご説明しています。

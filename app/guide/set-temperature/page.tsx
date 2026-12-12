@@ -107,6 +107,8 @@ export default function SetTemperaturePage() {
             <Link href="/guide/central-control/" className="text-[#1E40AF] underline">空調管理システム</Link>
             、電気代の目安は
             <Link href="/guide/electricity-cost/" className="text-[#1E40AF] underline">業務用エアコンの電気代</Link>
+            、換気で室温を変えにくくする機器は
+            <Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>
             でご説明しています。学校の教室の基準は
             <Link href="/industry/school/" className="text-[#1E40AF] underline">学校用の業務用エアコン</Link>
             をご覧ください。
