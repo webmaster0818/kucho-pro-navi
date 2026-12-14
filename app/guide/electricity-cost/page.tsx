@@ -115,6 +115,8 @@ export default function ElectricityCostPage() {
             <Link href="/guide/ghp/" className="text-[#1E40AF] underline">GHP（ガスヒートポンプエアコン）とは</Link>
             、設定温度の目安は
             <Link href="/guide/set-temperature/" className="text-[#1E40AF] underline">業務用エアコンの設定温度</Link>
+            、ビル全体の電力を見える化して空調を制御する仕組みは
+            <Link href="/guide/bems/" className="text-[#1E40AF] underline">BEMSとは</Link>
             にまとめています。
           </p>
         </section>

@@ -99,7 +99,7 @@ export default function DefrostPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>室外機の熱交換器に霜や氷が厚く残ったままになっている</span></li>
           </ul>
           <p className="text-sm text-gray-700 leading-relaxed mt-3">フロン排出抑制法の簡易点検でも、熱交換器への霜の付着は確認項目の一つです（三菱電機の取扱説明書）。</p>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">寒冷地向けの機種の暖房できる外気温と連続暖房の時間は<Link href="/guide/cold-region/" className="text-[#1E40AF] underline">寒冷地向け業務用エアコン5社比較</Link>、エラーの調べ方は<Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>、室外機から出る水は<Link href="/guide/water-leak/" className="text-[#1E40AF] underline">業務用エアコンの水漏れ</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">寒冷地向けの機種の暖房できる外気温と連続暖房の時間は<Link href="/guide/cold-region/" className="text-[#1E40AF] underline">寒冷地向け業務用エアコン5社比較</Link>、エラーの調べ方は<Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>、室外機から出る水は<Link href="/guide/water-leak/" className="text-[#1E40AF] underline">業務用エアコンの水漏れ</Link>、霜取り以外で室外機が止まる場合は<Link href="/guide/outdoor-unit-not-running/" className="text-[#1E40AF] underline">エアコンの室外機が動かないとき</Link>でご説明しています。</p>
         </section>
 
         <Faqs faqs={faqs} />

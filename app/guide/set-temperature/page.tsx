@@ -109,6 +109,8 @@ export default function SetTemperaturePage() {
             <Link href="/guide/electricity-cost/" className="text-[#1E40AF] underline">業務用エアコンの電気代</Link>
             、換気で室温を変えにくくする機器は
             <Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>
+            、冬に湿度が下がるときの対策は
+            <Link href="/guide/dry-air/" className="text-[#1E40AF] underline">エアコン暖房の乾燥対策</Link>
             でご説明しています。学校の教室の基準は
             <Link href="/industry/school/" className="text-[#1E40AF] underline">学校用の業務用エアコン</Link>
             をご覧ください。

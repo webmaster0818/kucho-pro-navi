@@ -164,7 +164,7 @@ export default function CentralHvacPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>換気をどこで行っているか。空調機が外気の取り入れを兼ねている場合は、個別空調に変えたあとの換気の方法も決める必要があります。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>工事中に空調を止められる範囲と期間</span></li>
           </ul>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">個別空調の代表的な方式は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>、換気設備は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、建物全体の設備をまとめて管理する仕組みは<Link href="/guide/central-control/" className="text-[#1E40AF] underline">空調管理システムとは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">個別空調の代表的な方式は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>、換気設備は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、建物全体の設備をまとめて管理する仕組みは<Link href="/guide/central-control/" className="text-[#1E40AF] underline">空調管理システムとは</Link>、建築物衛生法での空調設備の定義は<Link href="/guide/hvac-equipment/" className="text-[#1E40AF] underline">空調設備とは</Link>、工事の区分は<Link href="/guide/hvac-construction/" className="text-[#1E40AF] underline">空調設備工事とは</Link>でご説明しています。</p>
         </section>
 
         <Faqs faqs={faqs} />

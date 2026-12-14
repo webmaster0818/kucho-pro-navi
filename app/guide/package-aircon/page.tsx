@@ -124,6 +124,8 @@ export default function PackageAirconPage() {
             <Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>
             、費用の目安は
             <Link href="/guide/cost/" className="text-[#1E40AF] underline">費用相場ガイド</Link>
+            、建築物衛生法での空調設備の定義は
+            <Link href="/guide/hvac-equipment/" className="text-[#1E40AF] underline">空調設備とは</Link>
             にまとめています。
           </p>
         </section>

@@ -117,6 +117,8 @@ export default function CentralControlPage() {
             <Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>
             、リモコンに表示される異常の意味は
             <Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>
+            、空調以外の設備も含めてビルのエネルギーを管理する仕組みは
+            <Link href="/guide/bems/" className="text-[#1E40AF] underline">BEMSとは</Link>
             でご説明しています。
           </p>
         </section>

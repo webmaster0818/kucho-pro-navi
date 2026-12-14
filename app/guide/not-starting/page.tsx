@@ -113,6 +113,8 @@ export default function NotStartingPage() {
             <Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>
             、修理の依頼先と料金の内訳は
             <Link href="/guide/repair/" className="text-[#1E40AF] underline">業務用エアコンの修理業者</Link>
+            、室内機は動くのに室外機だけが止まっている場合は
+            <Link href="/guide/outdoor-unit-not-running/" className="text-[#1E40AF] underline">エアコンの室外機が動かないとき</Link>
             でご説明しています。
           </p>
         </section>
