@@ -281,7 +281,7 @@ export default function HorsepowerGuidePage() {
           <ul className="text-sm text-red-600 space-y-2">
             <li> <strong>小さすぎる馬力：</strong>冷暖房が追いつかず、フル稼働により電気代が高くなります。機器の寿命も短くなります。</li>
             <li> <strong>大きすぎる馬力：</strong>オン・オフが頻繁になり効率が低下するため、機器代・電気代ともに過大になります。</li>
-            <li> <strong>専門業者による確認：</strong>実際には建物の断熱性・気密性・窓の方角なども考慮する必要があります。専門業者に熱負荷計算を依頼することをおすすめします。</li>
+            <li> <strong>専門業者による確認：</strong>実際には建物の断熱性・気密性・窓の方角なども考慮する必要があります。専門業者に熱負荷計算を依頼することをおすすめします。計算の対象になる負荷の項目は<Link href="/guide/heat-load/" className="text-[#1E40AF] underline">熱負荷計算とは</Link>でご説明しています。</li>
           </ul>
         </section>
 

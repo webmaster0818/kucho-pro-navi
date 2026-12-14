@@ -122,6 +122,8 @@ export default function OutdoorUnitTyphoonPage() {
             <Link href="/guide/outdoor-unit-noise/" className="text-[#1E40AF] underline">室外機の騒音</Link>
             、警察が勧める盗難への備えは
             <Link href="/guide/outdoor-unit-theft/" className="text-[#1E40AF] underline">エアコン室外機の盗難対策</Link>
+            、海に近い場所の耐塩害仕様は
+            <Link href="/guide/salt-damage/" className="text-[#1E40AF] underline">エアコンの塩害対策</Link>
             にまとめています。
           </p>
         </section>

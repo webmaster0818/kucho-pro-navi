@@ -127,6 +127,8 @@ export default function OutdoorUnitNoisePage() {
             <Link href="/guide/outdoor-unit-theft/" className="text-[#1E40AF] underline">エアコン室外機の盗難対策</Link>
             、異常音を含む簡易点検の義務は
             <Link href="/guide/fron-law/" className="text-[#1E40AF] underline">フロン排出抑制法と業務用エアコン</Link>
+            、海に近い場所での室外機の選び方は
+            <Link href="/guide/salt-damage/" className="text-[#1E40AF] underline">エアコンの塩害対策</Link>
             でご説明しています。
           </p>
         </section>

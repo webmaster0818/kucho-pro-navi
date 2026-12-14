@@ -184,6 +184,8 @@ export default function RenewalModelPage() {
             <Link href="/guide/r22/" className="text-[#1E40AF] underline">R22冷媒の業務用エアコン</Link>
             、撤去時のフロン類の引渡しと点検の義務は
             <Link href="/guide/fron-law/" className="text-[#1E40AF] underline">フロン排出抑制法のガイド</Link>
+            、高圧受電の建物で入れ替えるときの高調波の手続きは
+            <Link href="/guide/harmonics/" className="text-[#1E40AF] underline">高調波対策とは</Link>
             にまとめています。メーカーは本体価格を公表していないため、費用は業者の見積もりで確認してください。
           </p>
         </section>

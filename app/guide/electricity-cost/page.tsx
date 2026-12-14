@@ -117,6 +117,8 @@ export default function ElectricityCostPage() {
             <Link href="/guide/set-temperature/" className="text-[#1E40AF] underline">業務用エアコンの設定温度</Link>
             、ビル全体の電力を見える化して空調を制御する仕組みは
             <Link href="/guide/bems/" className="text-[#1E40AF] underline">BEMSとは</Link>
+            、高圧受電の建物でインバーター機を入れるときの手続きは
+            <Link href="/guide/harmonics/" className="text-[#1E40AF] underline">高調波対策とは</Link>
             にまとめています。
           </p>
         </section>
