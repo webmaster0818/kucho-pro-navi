@@ -115,7 +115,9 @@ export default function OdorPage() {
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">臭いが続くときの相談先</h2>
           <p className="text-sm text-gray-700 leading-relaxed">
-            フィルターを清掃しても臭いが続く場合は、購入した販売店・施工業者に点検・清掃を相談します。依頼時に伝える内容は
+            フィルターの掃除の頻度と手順は
+            <Link href="/guide/filter-cleaning/" className="text-[#1E40AF] underline">業務用エアコンのフィルター掃除</Link>
+            でご説明しています。フィルターを清掃しても臭いが続く場合は、購入した販売店・施工業者に点検・清掃を相談します。依頼時に伝える内容は
             <Link href="/guide/repair/" className="text-[#1E40AF] underline">業務用エアコンの修理の依頼先</Link>
             、冷えにくさも同時に起きている場合の確認項目は
             <Link href="/guide/not-cooling/" className="text-[#1E40AF] underline">業務用エアコンが冷えないとき</Link>

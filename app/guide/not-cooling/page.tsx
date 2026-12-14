@@ -124,7 +124,9 @@ export default function NotCoolingPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span>連絡の際は、形名（室外ユニットは銘板に記載）、故障の状況、リモコンのエラー表示を伝えると、手配が進めやすくなります。</li>
           </ul>
           <p className="text-sm text-gray-600 mt-4 leading-relaxed">
-            修理の依頼先と伝える内容は
+            フィルターの掃除の頻度と手順は
+            <Link href="/guide/filter-cleaning/" className="text-[#1E40AF] underline">業務用エアコンのフィルター掃除</Link>
+            、修理の依頼先と伝える内容は
             <Link href="/guide/repair/" className="text-[#1E40AF] underline">業務用エアコンの修理の依頼先</Link>
             、室外機の置き場所の注意は
             <Link href="/guide/outdoor-unit-typhoon/" className="text-[#1E40AF] underline">室外機の台風・強風対策</Link>
