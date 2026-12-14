@@ -201,7 +201,7 @@ export default function BuildingMultiPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>安全対策の機器と工事が見積もりに含まれているか</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>毎年の回路検査とセンサー交換、フロン排出抑制法の点検を誰が行うか</span></li>
           </ul>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">3〜12馬力の小規模向けは<Link href="/maker/daikin/r32-machi-multi/" className="text-[#1E40AF] underline">ダイキン R32 machiマルチ</Link>と<Link href="/maker/mitsubishi-electric/fit-multi/" className="text-[#1E40AF] underline">三菱電機 Fitマルチ</Link>、既設配管の再利用は<Link href="/guide/renewal-model/" className="text-[#1E40AF] underline">更新専用機種</Link>、ガスエンジンで動かす方式は<Link href="/guide/ghp/" className="text-[#1E40AF] underline">GHP（ガスヒートポンプエアコン）</Link>、建物全体を1か所の熱源で空調する方式は<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">3〜12馬力の小規模向けは<Link href="/maker/daikin/r32-machi-multi/" className="text-[#1E40AF] underline">ダイキン R32 machiマルチ</Link>と<Link href="/maker/mitsubishi-electric/fit-multi/" className="text-[#1E40AF] underline">三菱電機 Fitマルチ</Link>、既設配管の再利用は<Link href="/guide/renewal-model/" className="text-[#1E40AF] underline">更新専用機種</Link>、ガスエンジンで動かす方式は<Link href="/guide/ghp/" className="text-[#1E40AF] underline">GHP（ガスヒートポンプエアコン）</Link>、建物全体を1か所の熱源で空調する方式は<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、R32 と R410A の違いと切り替えの目標年度は<Link href="/guide/r32/" className="text-[#1E40AF] underline">R32冷媒とは</Link>でご説明しています。</p>
         </section>
 
         <Faqs faqs={faqs} />

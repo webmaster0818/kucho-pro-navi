@@ -123,6 +123,8 @@ export default function OutdoorUnitNoisePage() {
           <p className="text-sm text-gray-600 mt-4 leading-relaxed">
             室外機の強風・台風への備えは
             <Link href="/guide/outdoor-unit-typhoon/" className="text-[#1E40AF] underline">室外機の台風対策</Link>
+            、盗難への備えは
+            <Link href="/guide/outdoor-unit-theft/" className="text-[#1E40AF] underline">エアコン室外機の盗難対策</Link>
             、異常音を含む簡易点検の義務は
             <Link href="/guide/fron-law/" className="text-[#1E40AF] underline">フロン排出抑制法と業務用エアコン</Link>
             でご説明しています。

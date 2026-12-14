@@ -248,6 +248,8 @@ export default function ColdRegionPage() {
             <Link href="/guide/horsepower/" className="text-[#1E40AF] underline">馬力選びガイド</Link>
             、メーカーごとの通常モデルとの違いは
             <Link href="/maker/" className="text-[#1E40AF] underline">メーカー別のシリーズ一覧</Link>
+            、霜取り運転の時間と霜取り中に起きることは
+            <Link href="/guide/defrost/" className="text-[#1E40AF] underline">業務用エアコンの霜取り運転とは</Link>
             にまとめています。メーカーは本体価格を公表していないため、費用は業者の見積もりで確認してください。
           </p>
         </section>

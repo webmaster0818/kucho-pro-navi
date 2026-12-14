@@ -184,7 +184,7 @@ export default function WaterLeakPage() {
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">長く止めていたエアコンを使い始めるとき</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">三菱電機の取扱説明書は、シーズンの初めなどに再び使うときの点検として、ドレンホースの折れ曲がり、先端の持ち上がり、詰まりがないことの確認を挙げています。止める前には、4〜5時間の送風運転で内部を乾燥させる手順も示されています。</p>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">運転前の確認手順は<Link href="/guide/test-run/" className="text-[#1E40AF] underline">業務用エアコンの試運転</Link>、エラーコードの調べ方は<Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>、においを伴う場合は<Link href="/guide/odor/" className="text-[#1E40AF] underline">業務用エアコンの臭いの原因</Link>をご覧ください。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">運転前の確認手順は<Link href="/guide/test-run/" className="text-[#1E40AF] underline">業務用エアコンの試運転</Link>、エラーコードの調べ方は<Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>、においを伴う場合は<Link href="/guide/odor/" className="text-[#1E40AF] underline">業務用エアコンの臭いの原因</Link>、暖房中に室外機から水や湯気が出る霜取り運転は<Link href="/guide/defrost/" className="text-[#1E40AF] underline">業務用エアコンの霜取り運転とは</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

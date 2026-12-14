@@ -125,6 +125,8 @@ export default function R22Page() {
             <Link href="/guide/timing/" className="text-[#1E40AF] underline">発注の時期のガイド</Link>
             、古い機種と新しい機種の電気代の差の目安は
             <Link href="/guide/electricity-cost/" className="text-[#1E40AF] underline">業務用エアコンの電気代</Link>
+            、新しい機種で使われている冷媒は
+            <Link href="/guide/r32/" className="text-[#1E40AF] underline">R32冷媒とは</Link>
             にまとめています。
           </p>
         </section>
