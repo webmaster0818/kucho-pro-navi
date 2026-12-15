@@ -118,7 +118,7 @@ export default function RefrigerationCyclePage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連するガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">冷媒の種類と切り替えは<Link href="/guide/r32/" className="text-[#1E40AF] underline">R32冷媒とは</Link>、冷媒が減ったときの症状は<Link href="/guide/gas-leak/" className="text-[#1E40AF] underline">業務用エアコンのガス漏れ</Link>、効率の指標は<Link href="/guide/apf-cop/" className="text-[#1E40AF] underline">APFとCOPの違い</Link>、暖房中の除霜は<Link href="/guide/defrost/" className="text-[#1E40AF] underline">業務用エアコンの霜取り運転とは</Link>、圧縮機の代わりに熱で冷媒を循環させる方式は<Link href="/guide/absorption-chiller/" className="text-[#1E40AF] underline">吸収式冷凍機とは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">冷媒の種類と切り替えは<Link href="/guide/r32/" className="text-[#1E40AF] underline">R32冷媒とは</Link>、冷媒が減ったときの症状は<Link href="/guide/gas-leak/" className="text-[#1E40AF] underline">業務用エアコンのガス漏れ</Link>、効率の指標は<Link href="/guide/apf-cop/" className="text-[#1E40AF] underline">APFとCOPの違い</Link>、暖房中の除霜は<Link href="/guide/defrost/" className="text-[#1E40AF] underline">業務用エアコンの霜取り運転とは</Link>、圧縮機の代わりに熱で冷媒を循環させる方式は<Link href="/guide/absorption-chiller/" className="text-[#1E40AF] underline">吸収式冷凍機とは</Link>でご説明しています。冷えた熱交換器で水分を取る働きは<Link href="/guide/dehumidification/" className="text-[#1E40AF] underline">エアコンの除湿の仕組み</Link>で取り上げています。</p>
         </section>
 
         <Faqs faqs={faqs} />

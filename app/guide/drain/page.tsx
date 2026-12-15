@@ -114,7 +114,7 @@ export default function DrainPage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連するガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">室内機から水が落ちているときの対処は<Link href="/guide/water-leak/" className="text-[#1E40AF] underline">業務用エアコンの水漏れ</Link>、においが出るときは<Link href="/guide/odor/" className="text-[#1E40AF] underline">業務用エアコンの臭いの原因</Link>、天井に付ける室内機の形は<Link href="/guide/type/" className="text-[#1E40AF] underline">業務用エアコンの種類比較</Link>、冷やす仕組みは<Link href="/guide/refrigeration-cycle/" className="text-[#1E40AF] underline">冷凍サイクルとは</Link>でご確認いただけます。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">室内機から水が落ちているときの対処は<Link href="/guide/water-leak/" className="text-[#1E40AF] underline">業務用エアコンの水漏れ</Link>、においが出るときは<Link href="/guide/odor/" className="text-[#1E40AF] underline">業務用エアコンの臭いの原因</Link>、天井に付ける室内機の形は<Link href="/guide/type/" className="text-[#1E40AF] underline">業務用エアコンの種類比較</Link>、冷やす仕組みは<Link href="/guide/refrigeration-cycle/" className="text-[#1E40AF] underline">冷凍サイクルとは</Link>でご確認いただけます。結露水が出る理由と除湿の方式は<Link href="/guide/dehumidification/" className="text-[#1E40AF] underline">エアコンの除湿の仕組み</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

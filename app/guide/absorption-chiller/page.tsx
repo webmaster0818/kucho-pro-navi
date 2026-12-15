@@ -101,7 +101,7 @@ export default function AbsorptionChillerPage() {
 
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連する設備のガイド</h2>
-          <p className="text-sm text-gray-600 leading-relaxed">熱源の種類と全体の仕組みは<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、冷却水を冷やす設備は<Link href="/guide/cooling-tower/" className="text-[#1E40AF] underline">冷却塔とは</Link>、ガスを使う個別空調は<Link href="/guide/ghp/" className="text-[#1E40AF] underline">GHPとは</Link>、国の調達基準は<Link href="/guide/green-purchasing/" className="text-[#1E40AF] underline">グリーン購入法と業務用エアコン</Link>、冷水や温水を使う空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>・<Link href="/guide/fan-coil-unit/" className="text-[#1E40AF] underline">ファンコイルユニットとは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 leading-relaxed">熱源の種類と全体の仕組みは<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、冷却水を冷やす設備は<Link href="/guide/cooling-tower/" className="text-[#1E40AF] underline">冷却塔とは</Link>、ガスを使う個別空調は<Link href="/guide/ghp/" className="text-[#1E40AF] underline">GHPとは</Link>、国の調達基準は<Link href="/guide/green-purchasing/" className="text-[#1E40AF] underline">グリーン購入法と業務用エアコン</Link>、冷水や温水を使う空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>・<Link href="/guide/fan-coil-unit/" className="text-[#1E40AF] underline">ファンコイルユニットとは</Link>でご説明しています。冷温水の配管に設ける水槽は<Link href="/guide/expansion-tank/" className="text-[#1E40AF] underline">膨張タンクとは</Link>でご説明しています。</p>
         </section>
 
         <Faqs faqs={faqs} />

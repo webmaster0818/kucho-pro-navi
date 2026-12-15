@@ -117,7 +117,7 @@ export default function SiroccoFanPage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連する設備のガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">空気を送る経路は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、吹出口と吸込口は<Link href="/guide/diffuser/" className="text-[#1E40AF] underline">制気口とは</Link>、換気と同時に熱を回収する機器は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、多翼形の送風機を組み込む大型の空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>で扱っています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">空気を送る経路は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、吹出口と吸込口は<Link href="/guide/diffuser/" className="text-[#1E40AF] underline">制気口とは</Link>、換気と同時に熱を回収する機器は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、多翼形の送風機を組み込む大型の空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>で扱っています。静圧と動圧の違いや機外静圧の見方は<Link href="/guide/static-pressure/" className="text-[#1E40AF] underline">静圧とは</Link>にまとめています。</p>
         </section>
 
         <Faqs faqs={faqs} />

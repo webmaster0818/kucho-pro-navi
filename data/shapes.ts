@@ -225,6 +225,7 @@ export const SHAPE_PAGES: ShapePage[] = [
       },
     ],
     related: [
+      { label: "静圧とは｜機外静圧の見方", href: "/guide/static-pressure/" },
       { label: "業務用エアコンの種類比較（4方向・2方向・壁掛け・床置き・天井吊り）", href: "/guide/type/" },
       { label: "天井カセット1方向", href: "/guide/type/tenkase-1/" },
       { label: "三菱重工 エクシードハイパーとハイパーインバータの違い", href: "/maker/mitsubishi-heavy/exceed-hyper/" },

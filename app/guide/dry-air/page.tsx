@@ -90,7 +90,7 @@ export default function DryAirPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>二酸化炭素1000ppm以下を保てる範囲で、換気量が過大になっていないかを見直します。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>加湿装置は、使用開始時と使用期間中1ヶ月以内ごとに1回汚れの状況を点検し、1年以内ごとに1回清掃します（建築物衛生法の措置）。</span></li>
           </ul>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">温度・湿度の設定は<Link href="/guide/set-temperature/" className="text-[#1E40AF] underline">業務用エアコンの設定温度</Link>、換気しながら温度を保つ装置は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、暖房が止まる現象は<Link href="/guide/defrost/" className="text-[#1E40AF] underline">業務用エアコンの霜取り運転</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">温度・湿度の設定は<Link href="/guide/set-temperature/" className="text-[#1E40AF] underline">業務用エアコンの設定温度</Link>、換気しながら温度を保つ装置は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、暖房が止まる現象は<Link href="/guide/defrost/" className="text-[#1E40AF] underline">業務用エアコンの霜取り運転</Link>でご説明しています。暖房で相対湿度が下がる様子は<Link href="/guide/psychrometric-chart/" className="text-[#1E40AF] underline">湿り空気線図の見方</Link>で確認できます。</p>
         </section>
 
         <Faqs faqs={faqs} />
