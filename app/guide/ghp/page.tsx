@@ -210,7 +210,7 @@ export default function GhpPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>年間の運転時間（長時間の運転では保守契約の対象外になる場合がある）</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>消防への届出の要否（ダイキンは、定格ガス消費量が70kWを超える場合に「火を使用する設備等の設置届出」が必要と案内）</span></li>
           </ul>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">学校の体育館に設置する場合の基準と補助は<Link href="/industry/school/" className="text-[#1E40AF] underline">学校用の業務用エアコン</Link>、複数の部屋を個別に空調する方式は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">学校の体育館に設置する場合の基準と補助は<Link href="/industry/school/" className="text-[#1E40AF] underline">学校用の業務用エアコン</Link>、複数の部屋を個別に空調する方式は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>、ガスの熱で冷水をつくるセントラル空調の熱源は<Link href="/guide/absorption-chiller/" className="text-[#1E40AF] underline">吸収式冷凍機とは</Link>でご説明しています。</p>
         </section>
 
         <Faqs faqs={faqs} />
