@@ -118,7 +118,7 @@ export default function FanCoilUnitPage() {
 
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連する設備のガイド</h2>
-          <p className="text-sm text-gray-600 leading-relaxed">熱源を含む全体の仕組みは<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、ダクトで空気を送る空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>、外気の処理は<Link href="/guide/outdoor-air-unit/" className="text-[#1E40AF] underline">外調機とは</Link>、個別空調の方式は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>、フィルターの手入れは<Link href="/guide/filter-cleaning/" className="text-[#1E40AF] underline">業務用エアコンのフィルター掃除</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 leading-relaxed">熱源を含む全体の仕組みは<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、ダクトで空気を送る空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>、外気の処理は<Link href="/guide/outdoor-air-unit/" className="text-[#1E40AF] underline">外調機とは</Link>、個別空調の方式は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>、フィルターの手入れは<Link href="/guide/filter-cleaning/" className="text-[#1E40AF] underline">業務用エアコンのフィルター掃除</Link>でご説明しています。結露水を流す配管は<Link href="/guide/drain/" className="text-[#1E40AF] underline">ドレンとは</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

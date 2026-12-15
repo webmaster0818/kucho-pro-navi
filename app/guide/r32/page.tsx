@@ -143,7 +143,7 @@ export default function R32Page() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>三菱電機は、ビル用マルチの R410A 機で出荷できなくなるのは新設用の冷暖切換機種で、更新用機種は除くと案内しています。同社のビル用マルチの室外ユニットには、R410A の既設配管を使う更新用のモデルが用意されています。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>R32 も R410A もフロン排出抑制法の対象です。機器の管理者には、簡易点検と、圧縮機の定格出力が7.5kW以上の機器の定期点検が求められます（環境省）。</span></li>
           </ul>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">R22 の機器の扱いは<Link href="/guide/r22/" className="text-[#1E40AF] underline">R22冷媒の業務用エアコン</Link>、既設配管を使う更新用の機種は<Link href="/guide/renewal-model/" className="text-[#1E40AF] underline">業務用エアコンの更新専用機種と既設配管の再利用</Link>、ビル用マルチの安全対策の機器は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>、点検の義務は<Link href="/guide/fron-law/" className="text-[#1E40AF] underline">フロン排出抑制法と業務用エアコン</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">R22 の機器の扱いは<Link href="/guide/r22/" className="text-[#1E40AF] underline">R22冷媒の業務用エアコン</Link>、既設配管を使う更新用の機種は<Link href="/guide/renewal-model/" className="text-[#1E40AF] underline">業務用エアコンの更新専用機種と既設配管の再利用</Link>、ビル用マルチの安全対策の機器は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンとは</Link>、点検の義務は<Link href="/guide/fron-law/" className="text-[#1E40AF] underline">フロン排出抑制法と業務用エアコン</Link>でご説明しています。冷媒が熱を運ぶ仕組みは<Link href="/guide/refrigeration-cycle/" className="text-[#1E40AF] underline">冷凍サイクルとは</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

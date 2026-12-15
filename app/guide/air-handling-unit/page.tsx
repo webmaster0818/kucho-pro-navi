@@ -107,7 +107,7 @@ export default function AirHandlingUnitPage() {
 
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連する設備のガイド</h2>
-          <p className="text-sm text-gray-600 leading-relaxed">熱源を含む全体の仕組みは<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、室内に置く小型の空調機は<Link href="/guide/fan-coil-unit/" className="text-[#1E40AF] underline">ファンコイルユニットとは</Link>、外気専用の機器は<Link href="/guide/outdoor-air-unit/" className="text-[#1E40AF] underline">外調機とは</Link>、空気を送る経路は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、必要な能力の求め方は<Link href="/guide/heat-load/" className="text-[#1E40AF] underline">熱負荷計算とは</Link>、排気の熱を利用する換気は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 leading-relaxed">熱源を含む全体の仕組みは<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、室内に置く小型の空調機は<Link href="/guide/fan-coil-unit/" className="text-[#1E40AF] underline">ファンコイルユニットとは</Link>、外気専用の機器は<Link href="/guide/outdoor-air-unit/" className="text-[#1E40AF] underline">外調機とは</Link>、空気を送る経路は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、必要な能力の求め方は<Link href="/guide/heat-load/" className="text-[#1E40AF] underline">熱負荷計算とは</Link>、排気の熱を利用する換気は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>でご説明しています。内部の送風機に使われる多翼形の羽根は<Link href="/guide/sirocco-fan/" className="text-[#1E40AF] underline">シロッコファンとは</Link>をご参照ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

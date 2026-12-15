@@ -88,7 +88,7 @@ export default function DiffuserPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>各部のダクト風量は、接続する各吹出口風量又は吸込口風量の累計で決めます。</span></li>
           </ul>
           <p className="text-xs text-gray-500 mt-3">国土交通省「建築設備設計基準 令和9年版」第4編第3章による。2026年12月15日確認。</p>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">制気口につながるダクトの種類と区分は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、ダクトで室内機を隠す業務用エアコンは<Link href="/guide/type/duct/" className="text-[#1E40AF] underline">天井埋込ダクト形・ビルトイン形</Link>、換気設備は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">制気口につながるダクトの種類と区分は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、ダクトで室内機を隠す業務用エアコンは<Link href="/guide/type/duct/" className="text-[#1E40AF] underline">天井埋込ダクト形・ビルトイン形</Link>、換気設備は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>でご説明しています。制気口の手前に設ける箱は<Link href="/guide/duct-chamber/" className="text-[#1E40AF] underline">チャンバーボックスとは</Link>、火災時に閉じるダンパーは<Link href="/guide/fire-damper/" className="text-[#1E40AF] underline">防火ダンパーとは</Link>で取り上げています。</p>
         </section>
 
         <Faqs faqs={faqs} />
