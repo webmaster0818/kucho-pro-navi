@@ -126,7 +126,7 @@ export default function KitchenHeatPage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連するガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">油煙に対応した室内機は<Link href="/guide/type/kitchen/" className="text-[#1E40AF] underline">厨房用の業務用エアコン</Link>、客席を含む機種の選び方は<Link href="/industry/restaurant/" className="text-[#1E40AF] underline">飲食店向け業務用エアコンの選び方</Link>、フィルターの手入れは<Link href="/guide/filter-cleaning/" className="text-[#1E40AF] underline">業務用エアコンのフィルター掃除</Link>、換気の方式は<Link href="/guide/mechanical-ventilation/" className="text-[#1E40AF] underline">機械換気とは</Link>をご覧ください。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">油煙に対応した室内機は<Link href="/guide/type/kitchen/" className="text-[#1E40AF] underline">厨房用の業務用エアコン</Link>、客席を含む機種の選び方は<Link href="/industry/restaurant/" className="text-[#1E40AF] underline">飲食店向け業務用エアコンの選び方</Link>、フィルターの手入れは<Link href="/guide/filter-cleaning/" className="text-[#1E40AF] underline">業務用エアコンのフィルター掃除</Link>、換気の方式は<Link href="/guide/mechanical-ventilation/" className="text-[#1E40AF] underline">機械換気とは</Link>をご覧ください。屋根から入る熱への対策は<Link href="/guide/factory-heat-shield/" className="text-[#1E40AF] underline">工場の遮熱対策</Link>に掲載しています。</p>
         </section>
 
         <Faqs faqs={faqs} />

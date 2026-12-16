@@ -188,7 +188,7 @@ export default function HeatExchangeVentilationPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>フィルターや熱交換器の手入れができる位置に設置できるか</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>厨房やトイレなど、においや湿気の強い排気は別の系統にするか</span></li>
           </ul>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">教室の換気の基準は<Link href="/industry/school/" className="text-[#1E40AF] underline">学校用の業務用エアコン</Link>、室内の温度と湿度の基準は<Link href="/guide/set-temperature/" className="text-[#1E40AF] underline">業務用エアコンの設定温度</Link>、事務所の空調の選び方は<Link href="/industry/office/" className="text-[#1E40AF] underline">オフィス向け業務用エアコン</Link>、冬の湿度不足と加湿は<Link href="/guide/dry-air/" className="text-[#1E40AF] underline">エアコン暖房の乾燥対策</Link>に掲載しています。換気量を部屋の容積で割る計算は<Link href="/guide/air-change-rate/" className="text-[#1E40AF] underline">換気回数とは</Link>で取り上げています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">教室の換気の基準は<Link href="/industry/school/" className="text-[#1E40AF] underline">学校用の業務用エアコン</Link>、室内の温度と湿度の基準は<Link href="/guide/set-temperature/" className="text-[#1E40AF] underline">業務用エアコンの設定温度</Link>、事務所の空調の選び方は<Link href="/industry/office/" className="text-[#1E40AF] underline">オフィス向け業務用エアコン</Link>、冬の湿度不足と加湿は<Link href="/guide/dry-air/" className="text-[#1E40AF] underline">エアコン暖房の乾燥対策</Link>に掲載しています。換気量を部屋の容積で割る計算は<Link href="/guide/air-change-rate/" className="text-[#1E40AF] underline">換気回数とは</Link>で取り上げています。加湿の方式の違いは<Link href="/guide/humidifier/" className="text-[#1E40AF] underline">空調用の加湿器の種類</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

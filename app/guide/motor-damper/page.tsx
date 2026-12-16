@@ -112,7 +112,7 @@ export default function MotorDamperPage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連するガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">火災のときに閉じる装置は<Link href="/guide/fire-damper/" className="text-[#1E40AF] underline">防火ダンパーとは</Link>、ダクトの先の吹出口は<Link href="/guide/diffuser/" className="text-[#1E40AF] underline">制気口とは</Link>、風量を自動で保つ装置は<Link href="/guide/vav-cav/" className="text-[#1E40AF] underline">CAV・VAVとは</Link>、外気を処理する空調機は<Link href="/guide/outdoor-air-unit/" className="text-[#1E40AF] underline">外調機とは</Link>に掲載しています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">火災のときに閉じる装置は<Link href="/guide/fire-damper/" className="text-[#1E40AF] underline">防火ダンパーとは</Link>、ダクトの先の吹出口は<Link href="/guide/diffuser/" className="text-[#1E40AF] underline">制気口とは</Link>、風量を自動で保つ装置は<Link href="/guide/vav-cav/" className="text-[#1E40AF] underline">CAV・VAVとは</Link>、外気を処理する空調機は<Link href="/guide/outdoor-air-unit/" className="text-[#1E40AF] underline">外調機とは</Link>に掲載しています。OA・RAなどの記号は<Link href="/guide/air-symbols/" className="text-[#1E40AF] underline">SA・RA・OA・EAの意味</Link>で確認できます。</p>
         </section>
 
         <Faqs faqs={faqs} />

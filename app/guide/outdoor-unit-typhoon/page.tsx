@@ -124,7 +124,7 @@ export default function OutdoorUnitTyphoonPage() {
             <Link href="/guide/outdoor-unit-theft/" className="text-[#1E40AF] underline">エアコン室外機の盗難対策</Link>
             、海に近い場所の耐塩害仕様は
             <Link href="/guide/salt-damage/" className="text-[#1E40AF] underline">エアコンの塩害対策</Link>
-            にまとめています。
+            にまとめています。雷への備えは<Link href="/guide/lightning/" className="text-[#1E40AF] underline">エアコンの落雷対策</Link>をご覧ください。
           </p>
         </section>
 

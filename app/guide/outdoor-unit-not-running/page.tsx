@@ -96,7 +96,7 @@ export default function OutdoorUnitNotRunningPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>漏電ブレーカーが落ちる：ショートや漏電を起こしている可能性があり、速やかに使用を中止するよう案内されています（ダイキン工業）。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>異音がする：室外機のコンプレッサーや室内機の送風ファンが破損している可能性があります（ダイキン工業）。</span></li>
           </ul>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">室内機も含めて運転しない場合は<Link href="/guide/not-starting/" className="text-[#1E40AF] underline">業務用エアコンがつかない・動かないとき</Link>、霜取りの詳細は<Link href="/guide/defrost/" className="text-[#1E40AF] underline">業務用エアコンの霜取り運転</Link>、エラーの調べ方は<Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>、依頼先の選び方は<Link href="/guide/repair/" className="text-[#1E40AF] underline">業務用エアコンの修理業者はどこに頼む？</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">室内機も含めて運転しない場合は<Link href="/guide/not-starting/" className="text-[#1E40AF] underline">業務用エアコンがつかない・動かないとき</Link>、霜取りの詳細は<Link href="/guide/defrost/" className="text-[#1E40AF] underline">業務用エアコンの霜取り運転</Link>、エラーの調べ方は<Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>、依頼先の選び方は<Link href="/guide/repair/" className="text-[#1E40AF] underline">業務用エアコンの修理業者はどこに頼む？</Link>でご説明しています。落雷の後に動かない場合の確認は<Link href="/guide/lightning/" className="text-[#1E40AF] underline">エアコンの落雷対策</Link>に掲載しています。</p>
         </section>
 
         <Faqs faqs={faqs} />

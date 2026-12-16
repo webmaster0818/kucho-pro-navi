@@ -115,7 +115,7 @@ export default function NotStartingPage() {
             <Link href="/guide/repair/" className="text-[#1E40AF] underline">業務用エアコンの修理業者</Link>
             、室内機は動くのに室外機だけが止まっている場合は
             <Link href="/guide/outdoor-unit-not-running/" className="text-[#1E40AF] underline">エアコンの室外機が動かないとき</Link>
-            でご説明しています。
+            でご説明しています。三相と単相の違いは<Link href="/guide/power-supply/" className="text-[#1E40AF] underline">業務用エアコンの電源</Link>、落雷の後の確認は<Link href="/guide/lightning/" className="text-[#1E40AF] underline">エアコンの落雷対策</Link>に掲載しています。
           </p>
         </section>
 

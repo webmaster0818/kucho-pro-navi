@@ -90,7 +90,7 @@ export default function HarmonicsPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>受電設備の進相コンデンサには、原則として直列リアクトルを設けます。国土交通省の建築設備設計基準も、コンデンサ突入電流抑制及び高調波電流流出抑制として直列リアクトルを設け、電力系統への高調波の流出による影響を検討して必要な対策を行うとしています。</span></li>
           </ul>
           <p className="text-xs text-gray-500 mt-3">東京電力パワーグリッド「高調波流出電流計算書の提出」「『高調波流出電流計算書』に基づく協議のお願い」、国土交通省「建築設備設計基準 令和9年版」による。東京電力パワーグリッド以外の供給区域の手続きは、各地域の一般送配電事業者にご確認ください。2026年12月15日確認。</p>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">業務用エアコンの電気代の目安は<Link href="/guide/electricity-cost/" className="text-[#1E40AF] underline">業務用エアコンの電気代</Link>、入れ替え工事の区分は<Link href="/guide/hvac-construction/" className="text-[#1E40AF] underline">空調設備工事とは</Link>、ビルの電力を見える化する仕組みは<Link href="/guide/bems/" className="text-[#1E40AF] underline">BEMSとは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">業務用エアコンの電気代の目安は<Link href="/guide/electricity-cost/" className="text-[#1E40AF] underline">業務用エアコンの電気代</Link>、入れ替え工事の区分は<Link href="/guide/hvac-construction/" className="text-[#1E40AF] underline">空調設備工事とは</Link>、ビルの電力を見える化する仕組みは<Link href="/guide/bems/" className="text-[#1E40AF] underline">BEMSとは</Link>でご説明しています。三相と単相の違いや電流の計算は<Link href="/guide/power-supply/" className="text-[#1E40AF] underline">業務用エアコンの電源</Link>に掲載しています。</p>
         </section>
 
         <Faqs faqs={faqs} />
