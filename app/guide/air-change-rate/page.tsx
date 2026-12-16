@@ -118,7 +118,7 @@ export default function AirChangeRatePage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連するガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">換気しながら熱を回収する機器は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、ダクトの抵抗と風量の関係は<Link href="/guide/static-pressure/" className="text-[#1E40AF] underline">静圧とは</Link>、法令での空調設備と換気設備の違いは<Link href="/guide/hvac-equipment/" className="text-[#1E40AF] underline">空調設備とは</Link>、教室の基準は<Link href="/industry/school/" className="text-[#1E40AF] underline">学校用の業務用エアコン</Link>で取り上げています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">換気しながら熱を回収する機器は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、ダクトの抵抗と風量の関係は<Link href="/guide/static-pressure/" className="text-[#1E40AF] underline">静圧とは</Link>、法令での空調設備と換気設備の違いは<Link href="/guide/hvac-equipment/" className="text-[#1E40AF] underline">空調設備とは</Link>、教室の基準は<Link href="/industry/school/" className="text-[#1E40AF] underline">学校用の業務用エアコン</Link>で取り上げています。第1種から第3種までの方式の違いは<Link href="/guide/mechanical-ventilation/" className="text-[#1E40AF] underline">機械換気とは</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

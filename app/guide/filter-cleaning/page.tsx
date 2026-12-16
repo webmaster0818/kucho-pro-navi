@@ -97,7 +97,7 @@ export default function FilterCleaningPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>枠は、汚れが少なければ家庭用の中性または弱アルカリ性の洗剤とたわし・ブラシで水洗いします。汚れがひどい場合は、50℃以下のお湯に洗剤を10倍程度に薄めて入れ、1時間以上浸け置きしてから洗います。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>金属系のたわし・ブラシはアルミ部材を傷付けるおそれがあり、アルカリ性の洗剤はアルミ部分が変色するおそれがあります。ゴム手袋などの保護具を着用します。</span></li>
           </ul>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">厨房に向く室内機の形は<Link href="/guide/type/kitchen/" className="text-[#1E40AF] underline">厨房用の業務用エアコン（天吊耐油形）</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">厨房に向く室内機の形は<Link href="/guide/type/kitchen/" className="text-[#1E40AF] underline">厨房用の業務用エアコン（天吊耐油形）</Link>でご説明しています。室温が下がらないときの見直し方は<Link href="/guide/kitchen-heat/" className="text-[#1E40AF] underline">厨房の暑さ対策</Link>をご確認ください。</p>
         </section>
 
         <section className="mb-8">

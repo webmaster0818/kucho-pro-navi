@@ -131,7 +131,7 @@ export default function FireDamperPage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連する設備のガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">ダクトの種類と圧力の区分は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、吹出口や風量調節ダンパーは<Link href="/guide/diffuser/" className="text-[#1E40AF] underline">制気口とは</Link>、工事に必要な許可は<Link href="/guide/hvac-construction/" className="text-[#1E40AF] underline">空調設備工事とは</Link>、厨房向けの室内機は<Link href="/guide/type/kitchen/" className="text-[#1E40AF] underline">厨房用の業務用エアコン</Link>に掲載しています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">ダクトの種類と圧力の区分は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、吹出口や風量調節ダンパーは<Link href="/guide/diffuser/" className="text-[#1E40AF] underline">制気口とは</Link>、工事に必要な許可は<Link href="/guide/hvac-construction/" className="text-[#1E40AF] underline">空調設備工事とは</Link>、厨房向けの室内機は<Link href="/guide/type/kitchen/" className="text-[#1E40AF] underline">厨房用の業務用エアコン</Link>に掲載しています。空調の制御で動くダンパーは<Link href="/guide/motor-damper/" className="text-[#1E40AF] underline">モーターダンパーとは</Link>でご確認ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

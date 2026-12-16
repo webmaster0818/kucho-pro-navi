@@ -690,6 +690,7 @@ export const SHAPE_PAGES: ShapePage[] = [
     ],
     related: [
       { label: "飲食店向け業務用エアコンの選び方", href: "/industry/restaurant/" },
+      { label: "厨房の暑さ対策", href: "/guide/kitchen-heat/" },
       { label: "天井吊り形", href: "/guide/type/tenturi/" },
       { label: "中温用の業務用エアコン（食品加工場・調理施設向け）", href: "/maker/panasonic/xephy-eco-chuon/" },
     ],
