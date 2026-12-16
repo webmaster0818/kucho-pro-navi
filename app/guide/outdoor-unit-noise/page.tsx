@@ -5,12 +5,12 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
-const CHECKED = "2026-11-20";
-const SRC_LABEL = "メーカー公式資料（日立・三菱重工・三菱電機）、環境省の手引き、岡山市・名古屋市・札幌市の公式ページ";
+const CHECKED = "2026-12-16";
+const SRC_LABEL = "メーカー公式資料（日立・三菱重工・三菱電機）、環境省の手引き・環境基準、岡山市・名古屋市・札幌市の公式ページ";
 
 const TITLE = "業務用エアコンの室外機の騒音｜運転音の表示の見方・静音運転・自治体の規制の対象";
 const DESC =
-  "業務用エアコンの室外機の騒音について、カタログの運転音（音響パワーレベルと音圧レベル）の違い、三菱重工の公式値、三菱電機の室外サイレントモード、いつもと違う音が出たときの対応、騒音規制法と自治体の条例で規制の対象となる出力の基準（岡山市・名古屋市）を、公式・公的資料（2026年11月20日確認）をもとに整理しました。";
+  "業務用エアコンの室外機の騒音について、カタログの運転音（音響パワーレベルと音圧レベル）の違い、三菱重工の公式値、三菱電機の室外サイレントモード、いつもと違う音が出たときの対応、騒音規制法と自治体の条例で規制の対象となる出力の基準（岡山市・名古屋市）を、公式・公的資料（2026年12月16日確認）をもとに整理しました。";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guide/outdoor-unit-noise/" },
@@ -24,6 +24,9 @@ const MHI_ONEFAN =
 const MEL_MANUAL =
   "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/PAC_IB/rg79f008h02.pdf";
 const ENV_GUIDE = "https://www.env.go.jp/earth/airconditioner.pdf";
+const MEL_INSTALL =
+  "https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/wink/PAC_IM/bh79d597h03.pdf";
+const ENV_STANDARD = "https://www.env.go.jp/kijun/oto1-1.html";
 const OKAYAMA = "https://www.city.okayama.jp/kurashi/cmsfiles/contents/0000016/16224/000355764.pdf";
 const NAGOYA = "https://www.city.nagoya.jp/jigyou/gomi/1026075/1026219/1026220.html";
 const SAPPORO = "https://www.city.sapporo.jp/kankyo/souon/sonota/souon_konpuressa.html";
@@ -37,6 +40,12 @@ const mhiRows = [
   ["4馬力", "70"],
   ["5馬力", "70"],
   ["6馬力", "72"],
+];
+
+const envRows = [
+  ["AA（療養施設・社会福祉施設等が集合して設置される地域など）", "50デシベル以下", "40デシベル以下"],
+  ["A（専ら住居の用に供される地域）・B（主として住居の用に供される地域）", "55デシベル以下", "45デシベル以下"],
+  ["C（相当数の住居と併せて商業、工業等の用に供される地域）", "60デシベル以下", "50デシベル以下"],
 ];
 
 const ruleRows = [
@@ -68,6 +77,8 @@ const sources = [
   { label: "日立 店舗・オフィス用エアコン（音響パワーレベル運転音とは）", url: HITACHI_APF },
   { label: "三菱重工サーマルシステムズ ハイパーインバータ 1ファン室外ユニット", url: MHI_ONEFAN },
   { label: "三菱電機 パッケージエアコン 室内ユニット取扱説明書（室外サイレントモード運転・故障かな？と思ったら）", url: MEL_MANUAL },
+  { label: "三菱電機 パッケージエアコン 寒冷地向けインバーターシリーズ 室外ユニット据付工事説明書（低騒音優先モード・据付場所）", url: MEL_INSTALL },
+  { label: "環境省 騒音に係る環境基準について", url: ENV_STANDARD },
   { label: "環境省 業務用冷凍空調機器ユーザーによる簡易点検の手引き（業務用エアコン編）", url: ENV_GUIDE },
   { label: "岡山市 騒音・振動関係の届出についてのよくある質問", url: OKAYAMA },
   { label: "名古屋市 騒音規制法、振動規制法及び条例における特定施設等の見直し", url: NAGOYA },
@@ -86,8 +97,10 @@ export default function OutdoorUnitNoisePage() {
         <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">
-            業務用エアコンの室外機の運転音は、カタログで「音響パワーレベル」または「音圧レベル」のdB値で示されます。日立は、業務用エアコンのJIS規格の改正に基づき、従来の音圧レベルから、距離や方向で変わらない音響パワーレベルに測定方法を変更したと説明しています。例として、三菱重工の1ファン室外ユニットは4・5馬力が70dB、6馬力が72dB（パワーレベル）です。
-            近隣への音が心配な場合は、置き場所の検討に加え、室外サイレントモードなど静音運転の機能を確認してください。室外機が騒音の規制の対象になるかは、自治体の条例と原動機の出力で決まります。
+            業務用エアコンの室外機の騒音は、三菱重工の1ファン室外ユニットの例で<strong>4・5馬力が70dB、6馬力が72dB（音響パワーレベル）</strong>です。これは機器が出す音の大きさを示す値で、離れた場所で聞こえる音の大きさ（音圧レベル）とは基準が異なります。日立は、業務用エアコンのJIS規格の改正に基づき、従来の音圧レベルから音響パワーレベルに測定方法を変更したと説明しています。
+          </p>
+          <p className="text-gray-800 leading-relaxed mt-3">
+            近隣への音を抑えるには、隣家に迷惑のかからない場所に置くことと、静音運転の機能を使うことを検討します。三菱電機の寒冷地向け室外ユニットの据付工事説明書では、<strong>低騒音優先モードで運転音が通常時より約3〜4dB低くなる</strong>とされています。設定には現地工事が必要で、外気温度などの条件によっては能力が不足することがあります。室外機が騒音の規制の対象になるかは、自治体の条例と原動機の出力で決まります。
           </p>
         </div>
 
@@ -95,21 +108,28 @@ export default function OutdoorUnitNoisePage() {
           caption="運転音の2つの表示の違い"
           head={["表示", "何をもとにした量か", "特徴"]}
           rows={levelRows}
-          note="日立 店舗・オフィス用エアコン「音響パワーレベル運転音とは」の説明より当サイトが整理しました。値の基準が異なるため、パワーレベルと音圧レベルの数値はそのまま比べられません。2026年11月20日確認。"
+          note="日立 店舗・オフィス用エアコン「音響パワーレベル運転音とは」の説明より当サイトが整理しました。値の基準が異なるため、パワーレベルと音圧レベルの数値はそのまま比べられません。2026年12月16日確認。"
         />
 
         <DataTable
           caption="室外ユニットの運転音の例（三菱重工 ハイパーインバータ 1ファン室外ユニット）"
           head={["馬力", "騒音（パワーレベル・dB）"]}
           rows={mhiRows}
-          note="三菱重工サーマルシステムズの公式ページの表より。2026年11月20日確認。"
+          note="三菱重工サーマルシステムズの公式ページの表より。2026年12月16日確認。"
+        />
+
+        <DataTable
+          caption="住宅のある地域の環境基準（道路に面する地域を除く）"
+          head={["地域の類型", "昼間（6時〜22時）", "夜間（22時〜翌6時）"]}
+          rows={envRows}
+          note="環境省「騒音に係る環境基準について」より。環境基準は、生活環境を保全し、人の健康の保護に資する上で維持されることが望ましい基準として地域ごとに定めた値で、住居等が影響を受ける騒音レベルで評価します。室外機1台ごとの規制値ではなく、カタログの音響パワーレベルとそのまま比べることもできません。2026年12月16日確認。"
         />
 
         <DataTable
           caption="騒音の規制の対象となる機器と出力の基準（例）"
           head={["法令・条例", "対象の機器", "出力の基準", "補足"]}
           rows={ruleRows}
-          note="札幌市・岡山市・名古屋市の公式ページの記載を当サイトが並べました。業務用エアコンの室外機がどの区分に当たるか、また他の自治体の基準は、設置する市区町村で異なります。2026年11月20日確認。"
+          note="札幌市・岡山市・名古屋市の公式ページの記載を当サイトが整理しました。業務用エアコンの室外機がどの区分に当たるか、また他の自治体の基準は、設置する市区町村で異なります。2026年12月16日確認。"
         />
 
         <section className="mb-8">
