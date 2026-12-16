@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/cost/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -937,7 +937,7 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/central-hvac/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -985,7 +985,7 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/hvac-construction/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1003,13 +1003,13 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/hvac-equipment/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/hvac-duct/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1027,7 +1027,7 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/heat-load/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1039,7 +1039,7 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/cooling-tower/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1117,7 +1117,7 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/static-pressure/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1135,7 +1135,7 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/mechanical-ventilation/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1153,7 +1153,37 @@
   </url>
   <url>
     <loc>https://kucho-pro-navi.com/guide/vav-cav/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kucho-pro-navi.com/guide/duct-pressure-loss/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kucho-pro-navi.com/guide/water-source-heat-pump/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kucho-pro-navi.com/guide/estimate/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kucho-pro-navi.com/guide/zoning/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kucho-pro-navi.com/guide/iaq/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

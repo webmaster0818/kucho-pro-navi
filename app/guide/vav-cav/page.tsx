@@ -113,7 +113,7 @@ export default function VavCavPage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連するガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">空気をつくる機器は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>、ユニットに使う電動のダンパーは<Link href="/guide/motor-damper/" className="text-[#1E40AF] underline">モーターダンパーとは</Link>、ダクトの抵抗と圧力は<Link href="/guide/static-pressure/" className="text-[#1E40AF] underline">静圧とは</Link>、熱源を含む全体の仕組みは<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>で取り上げています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">空気をつくる機器は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>、ユニットに使う電動のダンパーは<Link href="/guide/motor-damper/" className="text-[#1E40AF] underline">モーターダンパーとは</Link>、ダクトの抵抗と圧力は<Link href="/guide/static-pressure/" className="text-[#1E40AF] underline">静圧とは</Link>、熱源を含む全体の仕組みは<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>で取り上げています。区画の分け方は<Link href="/guide/zoning/" className="text-[#1E40AF] underline">空調のゾーニングとは</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

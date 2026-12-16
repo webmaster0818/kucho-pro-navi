@@ -118,7 +118,7 @@ export default function MechanicalVentilationPage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連するガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">1時間に空気が入れ替わる回数の計算は<Link href="/guide/air-change-rate/" className="text-[#1E40AF] underline">換気回数とは</Link>、熱を回収する換気設備は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、外気を自動で絞る装置は<Link href="/guide/motor-damper/" className="text-[#1E40AF] underline">モーターダンパーとは</Link>、建築物衛生法での空調設備との区分は<Link href="/guide/hvac-equipment/" className="text-[#1E40AF] underline">空調設備とは</Link>でご説明しています。火を使用する室の換気は<Link href="/guide/kitchen-heat/" className="text-[#1E40AF] underline">厨房の暑さ対策</Link>でも取り上げています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">1時間に空気が入れ替わる回数の計算は<Link href="/guide/air-change-rate/" className="text-[#1E40AF] underline">換気回数とは</Link>、熱を回収する換気設備は<Link href="/guide/heat-exchange-ventilation/" className="text-[#1E40AF] underline">全熱交換器とは</Link>、外気を自動で絞る装置は<Link href="/guide/motor-damper/" className="text-[#1E40AF] underline">モーターダンパーとは</Link>、建築物衛生法での空調設備との区分は<Link href="/guide/hvac-equipment/" className="text-[#1E40AF] underline">空調設備とは</Link>でご説明しています。火を使用する室の換気は<Link href="/guide/kitchen-heat/" className="text-[#1E40AF] underline">厨房の暑さ対策</Link>でも取り上げています。室内の空気の基準値は<Link href="/guide/iaq/" className="text-[#1E40AF] underline">IAQ（室内空気質）とは</Link>に掲載しています。</p>
         </section>
 
         <Faqs faqs={faqs} />

@@ -104,7 +104,7 @@ export default function CoolingTowerPage() {
 
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連する設備のガイド</h2>
-          <p className="text-sm text-gray-600 leading-relaxed">冷却塔を使う水冷式の熱源は<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、冷却水を使う熱源機の一つは<Link href="/guide/absorption-chiller/" className="text-[#1E40AF] underline">吸収式冷凍機とは</Link>、冷水を受け取る空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>・<Link href="/guide/fan-coil-unit/" className="text-[#1E40AF] underline">ファンコイルユニットとは</Link>でご説明しています。</p>
+          <p className="text-sm text-gray-600 leading-relaxed">冷却塔を使う水冷式の熱源は<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、冷却水を使う熱源機の一つは<Link href="/guide/absorption-chiller/" className="text-[#1E40AF] underline">吸収式冷凍機とは</Link>、冷水を受け取る空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>・<Link href="/guide/fan-coil-unit/" className="text-[#1E40AF] underline">ファンコイルユニットとは</Link>でご説明しています。冷却塔の水を冷暖房の熱源に使う方式は<Link href="/guide/water-source-heat-pump/" className="text-[#1E40AF] underline">水熱源ヒートポンプとは</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />

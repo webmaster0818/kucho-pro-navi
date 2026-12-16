@@ -125,7 +125,7 @@ export default function CostGuidePage() {
         <section className="mb-10">
           <h2 className="text-xl font-bold text-gray-800 mb-4">規模別・修理の費用について</h2>
           <p className="text-gray-700 text-sm leading-relaxed">
-            店舗の広さ別の設置費用や、ガス補充・部品交換などの修理費用は、機種・馬力・台数・設置条件・故障の内容で大きく変わります。金額は業者の見積もりで確認してください。見積もりでは、機器代・基本工事費・配管や電気の追加工事・既設機の撤去費用が分けて記載されているかを確認すると比較しやすくなります。
+            店舗の広さ別の設置費用や、ガス補充・部品交換などの修理費用は、機種・馬力・台数・設置条件・故障の内容で大きく変わります。金額は業者の見積もりで確認してください。見積もりでは、機器代・基本工事費・配管や電気の追加工事・既設機の撤去費用が分けて記載されているかを確認すると比較しやすくなります。内訳の項目と確認の仕方は<Link href="/guide/estimate/" className="text-[#1E40AF] underline">業務用エアコンの見積書の見方</Link>をご覧ください。
           </p>
         </section>
 

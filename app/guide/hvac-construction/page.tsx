@@ -90,7 +90,7 @@ export default function HvacConstructionPage() {
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>請負代金が500万円以上になる工事は、管工事の建設業許可を持つ業者かを確認します。確認方法は<Link href="/ranking/" className="text-[#1E40AF] underline">業務用エアコン業者のおすすめランキング</Link>でご説明しています。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>既設の業務用エアコンを入れ替える工事では、廃棄時のフロン類の引渡しなど管理者の義務があります。詳しくは<Link href="/guide/fron-law/" className="text-[#1E40AF] underline">フロン排出抑制法と業務用エアコン</Link>をご覧ください。</span></li>
-            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>工事後の確認は<Link href="/guide/test-run/" className="text-[#1E40AF] underline">業務用エアコンの試運転</Link>、費用の目安は<Link href="/guide/cost/" className="text-[#1E40AF] underline">業務用エアコンの費用相場</Link>でご説明しています。</span></li>
+            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>工事後の確認は<Link href="/guide/test-run/" className="text-[#1E40AF] underline">業務用エアコンの試運転</Link>、費用の目安は<Link href="/guide/cost/" className="text-[#1E40AF] underline">業務用エアコンの費用相場</Link>でご説明しています。見積書の項目は<Link href="/guide/estimate/" className="text-[#1E40AF] underline">業務用エアコンの見積書の見方</Link>をご覧ください。</span></li>
           </ul>
         </section>
 

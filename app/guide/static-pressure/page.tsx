@@ -140,7 +140,7 @@ export default function StaticPressurePage() {
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">関連するガイド</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">ダクトの種類と圧力の区分は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、静圧を取りやすい送風機は<Link href="/guide/sirocco-fan/" className="text-[#1E40AF] underline">シロッコファンとは</Link>、ダクト形の室内機は<Link href="/guide/type/duct/" className="text-[#1E40AF] underline">天井埋込ダクト形・ビルトイン形</Link>、必要な風量の求め方は<Link href="/guide/air-change-rate/" className="text-[#1E40AF] underline">換気回数とは</Link>で扱っています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">ダクトの種類と圧力の区分は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、静圧を取りやすい送風機は<Link href="/guide/sirocco-fan/" className="text-[#1E40AF] underline">シロッコファンとは</Link>、ダクト形の室内機は<Link href="/guide/type/duct/" className="text-[#1E40AF] underline">天井埋込ダクト形・ビルトイン形</Link>、必要な風量の求め方は<Link href="/guide/air-change-rate/" className="text-[#1E40AF] underline">換気回数とは</Link>で扱っています。ダクト側の抵抗の計算式は<Link href="/guide/duct-pressure-loss/" className="text-[#1E40AF] underline">ダクトの圧力損失とは</Link>をご覧ください。</p>
         </section>
 
         <Faqs faqs={faqs} />
