@@ -64,6 +64,7 @@ const makers = [
     items: [
       "既設配管・配線を利用した「簡単リニューアル」を案内。洗浄レスで既設配管を使う場合の施工手順や注意事項を公式に掲載",
       "配管洗浄した場合は、新設と同じ配管長まで対応できる",
+      "2027年3月以前の製造品は、リニューアルキットが必要な場合がある",
       "既設配線は3方式（B方式・e方式〈e-LINE〉・C方式）で利用できる",
       "寒さ知らず、寒さ知らずマルチ-mini、フレックスマルチ-miniリニューアル型は、室外ユニットのスイッチ設定が必要",
     ],
@@ -103,7 +104,7 @@ const faqs = [
   },
   {
     q: "東芝キヤリアの更新対応は掲載していますか？",
-    a: "掲載していません。東芝キヤリアの公式サイトは2026年11月1日の確認時点でメンテナンス中（表示できない状態）だったため、今日確認できた5社のみを掲載しています。",
+    a: "掲載していません。東芝キヤリアの公式サイトは2026年11月1日の確認時点でメンテナンス中（表示できない状態）だったため、確認できた5社を掲載しています。",
   },
 ];
 
@@ -114,9 +115,14 @@ const sources = [
   { label: "三菱重工 更新専用冷暖フリーマルチR-LXR4", url: `${MHI_BIZ}multi-air-conditioner-for-building/cwfree-multi-r-lx4/` },
   { label: "三菱重工 更新専用標準床置ダクトASVRPシリーズ", url: `${MHI_BIZ}air-conditioner-for-factory/asvrp-series/` },
   { label: "ダイキン工業 ダイキンの施工（配線・配管の再利用）", url: "https://www.ac.daikin.co.jp/shopoffice/products/construction" },
-  { label: "日立 リニューアルへの対応", url: "https://www.hitachi-gls.co.jp/products/office/outunit/renewal.html" },
   { label: "パナソニック XEPHY Premium（「更新機を選ぶ」の掲載ページ）", url: "https://panasonic.co.jp/hvac-cc/biz/products/pac/outdoor-xephy-premium/" },
   { label: "パナソニック 空調機器買い替え提案システム（P-SPEC）", url: "https://hvac.panasonic.com/replace/DispCate.do?volumeName=00001" },
+];
+
+const sources1217 = [
+  { label: "国土交通省 公共建築改修工事標準仕様書（機械設備工事編）令和7年版（修補版） 第3編 1.2.1 マルチパッケージ形空気調和機", url: "https://www.mlit.go.jp/gobuild/content/001967517.pdf" },
+  { label: "環境省「フロン排出抑制法」ポータルサイト 廃棄時回収", url: "https://www.env.go.jp/earth/furon/operator/haiki.html" },
+  { label: "日立グローバルライフソリューションズ リニューアルへの対応", url: "https://www.hitachi-gls.co.jp/products/office/outunit/renewal.html" },
 ];
 
 export default function RenewalModelPage() {
@@ -128,11 +134,24 @@ export default function RenewalModelPage() {
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
           業務用エアコンの更新専用機種と既設配管の再利用｜各社の対応
         </h1>
-        <UpdatedNote />
+        <UpdatedNote checked="2026-12-17" label="国土交通省・環境省・日立の公式ページ" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">
-            業務用エアコンを入れ替えるとき、既設の冷媒配管や配線をそのまま使えると、天井裏やパイプシャフト内の配管撤去・敷設が不要になり、工期と工事の手間を抑えられます。メーカーの対応は2通りあり、三菱電機の「リプレースFitマルチ」や三菱重工の「更新専用冷暖フリーマルチR-LXR4」のように入れ替え専用の機種を用意している場合と、ダイキン・日立のように通常の機種で既設配管の再利用に対応している場合があります。どちらの場合も、配管の種類や老朽化の状態によっては再利用できません。並びは掲載の都合によるもので、順位ではありません。
+            <strong>既設の冷媒配管は、種類・耐圧・老朽化の状態が新しい機種の条件に合えば、業務用エアコンの入れ替え後も使えます。</strong>天井裏やパイプシャフト内の配管撤去・敷設が不要になり、工期と工事の手間を抑えられます。メーカーの対応は、三菱電機の「リプレースFitマルチ」や三菱重工の「更新専用冷暖フリーマルチR-LXR4」のように入れ替え専用の機種を用意している場合と、ダイキン・日立のように通常の機種で既設配管の再利用に対応している場合の2通りです。
           </p>
+          <p className="font-bold text-gray-900 mt-4 mb-2">既設配管を使う入れ替えで、見積もり前に確かめること</p>
+          <ul className="space-y-2 text-gray-800 leading-relaxed list-disc pl-5">
+            <li>
+              <strong>既設機の冷媒と新しい機種の機能</strong>：国土交通省の公共建築改修工事標準仕様書（令和7年版）は、既設配管を再利用するマルチパッケージ形空調機の機能として、運転時の冷媒圧力の調節と、必要に応じた既設配管内の油等の回収を挙げ、適用は工事ごとの特記によるとしています。
+            </li>
+            <li>
+              <strong>配管洗浄と追加部品の有無</strong>：日立の店舗・オフィス用エアコンは、配管洗浄をした場合は新設と同じ配管長まで対応し、2027年3月以前の製造品はリニューアルキットが必要な場合があります。
+            </li>
+            <li>
+              <strong>既設機のフロン類の回収</strong>：撤去する業務用エアコンのフロン類は、第一種フロン類充塡回収業者に回収を依頼し、回収依頼書の交付等を行います（環境省）。
+            </li>
+          </ul>
+          <p className="text-sm text-gray-600 mt-3">メーカーの並びは掲載の都合によるもので、順位ではありません。</p>
         </div>
 
         <DataTable
@@ -192,6 +211,7 @@ export default function RenewalModelPage() {
 
         <Faqs faqs={faqs} />
 
+        <Sources sources={sources1217} checked="2026-12-17" label="公的機関・メーカー公式ページ" />
         <Sources sources={sources} />
       </main>
       <SiteFooter />
