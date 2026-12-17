@@ -112,7 +112,7 @@ export default function ZoningPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>営業時間の前後や休日に使う部屋</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>間仕切りを変える予定、人数や機器が増える予定</span></li>
           </ul>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">部屋ごとに風量を変える仕組みは<Link href="/guide/vav-cav/" className="text-[#1E40AF] underline">CAV・VAVとは</Link>、区画ごとの能力の考え方は<Link href="/guide/heat-load/" className="text-[#1E40AF] underline">熱負荷計算とは</Link>、複数の室内機を個別に動かす方式は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンの解説</Link>、まとめて管理する機器は<Link href="/guide/central-control/" className="text-[#1E40AF] underline">集中管理の解説</Link>で取り上げています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">部屋ごとに風量を変える仕組みは<Link href="/guide/vav-cav/" className="text-[#1E40AF] underline">CAV・VAVとは</Link>、区画ごとの能力の考え方は<Link href="/guide/heat-load/" className="text-[#1E40AF] underline">熱負荷計算とは</Link>、複数の室内機を個別に動かす方式は<Link href="/guide/building-multi/" className="text-[#1E40AF] underline">ビル用マルチエアコンの解説</Link>、まとめて管理する機器は<Link href="/guide/central-control/" className="text-[#1E40AF] underline">集中管理の解説</Link>、運転時間と起動・停止の時刻の決め方は<Link href="/guide/continuous-operation/" className="text-[#1E40AF] underline">業務用エアコンはつけっぱなしにするべきか</Link>で取り上げています。</p>
         </section>
 
         <Faqs faqs={faqs} />
