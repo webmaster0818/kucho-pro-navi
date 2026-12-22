@@ -36,6 +36,8 @@ interface Area {
   title: string;
   description: string;
   updated: string;
+  /** 受付状況だけを確認し直した日（補助内容・対応エリアの確認日は updated） */
+  statusCheckedAt?: string;
   subsidies: Subsidy[];
   companies: AreaCompany[];
   coldRegion: boolean;
@@ -79,6 +81,7 @@ export default async function AreaPage(props: {
   const others = areas.filter((a) => a.slug !== area.slug && !a.city);
   const cities = areas.filter((a) => a.slug !== area.slug && a.city);
   const checked = fmt(area.updated);
+  const statusChecked = fmt(area.statusCheckedAt ?? area.updated);
 
   return (
     <>
@@ -89,7 +92,10 @@ export default async function AreaPage(props: {
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{area.title}</h1>
         <p className="text-gray-600 leading-relaxed mb-2 text-lg">{area.description}</p>
         <p className="text-xs text-gray-500 mb-8">
-          最終更新：<time dateTime={area.updated}>{checked}</time>（補助金・対応エリアは同日に各公式サイトで確認）
+          最終更新：<time dateTime={area.statusCheckedAt ?? area.updated}>{statusChecked}</time>
+          {area.statusCheckedAt
+            ? `（受付の状況は同日、補助の内容・対応エリアは${checked}に各公式サイトで確認）`
+            : "（補助金・対応エリアは同日に各公式サイトで確認）"}
         </p>
 
         {area.subsidies.map((s) => (
@@ -105,7 +111,7 @@ export default async function AreaPage(props: {
               ))}
             </ul>
             <div className="bg-white border border-blue-100 rounded-lg p-4 mb-3">
-              <p className="text-sm font-bold text-gray-800 mb-1">受付の状況（{checked}確認）</p>
+              <p className="text-sm font-bold text-gray-800 mb-1">受付の状況（{statusChecked}確認）</p>
               <p className="text-sm text-gray-700 leading-relaxed">{s.status}</p>
             </div>
             {s.cautions.length > 0 && (

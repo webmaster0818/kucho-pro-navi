@@ -8,19 +8,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/guide/timing/" },
   title: "業務用エアコンの入れ替え・設置はいつ発注すべき？工事が混む時期と2026年の補助金カレンダー【2026年10月】",
   description:
-    "業務用エアコンの発注に適した時期をご説明します。夏前・故障の多い時期に工事枠が逼迫する理由、発注から設置までのリードタイム、2026年（令和8年度）に業務用空調で利用できる補助金の公募状況を、実施機関の公式情報にもとづきカレンダー形式で掲載しています。",
+    "業務用エアコンの入れ替えを計画する時期を、JISの算出条件にある冷房・暖房の期間と、2026年（令和8年度）に業務用空調で利用できる補助金の公募状況からご説明します。補助金の受付期間と終了日は、実施機関の公式情報にもとづき掲載しています。",
 };
 
-const monthCalendar = [
-  { month: "1〜2月", demand: "やや落ち着き", note: "暖房故障への対応はあるものの、更新工事の日程は比較的組みやすい時期です。次の夏に向けた計画的な発注に適しています。", ease: "◎" },
-  { month: "3〜4月", demand: "上昇", note: "新年度・改装に合わせた発注が増え始めます。夏前の繁忙期より前のため、工事枠は比較的確保しやすい時期です。", ease: "○" },
-  { month: "5〜6月", demand: "混み始め", note: "梅雨明け・猛暑前の発注集中により、工事枠が急速に埋まります。夏に使用する予定の場合は、遅くともこの時期までの発注をおすすめします。", ease: "△" },
-  { month: "7〜8月", demand: "最繁忙", note: "猛暑により故障が集中し、工事が最も混み合います。緊急対応は割高・順番待ちになりやすく、計画的な更新には適していません。", ease: "×" },
-  { month: "9〜10月", demand: "落ち着き（発注に適した時期）", note: "夏の繁忙期が終わる端境期です。相見積もりや工事日程の調整に時間をかけやすく、冬前の暖房更新にも間に合います。", ease: "◎" },
-  { month: "11〜12月", demand: "冬前で上昇", note: "暖房シーズン前の2度目の繁忙期です。年末は工事が止まりやすいため、余裕を持った発注をおすすめします。", ease: "○" },
+// 冷房・暖房の期間は日立「APF2015とは」（JIS B 8616 の算出条件・東京）による。2026年12月22日確認。
+const seasonRows = [
+  { period: "4月上旬〜5月上旬", use: "店舗は冷房・暖房とも期間外（4月4日〜5月6日）。事務所は4月19日から冷房期間", plan: "冷房を使い始める前に試運転と更新の要否を確かめる時期です。令和8年度の自治体の補助は4月〜6月に受付を始めた例があります（岩手県4月16日、福井県5月29日、奈良県6月25日）。" },
+  { period: "5月上旬〜10月中旬", use: "冷房期間（店舗5月7日〜10月17日・事務所4月19日〜11月11日）", plan: "工事中は冷房が止まるため、営業日や使用時間を避けた日程の調整が必要です。" },
+  { period: "10月中旬〜11月中旬", use: "店舗は冷房・暖房とも期間外（10月18日〜11月16日）。事務所は11月12日〜12月2日が期間外", plan: "冷暖房を止めて工事をしやすい時期です。補助を使う場合は、年度内の受付が続いているかを先に確認します。" },
+  { period: "11月中旬〜4月上旬", use: "暖房期間（店舗11月17日〜4月3日・事務所12月3日〜3月15日）", plan: "冷房専用で使っている機器の更新や、次の年度の補助に向けた現地調査・見積もりに充てられる時期です。" },
 ];
 
-// 2026年（令和8年度）業務用空調に使える補助金。すべて実施機関の公式情報で確認（基準日2026年10月17日。各自治体の行は2026年11月3日に再確認）。
+// 2026年（令和8年度）業務用空調に使える補助金。すべて実施機関の公式情報で確認（基準日2026年10月17日。各自治体の行は2026年11月3日、東京都・札幌市は2026年12月22日に再確認）。
 // 補助率・締切・予算残は各公募要領で最終確認が必要な箇所を「要公式確認」として残す。
 const subsidies: { name: string; org: string; target: string; rate: string; status: string; source: string; links?: { label: string; url: string }[] }[] = [
   {
@@ -36,7 +35,7 @@ const subsidies: { name: string; org: string; target: string; rate: string; stat
     org: "環境省／SII",
     target: "既存建築物の外皮高断熱化とあわせた高効率空調等の導入が対象です",
     rate: "補助率は公募要領にてご確認ください",
-    status: "公募中です（2026年6月4日〜12月24日23:59締切。公募期間は2026年11月10日のお知らせで延長されました。交付決定額の合計が予算額に達した場合は、期間内でも受付終了）。空調更新に利用できる国の制度として有力な選択肢です（2026年12月1日に公式サイトで確認）",
+    status: "公募期間は2026年6月4日〜12月24日23:59です（2026年11月10日のお知らせで延長）。交付決定額の合計が予算額に達した場合は、期間内でも受付を終了します（2026年12月1日に公式サイトで確認）",
     source: "bl-renos.jp/r8/about/",
   },
   {
@@ -44,7 +43,7 @@ const subsidies: { name: string; org: string; target: string; rate: string; stat
     org: "東京都／クール・ネット東京",
     target: "高効率空調が対象として明記されています",
     rate: "最大3/4・上限4,500万円（他 2/3・上限2,500万／1,000万円）",
-    status: "令和8年度は年6回の受付です。第4回（9月16日〜10月2日）は受付を終了し、第5回は2026年11月9日〜11月20日、第6回は2027年1月18日〜1月29日です（各回で予算を超過した場合は抽選）（2026年10月17日に公式サイトで確認）",
+    status: "令和8年度は年6回の受付です。第5回（11月9日〜11月20日）は受付を終了し、次の第6回は2027年1月18日〜1月29日です（各回で予算を超過した場合は抽選）（2026年12月22日に公式サイトで確認）",
     source: "tokyo-co2down.jp/subsidy/zeroemi-shoene/",
   },
   {
@@ -52,14 +51,14 @@ const subsidies: { name: string; org: string; target: string; rate: string; stat
     org: "各都道府県・市",
     target: "中小事業者による高効率空調等の導入が対象です",
     rate: "1/3〜3/4・上限500万円（神奈川県・埼玉県・大阪府・札幌市の公式サイトで確認できた範囲。埼玉県のスマートCO2排出削減設備導入事業の高効率省エネルギー設備への更新は1/3以内・上限300万円、神奈川県は県の認定・認証を受けた事業者は上限600万円）",
-    status: "補助率は神奈川県が3分の1、埼玉県が1/3以内または1/2、大阪府が2分の1以内、札幌市が4分の3です。公募の状況は自治体・年度によって異なります。各自治体の公式サイトでご確認ください（2026年11月3日に各公式サイトで確認）",
-    source: "各自治体公式サイト（2026年11月3日確認）",
+    status: "補助率は神奈川県が3分の1、埼玉県が1/3以内または1/2、大阪府が2分の1以内、札幌市が4分の3です。令和8年度の受付は、大阪府が6月30日、神奈川県が8月6日、埼玉県が11月18日（スマートCO2排出削減設備導入事業）と11月30日（緊急対策枠）に終了し、札幌市も募集を終了しています（埼玉県は2026年12月1日、札幌市は2026年12月22日、ほかは2026年11月3日に各公式サイトで確認）",
+    source: "各自治体公式サイト",
     links: [
       { label: "神奈川県「中小企業省エネルギー設備導入費等補助金」", url: "https://www.pref.kanagawa.jp/docs/ap4/cnt/f7226/shouenesetubihojokin.html" },
       { label: "埼玉県「令和8年度 スマートCO2排出削減設備導入事業」", url: "https://www.pref.saitama.lg.jp/a0502/hojokin/r8co2hojo.html" },
       { label: "埼玉県「CO₂排出削減設備導入補助金【緊急対策枠】」", url: "https://www.pref.saitama.lg.jp/a0502/hojokin/r7co2hojo-kinkyutaisaku.html" },
       { label: "大阪府「令和8年度中小事業者高効率空調機導入支援事業補助金」", url: "https://www.pref.osaka.lg.jp/o120020/eneseisaku/sec/r08hojokin-pac.html" },
-      { label: "札幌市「製造業省エネルギー設備導入補助金」", url: "https://www.city.sapporo.jp/keizai/seizo/shien/seizougyousyouene.html" },
+      { label: "札幌市「製造業省エネルギー設備導入補助金」", url: "https://www.city.sapporo.jp/s389/187427.html" },
     ],
   },
   {
@@ -75,11 +74,11 @@ const subsidies: { name: string; org: string; target: string; rate: string; stat
 const faqs = [
   {
     q: "業務用エアコンの発注から設置まで、どれくらいかかりますか？",
-    a: "現地調査→見積もり→発注→工事の流れで、一般的には2〜4週間程度が目安です。大型機・特注機は納期によりさらに延び、7〜8月の繁忙期は工事枠の順番待ちによりリードタイムが延びやすくなります。使用したい時期から逆算し、余裕を持って発注することをおすすめします。",
+    a: "現地調査→見積もり→発注→工事の順に進みます。日数は機種の納期・工事の内容・業者の日程で変わるため、見積もりの際に機器の納期と工事日の候補を確認してください。補助金を使う場合は、交付決定を受けてから契約・発注する制度が多いため、その審査期間も加えて計画します。",
   },
   {
-    q: "いつ発注するのが一番お得ですか？",
-    a: "故障後に夏場に発注する場合が最も不利になります（割高・順番待ち）。工事枠に余裕のある端境期（春の3〜4月、秋の9〜10月）に計画的に更新し、利用できる補助金の公募時期に合わせることをおすすめします。",
+    q: "補助金を使う場合、いつ準備を始めればよいですか？",
+    a: "年度の受付が始まる前に、現地調査と見積もりを済ませておくと申請に間に合いやすくなります。令和8年度は、岩手県が4月16日、福井県が5月29日、奈良県が6月25日に受付を始め、栃木県や大分県は予定の期限より前に募集を終了しました。",
   },
   {
     q: "補助金はいつ申請できますか？",
@@ -108,52 +107,55 @@ export default function TimingGuidePage() {
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 leading-snug">
           業務用エアコンの入れ替え・設置はいつ発注すべき？工事が混む時期と2026年の補助金カレンダー
         </h1>
-        <p className="text-xs text-slate-500 mb-6">補助金の公募状況の確認日：2026年10月17日（省エネ・非化石転換補助金は2026年10月31日、各自治体の省エネ設備導入補助は2026年11月3日、脱炭素ビルリノベ2026事業は2026年12月1日） ／ 最終更新日：2026年12月1日 ／ 空調プロナビ編集部</p>
+        <p className="text-xs text-slate-500 mb-6">補助金の公募状況の確認日：東京都・札幌市は2026年12月22日、脱炭素ビルリノベ2026事業は2026年12月1日、省エネ・非化石転換補助金は2026年10月31日 ／ 最終更新日：2026年12月22日 ／ 空調プロナビ編集部</p>
 
         {/* 結論即答 */}
         <div className="bg-sky-50 border border-sky-100 rounded-xl p-5 mb-8">
           <p className="font-bold text-sky-800 mb-1">発注時期の要点</p>
           <p className="text-sm text-slate-700 leading-relaxed">
-            業務用エアコンは<strong>故障後に夏場に発注する場合が最も不利</strong>になります（割高・工事の順番待ち）。工事枠が空きやすい<strong>端境期（春の3〜4月・秋の9〜10月）に計画的に更新</strong>し、
-            <strong>利用できる補助金の公募時期に合わせる</strong>ことをおすすめします。使用したい時期から、発注・工事のリードタイム（目安2〜4週間。繁忙期は延長）を逆算してください。
+            業務用エアコンの入れ替えは、<strong>冷房と暖房のどちらも使わない時期（店舗では4月上旬〜5月上旬と10月中旬〜11月中旬）</strong>に工事日を置くと、冷暖房を止める影響を抑えられます。
+            補助金を使う場合は、<strong>受付開始の前に現地調査と見積もりを済ませる</strong>ことをおすすめします。令和8年度は、栃木県が12月25日の期限を待たずに12月9日のお知らせで、大分県も12月28日の期限より前に、募集の終了を公表しました。
           </p>
         </div>
 
         {/* 月別カレンダー */}
         <section className="mb-10">
-          <h2 className="text-xl font-bold text-slate-900 mb-3 border-l-4 border-sky-500 pl-3">工事枠が逼迫する時期（月別カレンダー）</h2>
+          <h2 className="text-xl font-bold text-slate-900 mb-3 border-l-4 border-sky-500 pl-3">冷房・暖房の期間と、入れ替えを計画する時期</h2>
           <p className="text-sm text-slate-600 leading-relaxed mb-4">
-            業務用空調の工事は、猛暑で故障が集中する<strong>7〜8月</strong>に最も混み合います。夏に使用する予定の場合は、遅くとも<strong>5〜6月まで</strong>に発注することをおすすめします。
+            業務用エアコンの省エネ性能（APF2015）の算出では、東京の店舗と事務所をモデルに冷房・暖房の期間が決められています。この期間を目安にすると、工事で冷暖房を止めやすい時期が分かります。実際の使用期間は、地域や業種で異なります。
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-slate-200 rounded-lg min-w-[560px]">
               <thead>
                 <tr className="bg-slate-50 text-left">
                   <th className="px-3 py-2.5 border-b border-slate-200 font-bold whitespace-nowrap">時期</th>
-                  <th className="px-3 py-2.5 border-b border-slate-200 font-bold whitespace-nowrap">混み具合</th>
-                  <th className="px-3 py-2.5 border-b border-slate-200 font-bold whitespace-nowrap text-center">発注しやすさ</th>
-                  <th className="px-3 py-2.5 border-b border-slate-200 font-bold">状況</th>
+                  <th className="px-3 py-2.5 border-b border-slate-200 font-bold">冷房・暖房の期間（東京）</th>
+                  <th className="px-3 py-2.5 border-b border-slate-200 font-bold">入れ替えの計画</th>
                 </tr>
               </thead>
               <tbody>
-                {monthCalendar.map((m) => (
-                  <tr key={m.month} className="border-b border-slate-100 last:border-0">
-                    <td className="px-3 py-2.5 font-bold text-slate-800 whitespace-nowrap">{m.month}</td>
-                    <td className="px-3 py-2.5 text-slate-700 whitespace-nowrap">{m.demand}</td>
-                    <td className="px-3 py-2.5 text-center text-lg">{m.ease}</td>
-                    <td className="px-3 py-2.5 text-slate-600 leading-relaxed">{m.note}</td>
+                {seasonRows.map((m) => (
+                  <tr key={m.period} className="border-b border-slate-100 last:border-0">
+                    <td className="px-3 py-2.5 font-bold text-slate-800 whitespace-nowrap">{m.period}</td>
+                    <td className="px-3 py-2.5 text-slate-700 leading-relaxed">{m.use}</td>
+                    <td className="px-3 py-2.5 text-slate-600 leading-relaxed">{m.plan}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="text-xs text-slate-500 mt-3 leading-relaxed">
+            出典：
+            <a href="https://www.hitachi-gls.co.jp/products/office/knowledge/apf.html" target="_blank" rel="nofollow noopener" className="underline">日立グローバルライフソリューションズ「APF2015とは」</a>
+            （冷房・暖房の期間）、各県の公式ページ（補助の受付期間）。2026年12月22日確認。工事の混み具合は業者・地域・年によって異なるため、見積もりの際に工事日の候補をご確認ください。
+          </p>
         </section>
 
         {/* リードタイム */}
         <section className="mb-10">
           <h2 className="text-xl font-bold text-slate-900 mb-3 border-l-4 border-sky-500 pl-3">発注から設置までのリードタイム</h2>
           <p className="text-sm text-slate-700 leading-relaxed">
-            一般的な流れは <strong>①現地調査 → ②見積もり → ③発注 → ④工事</strong> で、目安は<strong>2〜4週間</strong>です。大型機・特注機は納期によりさらに延び、7〜8月の繁忙期は工事枠の順番待ちによりリードタイムが延びやすくなります。補助金を利用する場合は、<strong>工事前に交付決定が必要な制度が多い</strong>ため、その期間も見込んでください。費用の目安は
+            一般的な流れは <strong>①現地調査 → ②見積もり → ③発注 → ④工事</strong> です。日数は機種の納期・工事の内容・業者の日程で変わるため、見積もりの際に機器の納期と工事日の候補を確認してください。補助金を利用する場合は、<strong>工事前に交付決定が必要な制度が多い</strong>ため、その期間も見込んでください。費用の目安は
             <Link href="/cost-index/" className="text-sky-700 font-bold hover:underline">坪数×馬力×費用 早見インデックス</Link>
             で確認できます。工事の最後に行う試運転の確認事項は
             <Link href="/guide/test-run/" className="text-sky-700 underline">業務用エアコンの試運転</Link>
@@ -165,7 +167,7 @@ export default function TimingGuidePage() {
         <section className="mb-10">
           <h2 className="text-xl font-bold text-slate-900 mb-3 border-l-4 border-sky-500 pl-3">2026年（令和8年度）業務用空調に使える補助金</h2>
           <p className="text-sm text-slate-600 leading-relaxed mb-4">
-            業務用空調の更新に利用できる主な補助金を、<strong>実施機関の公式情報で確認</strong>のうえ掲載しています（基準日2026年10月17日）。補助率・締切・予算残は各公募要領で変わるため、<strong>申請前に必ず公式の最新情報をご確認ください</strong>。補助金は予算に達すると早期終了します。
+            業務用空調の更新に利用できる主な補助金を、<strong>実施機関の公式情報で確認</strong>のうえ掲載しています。確認日は各制度の「状況」に記載しています。補助率・締切・予算残は各公募要領で変わるため、<strong>申請前に必ず公式の最新情報をご確認ください</strong>。補助金は予算に達すると早期終了します。
           </p>
           <div className="space-y-4">
             {subsidies.map((s) => (
@@ -191,7 +193,7 @@ export default function TimingGuidePage() {
             ))}
           </div>
           <p className="text-sm text-slate-700 leading-relaxed mt-4">
-            都道府県・市の制度の要件と受付状況（東京都〜北海道は2026年11月3日、茨城県〜福岡県は11月4日、岩手県〜鹿児島県は11月5日、島根県〜佐賀県は11月6日、長野県〜石川県は11月7日、栃木県以降は11月8日確認）：
+            都道府県・市の制度の要件と受付状況（東京都〜北海道は2026年11月3日、茨城県〜福岡県は11月4日、岩手県〜鹿児島県は11月5日、島根県〜佐賀県は11月6日、長野県〜石川県は11月7日、栃木県以降は11月8日確認。東京都・北海道・福井県・岩手県・兵庫県・栃木県・奈良県・大分県の受付状況は12月22日に再確認）：
             <Link href="/area/tokyo/" className="text-sky-700 underline">東京都</Link>・
             <Link href="/area/kanagawa/" className="text-sky-700 underline">神奈川県</Link>・
             <Link href="/area/saitama/" className="text-sky-700 underline">埼玉県</Link>・
