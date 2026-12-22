@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/company/denki-koujikouji-110" },
 };
 
-const UPDATED = "2026年12月12日";
+const UPDATED = "2026年12月23日";
 
 const toc = [
   { id: "summary", label: "電気工事110番とは" },
   { id: "company", label: "運営会社・基本情報" },
   { id: "kankisen", label: "換気扇110番は悪質？運営会社・料金・契約の仕組み" },
   { id: "good", label: "良い口コミ・評判" },
-  { id: "bad", label: "注意点（公式の注記・利用規約から）" },
+  { id: "bad", label: "気になる口コミ・評判と注意点" },
   { id: "merit", label: "メリット・デメリット" },
   { id: "fit", label: "向いている事業者・向いていない事業者" },
   { id: "price", label: "料金・利用の仕組み" },
@@ -49,6 +49,10 @@ const goodReviews = [
 ];
 
 const faqs = [
+  {
+    q: "電気工事110番に悪い口コミはありますか？",
+    a: "EPARKくらしのレスキューに、本文つきの低い評価が2件あります。担当者からの連絡が2週間後と案内されたという総合1の口コミ（2026年11月30日投稿）と、地方では深夜や早朝に対応する業者がいなかったという総合1.4の口コミ（2025年6月4日投稿）です。同じページの評価表示は4.75（お客さまの声8件）です（2026年12月23日確認）。急ぐ場合は、加盟店から連絡が来る日と訪問できる日を電話で確認してください。",
+  },
   {
     q: "電気工事110番とはどんなサービスですか？",
     a: "電気工事110番は、漏電修理・コンセント工事・エアコン工事・換気扇工事などの電気まわりのトラブルに、全国・24時間365日の受付で対応するWebサービスです。受付後、加盟している地域の業者が現場に伺う仕組みです。",
@@ -81,7 +85,7 @@ const articleJsonLd = {
   headline:
     "電気工事110番・換気扇110番は悪質？口コミ・評判と料金・契約の仕組みを公式で確認",
   datePublished: "2026-06-10",
-  dateModified: "2026-12-12",
+  dateModified: "2026-12-23",
   author: { "@type": "Organization", name: "空調プロナビ編集部" },
   publisher: { "@type": "Organization", name: "空調プロナビ" },
 };
@@ -136,7 +140,7 @@ export default function Page() {
           <div className="mt-4 flex items-center gap-3 text-sm text-slate-500">
             <span>空調プロナビ編集部</span>
             <span className="text-slate-300">|</span>
-            <time dateTime="2026-12-12">最終更新：{UPDATED}</time>
+            <time dateTime="2026-12-23">最終更新：{UPDATED}</time>
           </div>
           <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col items-center sm:items-start gap-3">
             <p className="text-xs font-bold text-slate-500">【PR】本ページは電気工事110番の広告を含みます</p>
@@ -164,6 +168,7 @@ export default function Page() {
             <strong className="font-semibold text-slate-900">電気工事110番の評判</strong>
             は、公式サイトの「最新の口コミ」で確認できます。2026年12月12日時点の5件（11月24日〜30日・神奈川県、千葉県、広島県、大阪府、佐賀県）はすべて★5で、対応の早さや説明のわかりやすさを評価しています。
             ただし、運営会社（シェアリングテクノロジー株式会社）が載せている声で、第三者の口コミサイトの評価ではありません。
+            第三者の掲載では、EPARKくらしのレスキューの評価表示が4.75（お客さまの声8件）である一方、本文つきの口コミ2件は総合1と1.4で、担当者からの連絡の遅さと深夜・早朝の対応への不満でした（2026年12月23日確認）。
             作業するのは地域の加盟店です。料金は漏電修理5,500円〜、コンセント工事6,600円〜、エアコン工事7,700円〜（税込の最低額）で、加盟店やエリアによっては調査・見積もりに費用がかかる場合があります。
           </p>
           <p className="mt-4 text-sm leading-7 text-slate-500">
@@ -194,7 +199,7 @@ export default function Page() {
           <div className="rounded-2xl border border-teal-200 bg-teal-50/60 p-6">
             <p className="font-bold text-teal-800 mb-2">電気工事110番の評判の要点</p>
             <p className="text-[0.95rem] leading-7 text-slate-700">
-              電気工事110番は<strong className="font-semibold">24時間受付の電気・空調トラブル対応窓口</strong>（運営：シェアリングテクノロジー株式会社・実作業は加盟店）です。公式サイトには対応の早さや説明のわかりやすさを評価する口コミが掲載されています。一方で、公式の注記と利用規約では<strong className="font-semibold">料金・日時は加盟店やエリアで変わること、契約の相手は加盟店であること</strong>が示されています。作業範囲と料金の内訳は、着手前にご確認ください。詳しくは<a href="#good" className="text-teal-700 underline underline-offset-4">実際の口コミ</a>と<a href="#price" className="text-teal-700 underline underline-offset-4">料金の仕組み</a>をご覧ください。
+              電気工事110番は<strong className="font-semibold">24時間受付の電気・空調トラブル対応窓口</strong>（運営：シェアリングテクノロジー株式会社・実作業は加盟店）です。公式サイトには対応の早さや説明のわかりやすさを評価する口コミが掲載されています。一方で、EPARKには連絡の遅さや深夜・早朝の対応に関する低い評価の口コミもあります。公式の注記と利用規約では<strong className="font-semibold">料金・日時は加盟店やエリアで変わること、契約の相手は加盟店であること</strong>が示されています。作業範囲と料金の内訳は、着手前にご確認ください。詳しくは<a href="#good" className="text-teal-700 underline underline-offset-4">良い口コミ</a>、<a href="#price" className="text-teal-700 underline underline-offset-4">料金の仕組み</a>、<a href="#bad" className="text-teal-700 underline underline-offset-4">気になる口コミ</a>をご覧ください。
             </p>
           </div>
         </div>
@@ -350,7 +355,7 @@ export default function Page() {
               ))}
             </div>
             <p className="mt-4 text-xs text-slate-400">
-              ※運営会社が自社サイトに掲載している口コミで、第三者の口コミサイトの評価ではありません。出典（掲載サイト）を特定できる第三者の口コミは、当サイトの調査では確認できなかったため掲載していません。評価は依頼内容や対応した加盟店によって異なります。
+              ※運営会社が自社サイトに掲載している口コミで、第三者の口コミサイトの評価ではありません。第三者の掲載先で確認できた低い評価は、次の「気になる口コミ・評判と注意点」にまとめています。評価は依頼内容や対応した加盟店によって異なります。
             </p>
           </section>
 
@@ -368,10 +373,54 @@ export default function Page() {
           {/* Bad reviews */}
           <section id="bad" className="scroll-mt-24">
             <h2 className="text-2xl font-bold text-slate-900 border-l-4 border-teal-600 pl-4 mb-5">
-              注意点（公式の注記・利用規約から）
+              気になる口コミ・評判と注意点
             </h2>
-            <p className="leading-8 text-slate-700 mb-6">
-              出典を特定できる否定的な口コミは確認できなかったため、ここでは公式サイトの注記と、同じ運営会社のサービス（換気扇110番）の利用規約に書かれている注意点をまとめます。実際の作業は地域の加盟店が担当するため、
+            <p className="leading-8 text-slate-700">
+              第三者の掲載先で確認できた気になる声は、
+              <strong className="font-semibold">担当者からの連絡が遅い、深夜・早朝に来る業者がいない、表示より金額が高くなった</strong>
+              の3点です。件数が少ないため全体の傾向とはいえませんが、依頼の電話で確かめておきたい内容です。
+            </p>
+            <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+              <table className="w-full min-w-[34rem] text-[0.95rem]">
+                <thead>
+                  <tr className="bg-slate-50 text-left text-slate-600">
+                    <th className="px-4 py-3 font-semibold">掲載先・時期</th>
+                    <th className="px-4 py-3 font-semibold">評価</th>
+                    <th className="px-4 py-3 font-semibold">内容の要約</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["EPARKくらしのレスキュー（2026年11月30日投稿）", "総合1", "受付はしてもらえたが、担当者からの連絡は2週間後になると案内され、症状の相談や見積もりに進めなかった"],
+                    ["EPARKくらしのレスキュー（2025年6月4日投稿）", "総合1.4", "地方では、深夜や早朝に対応する業者がいなかった"],
+                    ["個人のブログ（2020年7月の記事）", "点数なし", "スイッチの修理で、6,500円の表示を見て電話すると14,300円（工事代8,000円・出張費5,000円と消費税）と案内され、支払いは現金のみだった。修理の仕上がりと担当者の対応には満足している"],
+                  ].map(([src, score, body]) => (
+                    <tr key={src} className="border-t border-slate-100 align-top text-slate-700">
+                      <td className="px-4 py-3">{src}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">{score}</td>
+                      <td className="px-4 py-3 leading-7">{body}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-xs leading-6 text-slate-400">
+              出典：
+              <a href="https://rescue.epark.jp/detail/1007" target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">EPARKくらしのレスキュー 電気工事110番</a>
+              ・
+              <a href="https://shien-salon.sugawara-kokusai.net/2020/07/18/denkikouji110-review/" target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">個人ブログの利用記録（2020年7月18日）</a>
+              （いずれも2026年12月23日確認・当サイトで要約）。EPARKの評価表示は4.75（お客さまの声8件）で、本文を読める口コミは上の2件です。ブログの金額は2020年当時のものです。
+            </p>
+            <h3 className="mt-8 font-bold text-slate-900">依頼の電話と見積もりで確かめること</h3>
+            <ul className="mt-3 space-y-2 text-slate-700 text-[0.95rem] leading-7 list-disc pl-6">
+              <li>担当の加盟店から連絡が来る日と、訪問できる日。急ぐ場合は、当日や夜間に来られる加盟店があるか</li>
+              <li>工事代のほかに、出張費・点検代・部品代がかかるか。税込の総額はいくらか</li>
+              <li>クレジットカードが使えるか、現金のみか</li>
+              <li>金額と作業範囲を、作業の前に書面で受け取れるか</li>
+            </ul>
+            <h3 className="mt-8 font-bold text-slate-900">公式の注記・利用規約にある注意点</h3>
+            <p className="mt-3 leading-8 text-slate-700 mb-6">
+              公式サイトの注記と、同じ運営会社のサービス（換気扇110番）の利用規約に書かれている内容です。実際の作業は地域の加盟店が担当するため、
               <strong className="font-semibold">料金・日時・支払い方法は加盟店やエリアによって変わる</strong>
               ことが前提になっています。
             </p>
@@ -508,7 +557,7 @@ export default function Page() {
               まとめ
             </h2>
             <p className="leading-8 text-slate-700">
-              電気工事110番は、シェアリングテクノロジー株式会社が運営する電気・空調トラブルの受付サービスで、24時間365日の受付体制と、全国の加盟店ネットワークが強みです。公式サイトには対応の早さや説明のわかりやすさを評価する口コミが掲載されています。一方で、実際の作業と契約の相手は加盟店のため、料金・日時・支払い方法が加盟店やエリアで変わる点にご留意ください。
+              電気工事110番は、シェアリングテクノロジー株式会社が運営する電気・空調トラブルの受付サービスで、24時間365日の受付体制と、全国の加盟店ネットワークが強みです。公式サイトには対応の早さや説明のわかりやすさを評価する口コミが掲載されている一方、EPARKには連絡の遅さや深夜・早朝の対応への低い評価もあります。実際の作業と契約の相手は加盟店のため、料金・日時・支払い方法が加盟店やエリアで変わる点にご留意ください。
             </p>
             <p className="mt-4 leading-8 text-slate-700">
               急なトラブルへの対応に適している一方、計画的な工事や大型の業務用エアコン工事では、専門業者を含めて複数社から相見積もりを取り、料金・保証・対応を比較して選ぶことが、失敗を防ぐうえで有効です。
