@@ -4,12 +4,15 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { SHAPE_PAGES } from "@/data/shapes";
+import { Sources } from "@/components/MakerParts";
+
+const CHECKED = "2026-12-23";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guide/type/" },
   title: "業務用エアコンの種類比較｜天井カセット・壁掛け・床置きの違い",
   description:
-    "業務用エアコンの種類（天井カセット型・壁掛け型・床置き型・天井吊り型）の特徴・メリット・デメリットを比較し、用途・空間に応じた選び方をご説明します。",
+    "業務用エアコンの種類（天井カセット型・壁掛け型・床置き型・天井吊り型）を、取り付ける場所・天井や床への影響・見積もりで確認する点で比較します。フィルター清掃や点検を自分で行えるか、設置工事で確認したい点もまとめました。",
 };
 
 const TypeIcon = ({ name }: { name: string }) => {
@@ -24,86 +27,77 @@ const TypeIcon = ({ name }: { name: string }) => {
 const types = [
   {
     name: "天井カセット型（4方向）",
-    description: "天井に埋め込み、4方向に均等に風を送るタイプです。業務用の主流となっています。",
-    pros: [
-      "部屋全体を均一に冷暖房できる",
-      "天井埋め込みでスペースを有効活用",
-      "天井面に収まり、外観がすっきりする",
-      "大風量で広い空間に対応",
+    slug: "tenkase-4",
+    description: "天井に埋め込み、パネルの4辺から風を出す形です。",
+    points: [
+      "本体が天井裏に収まり、室内に見えるのはパネル部分です",
+      "天井に開口を設ける工事が必要です",
+      "床面と壁面を使わずに設置できます",
     ],
-    cons: [
-      "設置に天井開口工事が必要",
-      "工事費が他のタイプより高め",
-      "天井高が2.5m以上必要",
+    checks: [
+      "天井裏の高さが、機種ごとの必要寸法に足りるか",
+      "席や作業場所に風が直接当たらない配置にできるか",
+      "フィルター清掃のときにグリルへ安全に手が届くか",
     ],
-    bestFor: "オフィス・飲食店・小売店舗・クリニック",
-    maintenanceEase: "普通",
   },
   {
     name: "天井カセット型（2方向）",
-    description: "2方向に風を送るコンパクトなカセット型です。廊下や細長い空間に適しています。",
-    pros: [
-      "細長い空間に適した気流設計",
-      "4方向より設置コストが低め",
-      "本体が小さく、天井開口も小さく抑えられる",
+    slug: "tenkase-2",
+    description: "天井に埋め込み、向かい合う2方向に風を出す形です。",
+    points: [
+      "本体が天井裏に収まり、天井に開口を設ける工事が必要です",
+      "風が2方向に出るため、部屋の長い辺に沿って風を送る配置を検討できます",
     ],
-    cons: [
-      "広い空間では温度むらが出やすい",
-      "対応エリアが限られる",
+    checks: [
+      "吹き出す向きと部屋の形が合っているか",
+      "天井裏の高さが、機種ごとの必要寸法に足りるか",
     ],
-    bestFor: "廊下・細長い店舗・個室・クリニック廊下",
-    maintenanceEase: "普通",
   },
   {
     name: "壁掛け型",
-    description: "壁に取り付ける標準的なタイプです。家庭用エアコンを大型化した形状です。",
-    pros: [
-      "設置工事が簡単で低コスト",
-      "天井工事が不要",
-      "メンテナンスがしやすい",
-      "移設・交換が比較的容易",
+    slug: "kabekake",
+    description: "壁の上部に取り付ける形です。",
+    points: [
+      "本体を天井に埋め込まないため、天井の開口は不要です",
+      "壁面に本体の幅の分の場所が必要です",
     ],
-    cons: [
-      "壁面スペースを占有する",
-      "風向が偏りやすい",
-      "大容量モデルは外観が目立つ",
+    checks: [
+      "取り付ける壁に、本体を支えられる下地があるか",
+      "棚や看板が吹き出しをふさがないか",
+      "排水（ドレン）の配管をどこへ通すか",
     ],
-    bestFor: "小規模店舗・事務所・バックヤード・学校教室",
-    maintenanceEase: "簡単",
   },
   {
     name: "床置き型",
-    description: "床置きまたは低い位置に設置するタイプです。床面から直接暖気・冷気を送ります。",
-    pros: [
-      "暖房時に足元から暖かくできる",
-      "天井・壁工事が不要",
-      "設置場所の自由度が高い",
-      "高天井の工場・倉庫に対応",
+    slug: "yukaoki",
+    description: "床に置いて設置する形です。",
+    points: [
+      "本体を天井や壁に取り付けないため、天井に設置できない場所の選択肢になります",
+      "本体を置く分の床面積が必要です",
     ],
-    cons: [
-      "床面積を占有する",
-      "冷房時は冷気が足元に溜まりやすい",
-      "見た目が大型で圧迫感がある",
+    checks: [
+      "本体の前に荷物や什器を置かずに済む場所があるか",
+      "転倒を防ぐ固定の方法が見積もりに含まれるか",
     ],
-    bestFor: "工場・倉庫・ショールーム・ホテルロビー",
-    maintenanceEase: "簡単",
   },
   {
     name: "天井吊り型",
-    description: "天井から吊り下げて設置するタイプです。高天井の大空間に適しています。",
-    pros: [
-      "高天井の大空間に対応",
-      "床面を占有しない",
-      "大容量モデルの選択肢が多い",
+    slug: "tenturi",
+    description: "天井から吊り下げ、本体が室内に見える形です。",
+    points: [
+      "本体を天井裏に収めないため、天井裏の高さが足りない場所でも検討できます",
+      "床面を使わずに設置できます",
     ],
-    cons: [
-      "設置に専門的な工事が必要",
-      "工事費が高い",
-      "メンテナンスに高所作業が必要",
+    checks: [
+      "吊り下げる部分の強度と、地震の揺れへの対策",
+      "フィルター清掃のときに本体へ安全に手が届くか",
     ],
-    bestFor: "工場・倉庫・体育館・大型倉庫型小売店",
-    maintenanceEase: "難しい（高所作業）",
   },
+];
+
+const sources = [
+  { label: "環境省「業務用冷凍空調機器ユーザーによる簡易点検の手引き（業務用エアコン編）」", url: "https://www.env.go.jp/earth/airconditioner.pdf" },
+  { label: "国土交通省「公共建築改修工事標準仕様書（機械設備工事編）令和7年版（修補版）」2.1.12・2.1.13", url: "https://www.mlit.go.jp/gobuild/content/001967517.pdf" },
 ];
 
 export default function TypeGuidePage() {
@@ -122,7 +116,7 @@ export default function TypeGuidePage() {
           業務用エアコンの種類比較ガイド
         </h1>
         <p className="text-gray-600 mb-8 leading-relaxed">
-          業務用エアコンには大きく分けて「天井カセット型」「壁掛け型」「床置き型」「天井吊り型」があります。それぞれの特徴・メリット・デメリットを比較し、用途に応じた選び方をご説明します。
+          業務用エアコンには大きく分けて「天井カセット型」「壁掛け型」「床置き型」「天井吊り型」があります。天井裏に本体を収められる高さがあればカセット型、天井に開口を設けられなければ壁掛け型・天井吊り型・床置き型が候補になります。取り付ける場所と、見積もりで確認する点を形ごとにご説明します。
         </p>
 
         {/* Quick Comparison */}
@@ -131,26 +125,24 @@ export default function TypeGuidePage() {
             <thead>
               <tr className="bg-[#1E40AF] text-white">
                 <th className="p-3 text-left">種類</th>
-                <th className="p-3 text-center">設置費用</th>
-                <th className="p-3 text-center">スペース効率</th>
-                <th className="p-3 text-center">メンテナンス</th>
-                <th className="p-3 text-center">おすすめ用途</th>
+                <th className="p-3 text-left">取り付ける場所</th>
+                <th className="p-3 text-left">天井の開口</th>
+                <th className="p-3 text-left">室内で必要な場所</th>
               </tr>
             </thead>
             <tbody>
               {[
-                ["天井カセット（4方向）", "高", "", "普通", "オフィス・店舗"],
-                ["天井カセット（2方向）", "中", "", "普通", "廊下・個室"],
-                ["壁掛け型", "低", "", "簡単", "小規模・学校"],
-                ["床置き型", "中", "", "簡単", "工場・倉庫"],
-                ["天井吊り型", "高", "", "難しい", "大型施設"],
-              ].map(([type, cost, space, maint, use], i) => (
+                ["天井カセット（4方向）", "天井に埋め込み", "必要", "天井面（パネル部分）"],
+                ["天井カセット（2方向）", "天井に埋め込み", "必要", "天井面（パネル部分）"],
+                ["壁掛け型", "壁の上部", "不要", "壁面"],
+                ["床置き型", "床", "不要", "床面"],
+                ["天井吊り型", "天井から吊り下げ", "不要（本体は室内に見える）", "天井の下の空間"],
+              ].map(([type, place, opening, space], i) => (
                 <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
                   <td className="p-3 font-medium text-gray-800">{type}</td>
-                  <td className="p-3 text-center text-gray-600">{cost}</td>
-                  <td className="p-3 text-center text-gray-600">{space}</td>
-                  <td className="p-3 text-center text-gray-600">{maint}</td>
-                  <td className="p-3 text-center text-gray-600 text-xs">{use}</td>
+                  <td className="p-3 text-gray-600">{place}</td>
+                  <td className="p-3 text-gray-600">{opening}</td>
+                  <td className="p-3 text-gray-600">{space}</td>
                 </tr>
               ))}
             </tbody>
@@ -158,7 +150,7 @@ export default function TypeGuidePage() {
         </div>
 
         <p className="text-xs text-gray-500 -mt-6 mb-10 leading-relaxed">
-          ※「設置費用」の高・中・低は形状どうしの大まかな比較で、金額の目安ではありません。金額は機種・馬力・設置条件で変わるため、業者の見積もりで確認してください。馬力別の専門店の掲載価格は<Link href="/cost-index/" className="text-[#1E40AF] underline">早見インデックス</Link>に出典とあわせて掲載しています。
+          ※床置き型・天井吊り型でも、配管やダクトの経路によって天井や壁に穴を開ける工事が必要になる場合があります。費用は形・機種・馬力・設置条件で変わるため、業者の見積もりで確認してください。馬力別の専門店の掲載価格は<Link href="/cost-index/" className="text-[#1E40AF] underline">早見インデックス</Link>に出典とあわせて掲載しています。
         </p>
 
         {/* Detailed Cards */}
@@ -175,36 +167,53 @@ export default function TypeGuidePage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div className="bg-green-50 rounded-lg p-4">
-                  <h3 className="font-bold text-[#059669] mb-2 text-sm">メリット</h3>
+                  <h3 className="font-bold text-[#059669] mb-2 text-sm">形の特徴</h3>
                   <ul className="space-y-1 text-xs text-gray-700">
-                    {type.pros.map((p) => (
+                    {type.points.map((p) => (
                       <li key={p} className="flex items-start gap-1">
-                        <span className="text-[#059669]"></span> {p}
+                        <span className="text-[#059669]">•</span> {p}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="bg-red-50 rounded-lg p-4">
-                  <h3 className="font-bold text-red-500 mb-2 text-sm">デメリット</h3>
+                <div className="bg-[#F1F5F9] rounded-lg p-4">
+                  <h3 className="font-bold text-[#1E40AF] mb-2 text-sm">見積もりで確認する点</h3>
                   <ul className="space-y-1 text-xs text-gray-700">
-                    {type.cons.map((c) => (
+                    {type.checks.map((c) => (
                       <li key={c} className="flex items-start gap-1">
-                        <span className="text-red-400"></span> {c}
+                        <span className="text-[#1E40AF]">•</span> {c}
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 text-sm">
-                <div className="flex-1 bg-[#F1F5F9] rounded-lg p-3">
-                  <span className="text-gray-500 text-xs">おすすめ用途</span>
-                  <p className="font-semibold text-gray-800">{type.bestFor}</p>
-                </div>
-              </div>
+              <p className="text-sm">
+                <Link href={`/guide/type/${type.slug}/`} className="text-[#1E40AF] underline">{type.name}の各社の名称と特長を見る</Link>
+              </p>
             </div>
           ))}
         </div>
+
+        <section className="mt-10 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <h2 className="text-xl font-bold text-gray-900 mb-3">掃除・点検を自分で行えるか</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">
+            環境省の簡易点検の手引きは、フィルターをこまめに清掃するよう案内しています。一方で、天井が高く、高い脚立などを使わないと取り外せない場合は危険なため、専門業者に依頼するよう求めています。グリルを外して室内機の熱交換器の霜付きを確認する点検も、同じ扱いです。
+          </p>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            天井カセット型と天井吊り型は、設置する高さで手入れのしやすさが変わります。手引きには、グリルが自動で昇降し、フィルターを取り外しやすい機種もあると記載されています。高い位置に設置する場合は、昇降グリルの有無と、清掃を業者に依頼したときの費用を見積もりの段階で確認してください。
+          </p>
+        </section>
+
+        <section className="mt-10 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <h2 className="text-xl font-bold text-gray-900 mb-3">設置工事で確認したいこと</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">
+            国土交通省が官庁施設の改修工事に使う標準仕様書では、マルチパッケージ形空気調和機などの屋内機のうち、天井吊形とカセット形は、地震力の計算または製造者の試験に基づいて設置するとしています（構造体からの距離を短くして揺れを抑え、落下を防げる場合を除く）。床置形は、基礎の施工方法が標準図で定められています。
+          </p>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            官庁施設の工事を対象とした仕様書ですが、店舗や事務所で天井に取り付ける形を選ぶときは、吊りボルトの固定方法と揺れ止めの有無を業者に確認する際の参考になります。
+          </p>
+        </section>
 
         <section className="mt-10 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
           <h2 className="text-xl font-bold text-gray-900 mb-3">形ごとの詳しいページ</h2>
@@ -217,6 +226,10 @@ export default function TypeGuidePage() {
             ))}
           </ul>
         </section>
+
+        <div className="mt-10">
+          <Sources sources={sources} checked={CHECKED} label="環境省・国土交通省の資料をもとに当サイトで要約" />
+        </div>
 
         <div className="mt-10 text-center">
           <p className="text-gray-600 mb-4 text-sm">
