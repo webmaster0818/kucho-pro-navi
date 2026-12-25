@@ -5,8 +5,10 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
-const CHECKED = "2026-12-15";
-const SRC_LABEL = "ダイキン工業・国土交通省・厚生労働省の公式資料";
+const CHECKED = "2026-12-25";
+const SRC_LABEL = "国土交通省・厚生労働省・環境省の公式資料";
+const MAKER_CHECKED = "2026-12-15";
+const MAKER_LABEL = "ダイキン工業の公式ページ";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guide/outdoor-air-unit/" },
@@ -17,15 +19,15 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "外調機とエアハンの違いは何ですか？",
-    a: "外調機は外気の処理を目的とした空調機を指し、エアハンドリングユニット（エアハン）は機器の形を指す名称です。外気だけを処理する全外気形のエアハンドリングユニットは、外調機として使われます。",
+    a: "外調機は、換気のために取り入れる外気を処理する空調機です。エアハンドリングユニット（エアハン）は、国土交通省の標準仕様書の「ユニット形空気調和機」などにあたる機器で、ケーシングの中にコイル・加湿器・送風機などを備えます。エアハンドリングユニットには、室内からの還気と外気を混ぜて処理する外気混合形と、外気だけを処理する全外気形があります。",
   },
   {
     q: "外調機があれば室内機は不要ですか？",
-    a: "外調機の役割は外気の温度や湿度を整えることです。室内で発生する熱は、ファンコイルユニットやビル用マルチエアコンなどで処理します。必要な機器は、熱負荷計算の結果で決まります。",
+    a: "外調機が処理するのは、取り入れる外気の負荷です。国土交通省の建築設備設計基準は、冷房負荷として外気負荷のほかに、構造体（壁や屋根など）、ガラス面、照明、人体などの負荷も算定し、その結果をもとに空気調和機の能力を決めるとしています。外気以外の負荷を外調機で処理しない設計では、室内機などの別の機器が必要です。標準仕様書には、1台の中で外気負荷と室内負荷を分けて処理する方式（潜熱・顕熱分離形）も定められています。",
   },
   {
     q: "全熱交換器と外調機はどちらを選びますか？",
-    a: "全熱交換器は、排気の熱と湿気を外気に移して換気の損失を減らす機器で、冷やす・温める機能はありません。外気の温度や湿度を目標の値まで整える必要がある場合に、外調機を検討します。両方を組み合わせた機種もあります。",
+    a: "全熱交換器は、排気の熱と湿気を外気に移す機器です。国土交通省の標準仕様書では、全熱交換ユニットの構成を熱交換エレメント・送風機・ケーシングなどとしており、空気を冷やす・温めるコイルは含まれていません。建築設備設計基準は、全熱交換器の採用を排熱回収の効果を考慮して決めるとしています。標準仕様書には、熱交換エレメントを備える外気処理ユニットや、全熱交換器を組み込む空調機も定められており、両方の働きを持つ機器もあります。",
   },
   {
     q: "水の配管なしで加湿できる外調機はありますか？",
@@ -41,7 +43,7 @@ const sources = [
   { label: "ダイキン工業「VRV 7シリーズ 室内ユニット」", url: "https://www.ac.daikin.co.jp/vrv/vrv_7/roomunit" },
   { label: "ダイキン工業 セントラル空調・産業用プロセス冷却「用語集」", url: "https://www.ac.daikin.co.jp/central/feature/dictionary" },
   { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001967513.pdf" },
-  { label: "国土交通省「建築設備設計基準」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/002049379.pdf" },
+  { label: "国土交通省「建築設備設計基準 令和9年版」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/002049379.pdf" },
   { label: "厚生労働省「建築物環境衛生管理基準について」", url: "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei10/" },
   { label: "環境省「環境物品等の調達の推進に関する基本方針」令和8年2月（PDF）", url: "https://www.env.go.jp/content/000387322.pdf" },
 ];
@@ -55,7 +57,7 @@ export default function OutdoorAirUnitPage() {
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">外調機とは｜外気処理の役割と種類、全熱交換器との違い</h1>
         <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
-          <p className="text-gray-800 leading-relaxed">外調機は、換気のために取り入れる外気を、室内へ送る前に冷やす・温める・湿度を整える空調機です。外気処理空調機、外気処理ユニットとも呼ばれます。</p>
+          <p className="text-gray-800 leading-relaxed">外調機は、換気のために取り入れる外気を、室内へ送る前に冷やす・温める・湿度を整える空調機です。国土交通省の標準仕様書では、ビル用マルチエアコンなどの屋内機の形式の一つに「外気処理ユニット」があります。</p>
           <p className="text-gray-800 leading-relaxed mt-3">室内の冷暖房は、ファンコイルユニットやビル用マルチエアコンなど別の機器が受け持つ組み合わせがあります。外調機には、冷温水を使うエアハンドリングユニット（全外気形）と、室外機につないで冷媒を使う直膨式などがあります。</p>
         </div>
 
@@ -84,8 +86,9 @@ export default function OutdoorAirUnitPage() {
 
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">外気の処理が必要な理由</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の建築設備設計基準は、冷房負荷と暖房負荷の両方に、取り入れる外気による負荷（外気負荷）を含めています。外気負荷は温度（顕熱）と湿度（潜熱）の両方にかかわり、夏は冷却と除湿、冬は加熱と加湿が必要になります。</p>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">空気調和設備を設けた特定建築物では、温度18〜28℃、相対湿度40〜70%、二酸化炭素1,000ppm以下などの基準があります（厚生労働省）。換気量を確保しながら湿度も保つ方法の一つが、外調機による外気の処理です。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の建築設備設計基準は、冷房負荷と暖房負荷の両方に、取り入れる外気による負荷（外気負荷）を含めています。外気負荷は、温度にかかわる顕熱と、湿度にかかわる潜熱の両方で算定します。このため、外気を処理する機器には、冷やす・温める機能のほかに加湿の機能を備えるものがあります。標準仕様書の外気処理ユニットは、冷媒で空気を冷やす・温める直膨コイルなどを備え、加湿器と熱交換エレメントは工事ごとの指定（特記）で設けます。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">空気調和設備を設けた特定建築物では、温度18〜28℃、相対湿度40〜70%、二酸化炭素1,000ppm以下などの基準があります（厚生労働省）。建築物衛生法でいう空気調和設備は、外から取り入れた空気などを浄化し、温度・湿度・流量を調節して供給できる設備を指します。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">排気の熱を全熱交換器で回収する場合、建築設備設計基準では、利用する排気を空調の余剰排気とし、便所・湯沸室・厨房などの排気は使わないとしています。</p>
         </section>
 
         <section className="mb-8">
@@ -95,7 +98,7 @@ export default function OutdoorAirUnitPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>必要な外気の量と、建物内の人数・用途</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>加湿の方法と、給水・排水の配管を引けるか。加湿装置は、特定建築物では使用開始時と使用期間中1か月以内ごとに1回の点検の対象です（厚生労働省）。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>室外機の接続条件。ダイキンの直膨式外気処理エアハンはペア接続のみで、1台の室外機に複数台を接続したり、他の室内機を混在させたりすることはできません。</span></li>
-            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>空調を止める時刻。環境省の庁舎管理の対策例では、空調の終了前に外調機などの関連補機を停止することが省エネルギー対策に挙げられています。</span></li>
+            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>空調を止める時刻。環境省の庁舎管理の対策例では、空調の終了前に外調機や熱源機器などの関連補機を停止することが、省エネルギー対策の例に挙げられています。</span></li>
           </ul>
         </section>
 
@@ -106,7 +109,8 @@ export default function OutdoorAirUnitPage() {
 
         <Faqs faqs={faqs} />
 
-        <Sources sources={sources} checked={CHECKED} label={SRC_LABEL} />
+        <Sources sources={sources.filter((s) => !s.url.includes("daikin"))} checked={CHECKED} label={SRC_LABEL} />
+        <Sources sources={sources.filter((s) => s.url.includes("daikin"))} checked={MAKER_CHECKED} label={MAKER_LABEL} />
       </main>
       <SiteFooter />
     </>
