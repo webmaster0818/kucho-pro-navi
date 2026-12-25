@@ -8,9 +8,9 @@ import { KW_CLASSES } from "@/data/kw-classes";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guide/horsepower/" },
-  title: "業務用エアコンの馬力・kW換算早見表｜1馬力≒2.8kW・10馬力は28kW・10kWは約3.6馬力",
+  title: "業務用エアコンの馬力早見表｜1.5〜10馬力のkW換算と広さの目安（㎡・坪）1馬力≒2.8kW",
   description:
-    "業務用エアコンの馬力は1馬力≒2.8kW（ダイキン公式）で換算します。10馬力は28.0kW（P280形）、10kWは約3.6馬力（機種は4馬力/P112形）、4.5kWは約1.6馬力（1.8馬力/P45形）、20kWは約7.1馬力（8馬力/P224形）です。ダイキン公式のP形対応と床面積の目安を早見表で示します。",
+    "業務用エアコンの馬力早見表です。1.5馬力＝4.0kW、3馬力＝8.0kW、4馬力＝11.2kW、10馬力＝28.0kWなど、馬力とkW・P形の対応を、用途別の広さの目安（㎡・坪）とあわせて示します。10kWは約3.6馬力など、kWから馬力への換算表もあります（1馬力≒2.8kW）。",
 };
 
 // kW→馬力 換算早見表（1馬力≒2.8kW・ダイキン公式の換算値。機種クラスはP形=冷房能力kW×10の公式規則）
@@ -34,31 +34,27 @@ const kwToHp: { kw: string; hp: string; model: string; kwSlug?: string; hpSlug?:
   { kw: "28kW", hp: "10馬力", model: "10馬力（P280形）＝28.0kWそのもの", hpSlug: "10-bariki" },
 ];
 
-const hpGuide = [
-  { hp: "2馬力（5.0kW・P50形）", area: "28〜31㎡／14〜26㎡", usage: "個室オフィス・小型店舗・個人クリニック診察室", slug: "2-bariki" },
-  { hp: "2.5馬力（6.3kW・P63形）", area: "35〜39㎡／17〜33㎡", usage: "小規模会議室・小型飲食店・美容室", slug: "2-5-bariki" },
-  { hp: "3馬力（8.0kW・P80形）", area: "44〜50㎡／22〜42㎡", usage: "標準的なオフィス・中型飲食店・ブティック", slug: "3-bariki" },
-  { hp: "4馬力（11.2kW・P112形）", area: "62〜70㎡／30〜59㎡", usage: "大会議室・中規模レストラン・中型店舗", slug: "4-bariki" },
-  { hp: "5馬力（14.0kW・P140形。ダイキン表記は4馬力相当）", area: "78〜88㎡／38〜74㎡", usage: "フロア全体・大型飲食店・ジム", slug: "5-bariki" },
-  { hp: "6馬力（16.0kW・P160形）", area: "89〜100㎡／43〜84㎡", usage: "大型フロア・工場作業エリア・大型店舗", slug: "6-bariki" },
-  { hp: "8馬力（22.4kW・P224形）", area: "124〜140㎡／61〜118㎡", usage: "工場・倉庫・大型商業施設の一区画", slug: "8-bariki" },
-  { hp: "10馬力（28.0kW・P280形）", area: "156〜175㎡／76〜147㎡", usage: "大型工場・倉庫・ホール・体育館（補助的に）", slug: "10-bariki" },
+// 馬力→kW・P形・用途別の床面積（ダイキン公式 article/28 の表。2026-12-25 確認。[下限, 上限]㎡）
+const hpQuick = [
+  { hp: "1.5馬力", kw: "4.0kW", model: "P40形", office: [17, 38], shop: [22, 25], salon: [14, 17], food: [11, 21], slug: "1-5-bariki" },
+  { hp: "1.8馬力", kw: "4.5kW", model: "P45形", office: [20, 43], shop: [25, 28], salon: [16, 20], food: [12, 24] },
+  { hp: "2馬力", kw: "5.0kW", model: "P50形", office: [22, 48], shop: [28, 31], salon: [17, 22], food: [14, 26], slug: "2-bariki" },
+  { hp: "2.3馬力", kw: "5.6kW", model: "P56形", office: [24, 53], shop: [31, 35], salon: [19, 24], food: [15, 29] },
+  { hp: "2.5馬力", kw: "6.3kW", model: "P63形", office: [27, 60], shop: [35, 39], salon: [22, 27], food: [17, 33], slug: "2-5-bariki" },
+  { hp: "3馬力", kw: "8.0kW", model: "P80形", office: [35, 76], shop: [44, 50], salon: [28, 35], food: [22, 42], slug: "3-bariki" },
+  { hp: "4馬力", kw: "11.2kW", model: "P112形", office: [49, 107], shop: [62, 70], salon: [39, 49], food: [30, 59], slug: "4-bariki" },
+  { hp: "4馬力相当", kw: "14.0kW", model: "P140形", office: [61, 133], shop: [78, 88], salon: [48, 61], food: [38, 74], slug: "5-bariki" },
+  { hp: "6馬力", kw: "16.0kW", model: "P160形", office: [70, 152], shop: [89, 100], salon: [55, 70], food: [43, 84], slug: "6-bariki" },
+  { hp: "8馬力", kw: "22.4kW", model: "P224形", office: [97, 213], shop: [124, 140], salon: [77, 97], food: [61, 118], slug: "8-bariki" },
+  { hp: "10馬力", kw: "28.0kW", model: "P280形", office: [122, 267], shop: [156, 175], salon: [97, 122], food: [76, 147], slug: "10-bariki" },
 ];
 
-// 馬力→kW・P形・一般事務所の床面積（ダイキン公式 article/28 の表。面積は冷房負荷105〜230W/㎡で算出された目安）
-const hpQuick = [
-  { hp: "1.5馬力", kw: "4.0kW", model: "P40形", office: "17〜38㎡", slug: "1-5-bariki" },
-  { hp: "1.8馬力", kw: "4.5kW", model: "P45形", office: "20〜43㎡" },
-  { hp: "2馬力", kw: "5.0kW", model: "P50形", office: "22〜48㎡", slug: "2-bariki" },
-  { hp: "2.3馬力", kw: "5.6kW", model: "P56形", office: "24〜53㎡" },
-  { hp: "2.5馬力", kw: "6.3kW", model: "P63形", office: "27〜60㎡", slug: "2-5-bariki" },
-  { hp: "3馬力", kw: "8.0kW", model: "P80形", office: "35〜76㎡", slug: "3-bariki" },
-  { hp: "4馬力", kw: "11.2kW", model: "P112形", office: "49〜107㎡", slug: "4-bariki" },
-  { hp: "4馬力相当", kw: "14.0kW", model: "P140形", office: "61〜133㎡", slug: "5-bariki" },
-  { hp: "6馬力", kw: "16.0kW", model: "P160形", office: "70〜152㎡", slug: "6-bariki" },
-  { hp: "8馬力", kw: "22.4kW", model: "P224形", office: "97〜213㎡", slug: "8-bariki" },
-  { hp: "10馬力", kw: "28.0kW", model: "P280形", office: "122〜267㎡", slug: "10-bariki" },
-];
+const sqm = (r: number[]) => `${r[0]}〜${r[1]}㎡`;
+// 坪は ㎡×0.3025 で換算し、小数点以下を四捨五入
+const tsubo = (r: number[]) => {
+  const [a, b] = r.map((n) => Math.round(n * 0.3025));
+  return a === b ? `約${a}坪` : `約${a}〜${b}坪`;
+};
 
 // 用途別の算出基準冷房負荷（ダイキン公式 article/28）
 const coolingLoads = [
@@ -70,6 +66,7 @@ const coolingLoads = [
 
 // kW→馬力の個別即答FAQ（「◯kWは何馬力？」の検索に1問1答で対応）
 const kwFaqs = [
+  { q: "3馬力のエアコンは何坪まで使えますか？", a: "ダイキン公式の表では、3馬力（P80形・8.0kW）の床面積の目安は、一般事務所で35〜76㎡（約11〜23坪）、一般商店で44〜50㎡（約13〜15坪）、飲食店で22〜42㎡（約7〜13坪）、理美容院で28〜35㎡（約8〜11坪）です。建物や発熱量で変わるため、機種の選定には熱負荷計算が必要です。" },
   { q: "10馬力は何kWですか？", a: "10馬力は28.0kWです（1馬力≒2.8kW）。機種クラスではP280形にあたります。" },
   { q: "4.5kWは何馬力ですか？", a: "4.5kWは約1.6馬力です（4.5÷2.8）。機種クラスでは1.8馬力（P45形）＝4.5kWそのものにあたります。" },
   { q: "10kWは何馬力ですか？", a: "10kWは約3.6馬力です（1馬力≒2.8kWで換算）。業務用エアコンの機種クラスでは、4馬力（P112形・11.2kW）が目安になります。" },
@@ -107,11 +104,11 @@ export default function HorsepowerGuidePage() {
           業務用エアコンの馬力・kW換算早見表（1馬力≒2.8kW）と選び方
         </h1>
         <p className="text-gray-600 mb-8 leading-relaxed">
-          <strong>業務用エアコンの馬力早見表：1.5馬力＝4.0kW（P40形）、2馬力＝5.0kW（P50形）、2.5馬力＝6.3kW（P63形）、3馬力＝8.0kW（P80形）、4馬力＝11.2kW（P112形）、6馬力＝16.0kW（P160形）、8馬力＝22.4kW（P224形）、10馬力＝28.0kW（P280形）</strong>です（ダイキン公式の表。2026年12月3日確認）。P140形（14.0kW）は、同じ表では「4馬力相当」と表記されています。1馬力≒2.8kWで換算すると5馬力です。kWから馬力を求めるときは2.8で割り、<strong>10kWは約3.6馬力</strong>で、機種クラスでは4馬力（P112形・11.2kW）が目安です。4.5kWは約1.6馬力で1.8馬力（P45形）、20kWは約7.1馬力で8馬力（P224形・22.4kW）が目安です。床面積の目安を含む早見表はすぐ下、kW→馬力の換算表はその先にあり、各行から馬力別・kW別の詳しいページへ進めます。
+          <strong>業務用エアコンの馬力とkWの対応は、1.5馬力＝4.0kW（P40形）、2馬力＝5.0kW（P50形）、2.5馬力＝6.3kW（P63形）、3馬力＝8.0kW（P80形）、4馬力＝11.2kW（P112形）、6馬力＝16.0kW（P160形）、8馬力＝22.4kW（P224形）、10馬力＝28.0kW（P280形）</strong>です（ダイキン公式の表。2026年12月25日確認）。表にないkWは2.8で割ると馬力のおおよその値になり、10kWは約3.6馬力、20kWは約7.1馬力です。床面積の目安は用途で変わり、同じ3馬力でも、一般事務所は35〜76㎡（約11〜23坪）、飲食店は22〜42㎡（約7〜13坪）です。
         </p>
         {/* 馬力→kW 早見表（冒頭の即答） */}
         <section id="quick" className="mb-10">
-          <h2 className="text-xl font-bold text-gray-800 mb-4">馬力→kW 換算早見表（ダイキン公式のP形対応）</h2>
+          <h2 className="text-xl font-bold text-gray-800 mb-4">馬力→kW 換算早見表（P形・用途別の床面積）</h2>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
@@ -119,7 +116,10 @@ export default function HorsepowerGuidePage() {
                   <th className="p-3 text-left">馬力</th>
                   <th className="p-3 text-left">冷房能力</th>
                   <th className="p-3 text-left">機種クラス</th>
-                  <th className="p-3 text-left">一般事務所の床面積の目安</th>
+                  <th className="p-3 text-left">一般事務所</th>
+                  <th className="p-3 text-left">一般商店</th>
+                  <th className="p-3 text-left">飲食店</th>
+                  <th className="p-3 text-left">理美容院</th>
                 </tr>
               </thead>
               <tbody>
@@ -130,14 +130,19 @@ export default function HorsepowerGuidePage() {
                     </td>
                     <td className="p-3 text-gray-800 font-medium">{r.kw}</td>
                     <td className="p-3 text-gray-600">{r.model}</td>
-                    <td className="p-3 text-gray-600">{r.office}</td>
+                    {[r.office, r.shop, r.food, r.salon].map((a, k) => (
+                      <td key={k} className="p-3 text-gray-600 whitespace-nowrap">
+                        {sqm(a)}
+                        <span className="block text-xs text-gray-500">{tsubo(a)}</span>
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="text-xs text-gray-500 mt-3 leading-relaxed">
-            出典：ダイキン公式「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/28" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの選び方</a>」の形式（P形）と馬力の対応・用途別の床面積の目安（一般事務所＝算出基準冷房負荷105〜230W/㎡）、1馬力≒2.8kWは「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/49" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの設置費用</a>」（いずれも2026年12月3日確認）。冷房能力はP形の数字÷10（例：P40形＝4.0kW）です。P140形の馬力は同ページの表の表記（4馬力相当）のとおりです。1馬力≒2.8kWで換算すると、14.0kWは5.0馬力です。床面積は目安で、建物・用途・発熱量により負荷が変わります。
+            出典：ダイキン公式「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/28" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの選び方</a>」の形式（P形）と馬力の対応・用途別の床面積の目安、1馬力≒2.8kWは「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/49" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの設置費用</a>」（いずれも2026年12月25日確認）。冷房能力はP形の数字÷10（例：P40形＝4.0kW）です。P140形の馬力は同ページの表の表記（4馬力相当）のとおりです。1馬力≒2.8kWで換算すると、14.0kWは5.0馬力です。坪数は床面積の㎡に0.3025を掛け、小数点以下を四捨五入した値です。床面積は目安で、建物・用途・発熱量により負荷が変わります。
           </p>
         </section>
 
@@ -145,7 +150,7 @@ export default function HorsepowerGuidePage() {
           <p className="font-bold text-gray-900 mb-1">カタログ・見積書での馬力の見方</p>
           <p>
             業務用エアコンの容量は「P80形」のような<strong>形式（P形）</strong>で表され、Pの後の数字は冷房能力（kW）の10倍です。ダイキン公式「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/28" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの選び方</a>」は「エアコン容量を示す数値は冷房最大能力です。（例：P40形は4.0kW）」としています。
-            たとえばP80形は8.0kWで3馬力相当、P160形は16.0kWで6馬力相当、P280形は28.0kWで10馬力相当です。馬力が書かれていない見積書では、P形の数字を10で割ってkWを出し、2.8で割ると馬力のおおよその値になります（1馬力≒2.8kWは同社「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/49" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの設置費用</a>」。いずれも2026年12月3日確認）。
+            たとえばP80形は8.0kWで3馬力相当、P160形は16.0kWで6馬力相当、P280形は28.0kWで10馬力相当です。馬力が書かれていない見積書では、P形の数字を10で割ってkWを出し、2.8で割ると馬力のおおよその値になります（1馬力≒2.8kWは同社「<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/49" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの設置費用</a>」。いずれも2026年12月25日確認）。
           </p>
         </div>
 
@@ -232,34 +237,7 @@ export default function HorsepowerGuidePage() {
             {coolingLoads.map((c) => (
               <p key={c.use}>• {c.use}：{c.load}</p>
             ))}
-            <p className="pt-2 text-xs">用途別の冷房負荷はダイキン公式 article/28 の「算出基準冷房負荷」です（2026年10月28日確認）。</p>
-          </div>
-        </section>
-
-        {/* HP Guide Table */}
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-gray-800 mb-4">馬力別 適用面積・用途一覧</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="bg-[#1E40AF] text-white">
-                  <th className="p-3 text-left">馬力（kW）</th>
-                  <th className="p-3 text-left">床面積の目安（一般商店／飲食店）</th>
-                  <th className="p-3 text-left">主な用途</th>
-                </tr>
-              </thead>
-              <tbody>
-                {hpGuide.map((row, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
-                    <td className="p-3 font-semibold text-[#1E40AF]">
-                      <Link href={`/guide/horsepower/${row.slug}/`} className="underline hover:no-underline">{row.hp}</Link>
-                    </td>
-                    <td className="p-3 text-gray-600">{row.area}</td>
-                    <td className="p-3 text-gray-700">{row.usage}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <p className="pt-2 text-xs">用途別の冷房負荷はダイキン公式 article/28 の「算出基準冷房負荷」です（2026年12月25日確認）。</p>
           </div>
         </section>
 
@@ -279,9 +257,9 @@ export default function HorsepowerGuidePage() {
         <section className="bg-red-50 border border-red-200 rounded-xl p-6 mb-8">
           <h2 className="font-bold text-red-700 mb-3">馬力選びの注意点</h2>
           <ul className="text-sm text-red-600 space-y-2">
-            <li> <strong>小さすぎる馬力：</strong>冷暖房が追いつかず、フル稼働により電気代が高くなります。機器の寿命も短くなります。</li>
-            <li> <strong>大きすぎる馬力：</strong>オン・オフが頻繁になり効率が低下するため、機器代・電気代ともに過大になります。</li>
-            <li> <strong>専門業者による確認：</strong>実際には建物の断熱性・気密性・窓の方角なども考慮する必要があります。専門業者に熱負荷計算を依頼することをおすすめします。計算の対象になる負荷の項目は<Link href="/guide/heat-load/" className="text-[#1E40AF] underline">熱負荷計算とは</Link>でご説明しています。</li>
+            <li> <strong>馬力が足りない場合：</strong>ダイキン公式は、快適な室温にならないことや、常にフル運転になって電気代が増えることがあるとしています（<a href="https://www.ac.daikin.co.jp/customercenter/useful/article/28" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンの選び方</a>・2026年12月25日確認）。</li>
+            <li> <strong>面積だけで決めない：</strong>同じ広さでも、業種や、パソコン・厨房機器などの発熱で必要な馬力が変わります。</li>
+            <li> <strong>専門業者による確認：</strong>上の表は目安です。機種を決める前に、専門業者に熱負荷計算を依頼することをおすすめします。計算の対象になる負荷の項目は<Link href="/guide/heat-load/" className="text-[#1E40AF] underline">熱負荷計算とは</Link>でご説明しています。</li>
           </ul>
         </section>
 

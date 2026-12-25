@@ -240,7 +240,7 @@ export default function RankingPage() {
                       <Link href={`/company/${c.slug}/`} className={ext}>{c.name}</Link>
                     </td>
                     <td className="p-2 border-b">{companyType[c.slug] ?? "—"}</td>
-                    <td className="p-2 border-b">{c.warranty}</td>
+                    <td className="p-2 border-b">{(c as { warrantyNote?: string }).warrantyNote ?? c.warranty}</td>
                     <td className="p-2 border-b">{c.coverage}</td>
                   </tr>
                 ))}
