@@ -36,17 +36,17 @@ const kwToHp: { kw: string; hp: string; model: string; kwSlug?: string; hpSlug?:
 
 // 馬力→kW・P形・用途別の床面積（ダイキン公式 article/28 の表。2026-12-25 確認。[下限, 上限]㎡）
 const hpQuick = [
-  { hp: "1.5馬力", kw: "4.0kW", model: "P40形", office: [17, 38], shop: [22, 25], salon: [14, 17], food: [11, 21], slug: "1-5-bariki" },
-  { hp: "1.8馬力", kw: "4.5kW", model: "P45形", office: [20, 43], shop: [25, 28], salon: [16, 20], food: [12, 24] },
-  { hp: "2馬力", kw: "5.0kW", model: "P50形", office: [22, 48], shop: [28, 31], salon: [17, 22], food: [14, 26], slug: "2-bariki" },
-  { hp: "2.3馬力", kw: "5.6kW", model: "P56形", office: [24, 53], shop: [31, 35], salon: [19, 24], food: [15, 29] },
-  { hp: "2.5馬力", kw: "6.3kW", model: "P63形", office: [27, 60], shop: [35, 39], salon: [22, 27], food: [17, 33], slug: "2-5-bariki" },
-  { hp: "3馬力", kw: "8.0kW", model: "P80形", office: [35, 76], shop: [44, 50], salon: [28, 35], food: [22, 42], slug: "3-bariki" },
-  { hp: "4馬力", kw: "11.2kW", model: "P112形", office: [49, 107], shop: [62, 70], salon: [39, 49], food: [30, 59], slug: "4-bariki" },
-  { hp: "4馬力相当", kw: "14.0kW", model: "P140形", office: [61, 133], shop: [78, 88], salon: [48, 61], food: [38, 74], slug: "5-bariki" },
-  { hp: "6馬力", kw: "16.0kW", model: "P160形", office: [70, 152], shop: [89, 100], salon: [55, 70], food: [43, 84], slug: "6-bariki" },
-  { hp: "8馬力", kw: "22.4kW", model: "P224形", office: [97, 213], shop: [124, 140], salon: [77, 97], food: [61, 118], slug: "8-bariki" },
-  { hp: "10馬力", kw: "28.0kW", model: "P280形", office: [122, 267], shop: [156, 175], salon: [97, 122], food: [76, 147], slug: "10-bariki" },
+  { hp: "1.5馬力", kw: "4.0kW", model: "P40形", office: [17, 38], shop: [22, 25], food: [11, 21], slug: "1-5-bariki" },
+  { hp: "1.8馬力", kw: "4.5kW", model: "P45形", office: [20, 43], shop: [25, 28], food: [12, 24] },
+  { hp: "2馬力", kw: "5.0kW", model: "P50形", office: [22, 48], shop: [28, 31], food: [14, 26], slug: "2-bariki" },
+  { hp: "2.3馬力", kw: "5.6kW", model: "P56形", office: [24, 53], shop: [31, 35], food: [15, 29] },
+  { hp: "2.5馬力", kw: "6.3kW", model: "P63形", office: [27, 60], shop: [35, 39], food: [17, 33], slug: "2-5-bariki" },
+  { hp: "3馬力", kw: "8.0kW", model: "P80形", office: [35, 76], shop: [44, 50], food: [22, 42], slug: "3-bariki" },
+  { hp: "4馬力", kw: "11.2kW", model: "P112形", office: [49, 107], shop: [62, 70], food: [30, 59], slug: "4-bariki" },
+  { hp: "4馬力相当", kw: "14.0kW", model: "P140形", office: [61, 133], shop: [78, 88], food: [38, 74], slug: "5-bariki" },
+  { hp: "6馬力", kw: "16.0kW", model: "P160形", office: [70, 152], shop: [89, 100], food: [43, 84], slug: "6-bariki" },
+  { hp: "8馬力", kw: "22.4kW", model: "P224形", office: [97, 213], shop: [124, 140], food: [61, 118], slug: "8-bariki" },
+  { hp: "10馬力", kw: "28.0kW", model: "P280形", office: [122, 267], shop: [156, 175], food: [76, 147], slug: "10-bariki" },
 ];
 
 const sqm = (r: number[]) => `${r[0]}〜${r[1]}㎡`;
@@ -66,7 +66,7 @@ const coolingLoads = [
 
 // kW→馬力の個別即答FAQ（「◯kWは何馬力？」の検索に1問1答で対応）
 const kwFaqs = [
-  { q: "3馬力のエアコンは何坪まで使えますか？", a: "ダイキン公式の表では、3馬力（P80形・8.0kW）の床面積の目安は、一般事務所で35〜76㎡（約11〜23坪）、一般商店で44〜50㎡（約13〜15坪）、飲食店で22〜42㎡（約7〜13坪）、理美容院で28〜35㎡（約8〜11坪）です。建物や発熱量で変わるため、機種の選定には熱負荷計算が必要です。" },
+  { q: "3馬力のエアコンは何坪まで使えますか？", a: "ダイキン公式の表では、3馬力（P80形・8.0kW）の床面積の目安は、一般事務所で35〜76㎡（約11〜23坪）、一般商店で44〜50㎡（約13〜15坪）、飲食店で22〜42㎡（約7〜13坪）です。建物や発熱量で変わるため、機種の選定には熱負荷計算が必要です。" },
   { q: "10馬力は何kWですか？", a: "10馬力は28.0kWです（1馬力≒2.8kW）。機種クラスではP280形にあたります。" },
   { q: "4.5kWは何馬力ですか？", a: "4.5kWは約1.6馬力です（4.5÷2.8）。機種クラスでは1.8馬力（P45形）＝4.5kWそのものにあたります。" },
   { q: "10kWは何馬力ですか？", a: "10kWは約3.6馬力です（1馬力≒2.8kWで換算）。業務用エアコンの機種クラスでは、4馬力（P112形・11.2kW）が目安になります。" },
@@ -119,7 +119,6 @@ export default function HorsepowerGuidePage() {
                   <th className="p-3 text-left">一般事務所</th>
                   <th className="p-3 text-left">一般商店</th>
                   <th className="p-3 text-left">飲食店</th>
-                  <th className="p-3 text-left">理美容院</th>
                 </tr>
               </thead>
               <tbody>
@@ -130,7 +129,7 @@ export default function HorsepowerGuidePage() {
                     </td>
                     <td className="p-3 text-gray-800 font-medium">{r.kw}</td>
                     <td className="p-3 text-gray-600">{r.model}</td>
-                    {[r.office, r.shop, r.food, r.salon].map((a, k) => (
+                    {[r.office, r.shop, r.food].map((a, k) => (
                       <td key={k} className="p-3 text-gray-600 whitespace-nowrap">
                         {sqm(a)}
                         <span className="block text-xs text-gray-500">{tsubo(a)}</span>
