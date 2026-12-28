@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
-const CHECKED = "2026-12-17";
+const CHECKED = "2026-12-28";
 const SRC_LABEL = "国土交通省・厚生労働省の公式資料";
 
 export const metadata: Metadata = {
@@ -21,15 +21,15 @@ const faqs = [
   },
   {
     "q": "全熱交換器の図にある4つの口はどう読みますか？",
-    "a": "一般に、OAが外気の入口、SAが部屋への出口、RAが部屋からの入口、EAが屋外への出口です。OAとEAが屋外側、SAとRAが室内側になります。"
+    "a": "OAは外気の入口、SAは部屋へ送る空気の出口、RAは部屋から戻る空気の入口、EAは屋外へ出す空気の出口です。厚生労働省に掲載されている研修資料の図でも、熱交換器の片側にOAとEA、反対側に部屋とつながるSAとRAが描かれています。"
   },
   {
     "q": "家庭用や壁掛形のエアコンにもOAはありますか？",
-    "a": "多くの機種は、部屋の空気を吸い込んで同じ部屋へ戻すだけで、外気は取り入れません。この場合、図面でいうSAとRAだけが動いており、換気は別の設備で行います。"
+    "a": "外気を取り入れる機能のない機種には、OAはありません。厚生労働省は、外気導入機能のない家庭用ルームエアコンは、建築物衛生法の空気調和設備にも機械換気設備にも該当しないとしています。外気を取り入れる機能の有無は機種の仕様書で確認し、機能がない場合は換気を別に確保します。"
   },
   {
     "q": "会社によって記号が違うことはありますか？",
-    "a": "あります。このページの記号は国土交通省の標準図によるものです。民間の図面では別の記号や色分けを使うことがあるため、図面の凡例を先に確認してください。"
+    "a": "このページの記号は、国土交通省の「公共建築設備工事標準図」によるものです。すべての図面がこの標準図の記号で描かれているとは限らないため、図面の凡例を先に確認してください。"
   }
 ];
 
@@ -45,6 +45,18 @@ const sources = [
   {
     "label": "厚生労働省掲載 国立保健医療科学院「建築物衛生の動向と課題」（PDF）",
     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-10900000-Kenkoukyoku/0000113187.pdf"
+  },
+  {
+    "label": "国土交通省「建築設備設計基準 令和9年版」（PDF）",
+    "url": "https://www.mlit.go.jp/gobuild/content/002049379.pdf"
+  },
+  {
+    "label": "厚生労働省「建築物環境衛生管理基準について」",
+    "url": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei10/"
+  },
+  {
+    "label": "厚生労働省「『換気の悪い密閉空間』を改善するための換気の方法」（PDF）",
+    "url": "https://www.mhlw.go.jp/content/10900000/000618969.pdf"
   }
 ];
 
@@ -58,7 +70,7 @@ export default function AirSymbolsPage() {
         <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">空調図面のSAは空調機から部屋へ送る空気（給気・送気）、RAは部屋から空調機へ戻る空気（還気）、OAは屋外から取り入れる空気（外気）、EAは屋外へ出す空気（排気）です。国土交通省の標準図でも、ダクトの記号としてこの4つを使っています。</p>
-          <p className="text-gray-800 leading-relaxed mt-3">空気は、OAとRAが混ざって空調機を通り、SAとして部屋へ送られます。部屋の空気の多くはRAとして戻り、残りがEAとして外へ出ます。このため、空調機に外気を混ぜる方式では「SAの風量＝RAの風量＋OAの風量」になります。</p>
+          <p className="text-gray-800 leading-relaxed mt-3">外気と部屋から戻る空気を混ぜて使う空調機では、OAとRAが空調機を通り、SAとして部屋へ送られます。この方式では「SAの風量＝空調機に戻して使うRAの風量＋OAの風量」になります。</p>
         </div>
 
         <DataTable
@@ -73,18 +85,18 @@ export default function AirSymbolsPage() {
             ["KEA", "厨房排気", "厨房 → 屋外"],
             ["SM", "排煙", "火災時の煙 → 屋外"],
           ]}
-          note="記号と種別は国土交通省「公共建築設備工事標準図（機械設備工事編）令和7年版」による。空気の流れは当サイトが補足しました。2026年12月17日確認。"
+          note="記号と種別は国土交通省「公共建築設備工事標準図（機械設備工事編）令和7年版」による。空気の流れは当サイトが補足しました。2026年12月28日確認。"
         />
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">風量の関係を計算例で確認する</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">在室者30人の事務所で、1人あたり毎時30㎥の外気を取り入れ、空調機から毎時6,000㎥を送る場合を考えます（当サイトの計算例）。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">在室者30人の事務所で、1人あたり毎時30㎥の外気を取り入れ、空調機から毎時6,000㎥を送る場合を考えます（当サイトの計算例）。1人あたり毎時30㎥は、厚生労働省が商業施設等の換気について示している必要換気量です。</p>
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed mb-3">
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>OA（外気）：30人×30㎥＝毎時900㎥</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>SA（給気）：毎時6,000㎥</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>RA（空調機に戻して使う分）：6,000−900＝毎時5,100㎥</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>EA（排気）：部屋の圧力を変えない場合は、取り入れた外気と同じ毎時900㎥</span></li>
           </ul>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">実際には、トイレや給湯室の換気扇から出る空気もあるため、空調系統のEAはOAより少なく設計されることがあります。排気が外気を大きく上回ると、出入口や隙間から外の空気が入り込みます。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">この計算例には、便所や湯沸室などの換気を含めていません。国土交通省の建築設備設計基準は、換気設備を、建築物全体の風量バランスを考慮して空気調和設備と調和のとれたものにするとしています。実際の図面では、空調のEAと、便所・湯沸室・厨房の排気を合わせて確認します。</p>
         </section>
         <DataTable
           caption="運転の場面ごとのOA・RA・EAの扱い"
@@ -93,22 +105,22 @@ export default function AirSymbolsPage() {
             ["外気冷房", "外気と室内（還気）の熱量を比べ、外気が有効なときにOAを増やす", "冷房に使うエネルギーを減らす"],
             ["CO₂制御", "RAのCO₂濃度が設定値を超えない範囲で、OAを抑える", "外気を冷やす・暖める負荷を減らす"],
             ["立ち上がり運転", "起動から一定時間はOAを止める。外気が冷却に有効な場合は取り入れる", "設定温度になるまでの時間を短くする"],
-            ["空調機の停止時", "OAとEAのダンパーを全閉、RAのダンパーを全開にする（制御の例）", "停止中に外の空気が入るのを防ぐ"],
+            ["空調機の停止時", "OAとEAのダンパーを全閉、RAのダンパーを全開にする（制御の例）", "加湿器・制御弁・ダンパーなどを安全な側の状態にする"],
           ]}
-          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版」の空調機用DDC（制御装置）の機能の表をもとに当サイトが要約しました。停止時の目的は当サイトの補足です。2026年12月17日確認。"
+          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版」の空調機用DDC（制御装置）の機能の表をもとに当サイトが要約しました。2026年12月28日確認。"
         />
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">図面でSAやOAが止まると困る理由</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">厚生労働省に掲載されている研修資料では、換気量が足りなくなる例として、外気を扱う機器だけを中央で管理している建物を取り上げています。この方式では、利用者が室内ユニットを止めると外気の供給が減り、部屋の空気が汚れることがあります。</p>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">自分の部屋でも同じことが起きるかは、OAの矢印がどこにつながっているかで確かめられます。OAが室内ユニットにつながる図面なら、室内ユニットを止めたときに外気が入るかどうかを管理者や設計者に確認します。OAが独立した換気装置につながる図面なら、その換気装置の運転時間を確認します。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">資料の図では、外気は熱交換器を通ってから、SAとして室内ユニットを経由して部屋へ送られています。使っている部屋がこの方式に当たるかどうかは、室内ユニットを止めたときも外気が入るかを、管理者や設計者に確認してください。空気調和設備のある特定建築物では、二酸化炭素の含有率を1,000ppm以下とする基準があります（厚生労働省）。</p>
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">見積書や図面を確認するときのポイント</h2>
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed mb-3">
-            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>SAの吹出口とRAの吸込口、EAの出口とOAの取入口が近すぎないか</span></li>
+            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>SAの吹出口とRAの吸込口の位置。国土交通省の建築設備設計基準は、部屋の用途、天井の高さ、気流と温度の分布、照明器具などの配置を考慮して配置するとしています</span></li>
+            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>OAの取入口とEAの出口の位置。同じ基準は、給排気口等の位置と構造を、空気環境の確保、延焼の防止、隣接建物への影響等を考慮して決めるとしています</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>風量の数字が、SA・RA・OA・EAのどれを指しているか</span></li>
-            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>厨房の排気（KEA）と、事務所や客席の排気が分かれているか</span></li>
-            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>機器の図で、RAの戻り口の前に物を置く計画になっていないか</span></li>
+            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>全熱交換器につながる排気の種類。同じ基準は、排熱回収には空調の余剰排気を使い、便所、湯沸室、厨房等の排気は使用しないとしています</span></li>
           </ul>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">機器の中身は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>、外気だけを処理する機器は<Link href="/guide/outdoor-air-unit/" className="text-[#1E40AF] underline">外調機とは</Link>、空気の通り道は<Link href="/guide/hvac-duct/" className="text-[#1E40AF] underline">ダクトとは</Link>、OAとRAの量を変える装置は<Link href="/guide/motor-damper/" className="text-[#1E40AF] underline">モーターダンパーとは</Link>に掲載しています。</p>
         </section>
