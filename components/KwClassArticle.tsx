@@ -174,7 +174,7 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
               href={`/guide/horsepower/${hp.slug}/`}
               className="block border border-gray-200 rounded-xl p-5 hover:border-[#1E40AF] transition"
             >
-              <p className="text-xs text-gray-500 mb-1">{c.kw}に対応する機種クラス</p>
+              <p className="text-xs text-gray-500 mb-1">{hp.hp === c.classHp ? `${c.kw}に対応する機種クラス` : `${c.kw}に近い機種クラス`}</p>
               <p className="font-bold text-[#1E40AF] mb-1">
                 {hp.hp}（{hp.classKw}・{hp.model}）
               </p>
