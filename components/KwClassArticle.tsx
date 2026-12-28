@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { KW_CLASSES, kwNeighbors, type KwClass } from "@/data/kw-classes";
 import { getHpClass } from "@/data/horsepower-classes";
+import { KwClassExtra, KW_EXTRA_FAQS } from "@/components/HpClassExtra";
 
 export default function KwClassArticle({ c }: { c: KwClass }) {
   const { prev, next } = kwNeighbors(c.slug);
@@ -35,6 +36,7 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
           },
         ]
       : []),
+    ...(KW_EXTRA_FAQS[c.slug] ?? []),
   ];
 
   const faqSchema = {
@@ -75,6 +77,7 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
               ? `${c.kw}はそのまま${c.classModel}のクラスにあたります。`
               : `ただし業務用エアコンは連続した能力ではなくクラスで展開されるため、${c.kw}が必要なときは能力が下回らない${c.classKw}の${c.classModel}を選ぶのが基本です。`}
           </p>
+          {c.answer && <p className="text-sm leading-relaxed mt-3">{c.answer}</p>}
         </div>
 
         <section className="mb-10">
@@ -161,6 +164,8 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
             にまとめています。
           </p>
         </section>
+
+        <KwClassExtra slug={c.slug} />
 
         {hp && (
           <section className="mb-10">

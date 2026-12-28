@@ -7,6 +7,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { HP_CLASSES, getHpClass, neighbors } from "@/data/horsepower-classes";
 import { KW_CLASSES, getKwClass } from "@/data/kw-classes";
 import KwClassArticle from "@/components/KwClassArticle";
+import { HpClassExtra, HP_EXTRA_FAQS } from "@/components/HpClassExtra";
 
 type Props = { params: Promise<{ hp: string }> };
 
@@ -26,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const exact = kw.kw === kw.classKw;
     return {
       alternates: { canonical: `/guide/horsepower/${kw.slug}/` },
-      title: `${kw.kw}は何馬力？業務用エアコンの換算は${kw.calcHp}・機種クラスは${kw.classHp}（${kw.classModel}）`,
-      description: `業務用エアコンの${kw.kw}は、1馬力≒2.8kWで換算すると${kw.calcHp}です。${
+      title: kw.title ?? `${kw.kw}は何馬力？業務用エアコンの換算は${kw.calcHp}・機種クラスは${kw.classHp}（${kw.classModel}）`,
+      description: kw.description ?? `業務用エアコンの${kw.kw}は、1馬力≒2.8kWで換算すると${kw.calcHp}です。${
         exact
           ? `機種クラスでは${kw.classHp}（${kw.classModel}）が${kw.kw}そのものにあたります。`
           : `実際に選ぶ機種クラスは${kw.classHp}（${kw.classModel}・${kw.classKw}）が目安で、換算値とずれる理由も説明します。`
@@ -63,6 +64,7 @@ export default async function HpClassPage({ params }: Props) {
     },
     { q: `${c.hp}の適用面積の目安は？`, a: `ダイキン公式の表では、${c.model}の床面積の目安は${c.area}です。ただし面積だけでは決まらず、厨房の有無・窓の向き・天井高・人の多さ・機器の発熱・建物の断熱性で必要能力は変わります。下記の「必要な馬力が上振れする条件」をご確認ください。` },
     { q: `${c.hp}はどんな場所で使われますか？`, a: `${c.usage}などで使われることが多いクラスです。同じ面積でも用途によって熱負荷が変わるため、実際の選定は現地調査のうえでご判断ください。` },
+    ...(HP_EXTRA_FAQS[c.slug] ?? []),
   ];
   const faqSchema = {
     "@context": "https://schema.org",
@@ -92,6 +94,7 @@ export default async function HpClassPage({ params }: Props) {
               ? "この値は機種クラスの冷房能力と一致します。"
               : `機種は連続した能力ではなくクラスで展開されるため、実際に選ぶのは${c.classKw}の${c.model}になります。`}
           </p>
+          {c.answer && <p className="text-sm leading-relaxed mt-3">{c.answer}</p>}
           {c.daikinHp && (
             <p className="text-sm leading-relaxed mt-3">
               なお、ダイキン公式の表（業務用エアコンの選び方）では、{c.model}は「{c.daikinHp}」と表記されています。
@@ -160,6 +163,8 @@ export default async function HpClassPage({ params }: Props) {
             にまとめています。
           </p>
         </section>
+
+        <HpClassExtra slug={c.slug} />
 
         <section className="mb-10">
           <h2 className="text-xl font-bold text-gray-800 mb-4">前後のクラスとの比較</h2>

@@ -10,14 +10,18 @@ const SRC_LABEL = "三菱電機・国土交通省・業務用エアコンメー�
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guide/static-pressure/" },
-  title: "静圧とは｜動圧・全圧との違いと機外静圧の見方（Pa・ダクト形エアコンの設定値）",
-  description: "静圧は、空気が静止した状態で周囲を押す圧力です。動圧・全圧との違い、風速ごとの動圧、機外静圧と全静圧の違い、静圧・風量特性の読み方、ダクト形業務用エアコンの設定値を公式資料で整理しました。",
+  title: "機外静圧とは｜機内静圧・全静圧との違いと、静圧・動圧・全圧の見方（Pa）",
+  description: "機外静圧は、空調機の外側につなぐダクトや吹出口の抵抗に使える静圧です。機内静圧との合計が全静圧です。静圧・動圧・全圧の違い、国土交通省の仕様書にある機内静圧の値、ダクト形業務用エアコンの設定値（Pa）をご説明します。",
 };
 
 const faqs = [
   {
     "q": "機外静圧とは何ですか？",
     "a": "機器の外側につなぐダクトや吹出口などの抵抗に使える静圧です。カタログの機外静圧の範囲に、ダクト側の抵抗が収まるように機種と設定を選びます。"
+  },
+  {
+    "q": "機内静圧と機外静圧の違いは何ですか？",
+    "a": "抵抗のある場所が違います。機内静圧は空調機の中のコイルやフィルターで使われる分、機外静圧は機器の外のダクトや吹出口で使える分です。2つの合計が全静圧です。"
   },
   {
     "q": "静圧が高いほど性能が良いのですか？",
@@ -71,12 +75,23 @@ export default function StaticPressurePage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "静圧" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">静圧とは｜動圧・全圧との違いと機外静圧の見方</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2026-12-28" label="国土交通省の資料は2026年12月28日、そのほかは2026年12月16日に三菱電機・業務用エアコンメーカーなどの公式資料" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
+          <p className="text-gray-800 leading-relaxed mb-3">機外静圧は、空調機の外側につなぐダクトや吹出口の抵抗に使える静圧です。機器の内部で使われる機内静圧と合わせたものが全静圧です。式にすると「全静圧＝機内静圧＋機外静圧」となります。</p>
           <p className="text-gray-800 leading-relaxed">静圧は、空気が静止した状態で周囲を押す力のことです。膨らんだ風船が内側から押される力に当たります。換気扇や送風機で「風圧」というときは、一般にこの静圧を指し、単位はPa（パスカル）で表します（三菱電機）。</p>
           <p className="text-gray-800 leading-relaxed mt-3">空調では、ダクトやフィルター、吹出口の抵抗に逆らって空気を送る力の目安になります。必要な静圧に対して送風機の静圧が足りないと、風量が落ち、吹出口まで十分に空気が届きません。</p>
         </div>
 
+        <DataTable
+          caption="機外静圧・機内静圧・全静圧の違い"
+          head={["種類", "何に使う静圧か", "主に使う場面"]}
+          rows={[
+            ["機外静圧", "機器の外にあるダクト・ダンパー・吹出口・吸込口の抵抗", "ダクト形エアコンの機種選びと、静圧の設定"],
+            ["機内静圧", "機器の中にあるコイルやフィルターの抵抗", "全静圧を求めるときの内訳"],
+            ["全静圧", "機内静圧と機外静圧の合計", "送風機の能力や騒音を確かめるとき"],
+          ]}
+          note="同じ機種でも、機外静圧で示した値は全静圧より小さくなります。"
+        />
         <DataTable
           caption="静圧・動圧・全圧の違い"
           head={["種類", "意味", "身近な例"]}
@@ -102,7 +117,7 @@ export default function StaticPressurePage() {
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">機外静圧と全静圧の違い</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">空調機の中にも、コイルやフィルターの抵抗があります。送風機が出す静圧のうち、機器の内部で使われる分が機内静圧、外のダクト側で使える分が機外静圧です。両方を合わせて全静圧と呼びます。</p>
-          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の標準仕様書は、ユニット形空気調和機の騒音の表で全静圧を求めるときの機内静圧を、コイル2列で100Pa、4列で130Pa、6列で150Pa、8列で200Paとしています。4列のコイルで機外静圧が200Paなら、全静圧は330Paとなる計算です。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の標準仕様書は、ユニット形空気調和機の騒音の表で全静圧を求めるときの機内静圧を、コイル2列で100Pa、4列で130Pa、6列で150Pa、8列で200Paとしています。4列のコイルで機外静圧が200Paなら、全静圧は330Paとなる計算です。実際の機内静圧がこの値より小さい空気調和機は、実際の値を使います。</p>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">カタログを比べるときは、記載が機外静圧か全静圧かをそろえてください。業務用エアコンのダクト形では、機外静圧の表示が一般的です。</p>
         </section>
         <DataTable
@@ -117,6 +132,19 @@ export default function StaticPressurePage() {
           ]}
           note="日立グローバルライフソリューションズ、三菱重工サーマルシステムズの公式ページによる。設定の変更は施工業者にご依頼ください。2026年12月16日確認。"
         />
+        <DataTable
+          caption="静圧が高いとどうなるか（機外静圧と許容騒音レベル）"
+          head={["機外静圧", "風量3,000㎥/h以下", "3,000㎥/hを超え9,000㎥/h以下"]}
+          rows={[
+            ["100Pa以下", "54dB(A)", "57dB(A)"],
+            ["100Paを超え200Pa以下", "55dB(A)", "58dB(A)"],
+            ["200Paを超え400Pa以下", "56dB(A)", "59dB(A)"],
+          ]}
+          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」表3.1.9のうち、コンパクト形空気調和機（給気用送風機のみ）の値。機外静圧が大きい区分ほど、許容される騒音の値も大きくなっています。2026年12月28日確認。"
+        />
+        <section className="mb-8">
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">同じ仕様書では、機外静圧の範囲も機器ごとに示しています。コンパクト形空気調和機は給気用送風機のみの場合に400Pa以下、全熱交換ユニットの許容騒音の表は天井隠ぺい形で200Pa以下、床置形で300Pa以下が前提です。</p>
+        </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">静圧・風量特性の曲線の読み方</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">送風機の性能は、横軸に風量、縦軸に静圧をとった右下がりの曲線で表します。三菱電機はQ-H特性、文部科学省の報告書はP-Q特性と呼んでいます。読み取る点は3つです。</p>
@@ -145,7 +173,7 @@ export default function StaticPressurePage() {
 
         <Faqs faqs={faqs} />
 
-        <Sources sources={sources} checked={CHECKED} label={SRC_LABEL} />
+        <Sources sources={sources} checked={CHECKED} label={`${SRC_LABEL}。国土交通省の資料は2026年12月28日に再確認`} />
       </main>
       <SiteFooter />
     </>

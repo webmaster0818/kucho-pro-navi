@@ -19,6 +19,7 @@ export type HpClass = {
   usage: string;
   daikinHp?: string; // ダイキン公式の表での馬力表記が異なる場合のみ
   title?: string;    // 検索結果で答えが伝わるよう個別に調整したタイトル（値は上の各項目と同じもののみ）
+  answer?: string; // 冒頭の要点に足す1〜2文（検索された問いへの答え。値は上の各項目とその換算のみ）
   description?: string; // 既定の説明文が160字を超える場合のみ個別に指定（値は上の各項目と同じもののみ）
 };
 
@@ -33,11 +34,17 @@ export const HP_CLASSES: HpClass[] = [
   { slug: "2-5-bariki", hp: "2.5馬力", hpNum: 2.5, model: "P63形", classKw: "6.3kW", calcKw: "7.0kW", sameAsClass: false,
     area: "一般事務所で27〜60㎡", usage: "小規模会議室・小型飲食店・美容室" },
   { slug: "3-bariki", hp: "3馬力", hpNum: 3, model: "P80形", classKw: "8.0kW", calcKw: "8.4kW", sameAsClass: false,
-    area: "一般事務所で35〜76㎡", usage: "標準的なオフィス・中型飲食店・ブティック" },
+    area: "一般事務所で35〜76㎡", usage: "標準的なオフィス・中型飲食店・ブティック",
+    title: "業務用エアコン3馬力は何kW？8.0kW（P80形）｜広さは35〜76㎡・約22〜47畳が目安",
+    description: "業務用エアコンの3馬力は、冷房能力8.0kW（P80形）です。1馬力≒2.8kWの単純換算では8.4kWです。広さの目安は一般事務所で35〜76㎡（約22〜47畳）で、消費電力との違いと、3馬力では足りなくなる条件もご説明します。",
+    answer: "8.0kWのエアコンは3馬力です。広さの目安は一般事務所で35〜76㎡、1畳を1.62㎡とすると約22〜47畳です。" },
   { slug: "4-bariki", hp: "4馬力", hpNum: 4, model: "P112形", classKw: "11.2kW", calcKw: "11.2kW", sameAsClass: true,
     area: "一般事務所で49〜107㎡", usage: "大会議室・中規模レストラン・中型店舗" },
   { slug: "5-bariki", hp: "5馬力", hpNum: 5, model: "P140形", classKw: "14.0kW", calcKw: "14.0kW", sameAsClass: true, daikinHp: "4馬力相当",
-    area: "一般事務所で61〜133㎡", usage: "フロア全体・大型飲食店・ジム" },
+    area: "一般事務所で61〜133㎡", usage: "フロア全体・大型飲食店・ジム",
+    title: "業務用エアコン5馬力は何kW？14.0kW（P140形）｜型番140の見方と広さ61〜133㎡の目安",
+    description: "業務用エアコンの5馬力は、冷房能力14.0kW（P140形）です。型番の「140」は14.0kWを表し、1馬力≒2.8kWで割ると5馬力です。広さの目安は一般事務所で61〜133㎡です。フロン排出抑制法の定期点検（7.5kW以上）との関係もご説明します。",
+    answer: "型番に「140」とある業務用エアコンが、この5馬力のクラスです。広さの目安は一般事務所で61〜133㎡、坪では約18〜40坪です。" },
   { slug: "6-bariki", hp: "6馬力", hpNum: 6, model: "P160形", classKw: "16.0kW", calcKw: "16.8kW", sameAsClass: false,
     area: "一般事務所で70〜152㎡", usage: "大型フロア・工場の作業エリア・大型店舗" },
   { slug: "8-bariki", hp: "8馬力", hpNum: 8, model: "P224形", classKw: "22.4kW", calcKw: "22.4kW", sameAsClass: true,
