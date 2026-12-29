@@ -41,6 +41,8 @@ const sources = [
   { label: "ダイキン工業「寒冷地向けエアコン スゴ暖ZEAS」", url: "https://www.ac.daikin.co.jp/shopoffice/products/sugodanzeas" },
   { label: "日立グローバルライフソリューションズ「寒さ知らず 主な特長」", url: "https://www.hitachi-gls.co.jp/products/office/samusa/features.html" },
   { label: "パナソニック「フル暖 XEPHY（寒冷地向け）」", url: "https://panasonic.co.jp/hvac-cc/biz/products/pac/outdoor-xephy-cold-region/" },
+  { label: "環境省「業務用エアコンの簡易点検の手引き」（PDF）※2026年12月29日確認", url: "https://www.env.go.jp/earth/airconditioner.pdf" },
+  { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）※2026年12月29日確認", url: "https://www.mlit.go.jp/gobuild/content/001967513.pdf" },
 ];
 
 export default function DefrostPage() {
@@ -50,7 +52,7 @@ export default function DefrostPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "業務用エアコンの霜取り運転" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">業務用エアコンの霜取り運転とは｜暖房が止まる時間と故障ではない現象</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2026-12-29" label="国土交通省・環境省の資料（メーカーの資料は2026年12月14日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">霜取り運転は、暖房中に室外機の熱交換器に付いた霜を溶かす運転です。外気温度が低く、湿度が高いときに霜が付きます。三菱電機の取扱説明書では、霜取運転は約10分程度（最大15分）で終わり、その間は室内機の熱交換器が冷たくなるため送風を止めます。</p>
           <p className="text-gray-800 leading-relaxed mt-3">設定温度になっていないのに暖房が止まり、リモコンに「暖房霜取中」などと表示されている場合は、霜取り運転の可能性があります。三菱電機は、そのまま約10分ほど待つよう案内しています。</p>
@@ -90,6 +92,19 @@ export default function DefrostPage() {
           ]}
           note="三菱電機の取扱説明書・ズバ暖スリムのページ、日立「寒さ知らず 主な特長」、パナソニック「フル暖 XEPHY」の記載による。連続運転時間は外気温度などの条件によって異なります。2026年12月14日確認。"
         />
+
+        <DataTable
+          caption="室外機の霜と室内機の霜の違い"
+          head={["霜の場所", "考えられること", "対応"]}
+          rows={[
+            ["室外機（暖房中）", "外気の湿気が熱交換器に付いて凍る。霜取り運転で溶かす", "霜取りが終わるまで待つ"],
+            ["室内機", "フィルターの詰まりで霜が付くことがある", "フィルターを清掃して様子を見る。清掃しても霜が付く場合は専門業者に連絡する"],
+          ]}
+          note="室外機の霜は三菱電機の取扱説明書（2026年12月14日確認）、室内機の霜は環境省「簡易点検の手引き」（2026年12月29日確認）をもとに当サイトが整理しました。高い脚立が必要な場所の確認は、専門業者にご依頼ください。"
+        />
+        <section className="mb-8">
+          <p className="text-sm text-gray-700 leading-relaxed">霜取り運転は、暖房のたびに手動で行うものではありません。国土交通省の公共建築工事標準仕様書も、冬に霜が付く室外機の熱交換器について、自動で除霜する機能を備えることを求めています（第3編1.3.1.6）。</p>
+        </section>
 
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">点検を依頼したほうがよい場合</h2>
