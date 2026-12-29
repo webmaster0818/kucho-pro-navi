@@ -41,13 +41,14 @@ const faqLd = {
 
 // 補助金は年度・公募回で条件が変わるため概要のみ。最新の公募状況・対象要件は必ず公式で確認（詳細は発注タイミングと補助金カレンダーのガイド参照）。
 const SUBSIDY_CHECKED = "2026年11月4日";
-const subsidyInfo: { name: string; desc: string; amount: string; links?: { label: string; url: string }[] }[] = [
+const subsidyInfo: { name: string; desc: string; amount: string; links?: { label: string; url: string; checked?: string }[] }[] = [
   {
     name: "省エネ・非化石転換補助金（経産省／SII）",
-    desc: "業務用の高効率空調（電気式パッケージ・GHP等）の更新が主な対象で、空調更新で中心となる制度です。2026年の4次公募は2026年10月30日17時で締め切られました。5次公募の概要・日程は詳細が決まり次第SIIが公表するとしています（2026年10月31日に公式サイトで確認）",
+    desc: "業務用の高効率空調（電気式パッケージ・GHP等）の更新が主な対象で、空調更新で中心となる制度です。2026年の5次公募（11月6日〜12月25日17時）は終了しました。次の公募の有無と日程は公式サイトでご確認ください（2026年12月29日に公式サイトで確認）",
     amount: "補助率1/3以内（GX設備単位型トップ性能枠の更新は1/2以内）",
     links: [
-      { label: "SII「省エネ・非化石転換補助金（設備単位型）4次公募 公募要領」1-11 補助率及び補助金限度額", url: "https://sii.or.jp/setsubi07r/uploads/r7h_st_01_kouboyouryou_4.pdf" },
+      { label: "SII「省エネ・非化石転換補助金（設備単位型）公募情報（5次公募）」", url: "https://sii.or.jp/setsubi07r/overview5.html", checked: "2026年12月29日" },
+      { label: "SII「省エネ・非化石転換補助金（設備単位型）4次公募 公募要領」1-11 補助率及び補助金限度額", url: "https://sii.or.jp/setsubi07r/uploads/r7h_st_01_kouboyouryou_4.pdf", checked: "2026年12月29日" },
     ],
   },
   {
@@ -144,7 +145,7 @@ export default function CostGuidePage() {
                   <ul className="mt-2 space-y-1 text-xs text-gray-500">
                     {subsidy.links.map((l) => (
                       <li key={l.url}>
-                        出典: <a href={l.url} target="_blank" rel="noopener noreferrer" className="underline">{l.label}</a>（{SUBSIDY_CHECKED}確認）
+                        出典: <a href={l.url} target="_blank" rel="noopener noreferrer" className="underline">{l.label}</a>（{l.checked ?? SUBSIDY_CHECKED}確認）
                       </li>
                     ))}
                   </ul>
@@ -175,7 +176,7 @@ export default function CostGuidePage() {
             </li>
             <li className="flex gap-2">
               <span className="font-black">3.</span>
-              <span><strong>補助金・税制優遇を活用する</strong> — 国の省エネ・非化石転換補助金（設備単位型）の補助率は、補助対象経費の1/3以内（GX設備単位型トップ性能枠の更新は1/2以内）です（SIIの4次公募の公募要領・2026年11月4日確認）。自治体の補助は上の「使える補助金・助成金」をご覧ください</span>
+              <span><strong>補助金・税制優遇を活用する</strong> — 国の省エネ・非化石転換補助金（設備単位型）の補助率は、補助対象経費の1/3以内（GX設備単位型トップ性能枠の更新は1/2以内）です（SIIの4次公募の公募要領・2026年12月29日確認）。自治体の補助は上の「使える補助金・助成金」をご覧ください</span>
             </li>
             <li className="flex gap-2">
               <span className="font-black">4.</span>
