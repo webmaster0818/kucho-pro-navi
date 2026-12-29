@@ -10,7 +10,7 @@ const companies = allCompanies.filter((c) => c.rankingListed !== false);
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/lease/" },
-  title: "業務用エアコンのリース対応業者とメリット・デメリット【2026年10月】",
+  title: "業務用エアコンのリース対応業者とメリット・デメリット",
   description:
     "業務用エアコンをリースするメリット・デメリット（初期費用・経費処理・保守・中途解約・総支払額・所有権）を国税庁・リース事業協会・ダイキン公式の記載で整理し、公式サイトでリース対応を確認できた業者4社の対応エリアを掲載しています。",
 };
