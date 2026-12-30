@@ -5,13 +5,13 @@ import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
   title:
-    "エコトピアとは？中古エアコンの販売・買取と料金の決まり方・対応エリアを解説【2026年10月】",
+    "エコトピアとは？中古エアコンの販売・買取と料金の決まり方・対応エリアを解説",
   description:
     "新品・中古エアコンの販売／買取で知られる「エコトピア」（運営：株式会社エコトピア）の特徴・料金の仕組み・対応エリアをまとめています。関東最大級のショールーム、買取の仕組み、選ぶ際の一般的な注意点まで中立的に解説します。",
   alternates: { canonical: "/company/eco-topia" },
 };
 
-const UPDATED = "2026年11月4日";
+const UPDATED = "2026年12月30日";
 
 const toc = [
   { id: "summary", label: "エコトピアとは" },
@@ -55,7 +55,7 @@ const articleJsonLd = {
   headline:
     "エコトピアとは？中古エアコンの販売・買取と料金の決まり方・対応エリアを解説",
   datePublished: "2026-06-10",
-  dateModified: "2026-11-04",
+  dateModified: "2026-12-30",
   author: { "@type": "Organization", name: "空調プロナビ編集部" },
   publisher: { "@type": "Organization", name: "空調プロナビ" },
 };
@@ -97,7 +97,7 @@ export default function Page() {
           <div className="mt-4 flex items-center gap-3 text-sm text-slate-500">
             <span>空調プロナビ編集部</span>
             <span className="text-slate-300">|</span>
-            <time dateTime="2026-11-04">最終更新：{UPDATED}</time>
+            <time dateTime="2026-12-30">最終更新：{UPDATED}</time>
           </div>
         </header>
 
@@ -122,7 +122,7 @@ export default function Page() {
             （運営：株式会社エコトピア）があります。本記事では、公開されている公式情報をもとに、サービスの特徴、料金や買取の仕組み、対応エリア、中古・買取を利用する際の一般的な注意点を中立的にまとめています。
           </p>
           <p className="mt-4 text-sm leading-7 text-slate-500">
-            ※エコトピアは第三者の口コミが限定的なため、本記事では公式に公開されている情報と、中古・買取サービスを選ぶ際の一般的な注意点を中心に構成しています。料金や対応内容は時期・地域・在庫状況により変わるため、最新の情報は公式サイトや見積もりでご確認ください（調査時点：2026年6月）。
+            ※エコトピアは第三者の口コミが限定的なため、本記事では公式に公開されている情報と、中古・買取サービスを選ぶ際の一般的な注意点を中心に構成しています。料金や対応内容は時期・地域・在庫状況により変わるため、最新の情報は公式サイトや見積もりでご確認ください（調査時点：2026年12月30日）。
           </p>
         </div>
 
@@ -189,7 +189,7 @@ export default function Page() {
               </table>
             </div>
             <p className="mt-3 text-xs text-slate-400">
-              出典：エコトピア公式サイト（会社情報）。所在地・対応エリア等は変更される場合があります。
+              出典：エコトピア公式サイト（トップページ・会社概要。2026-12-30確認）。所在地・対応エリア等は変更される場合があります。
             </p>
           </section>
 

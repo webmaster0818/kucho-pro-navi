@@ -96,7 +96,7 @@ export default function LeaseRankingPage() {
         />
 
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-          業務用エアコンのリース対応業者とメリット・デメリット【2026年10月】
+          業務用エアコンのリース対応業者とメリット・デメリット
         </h1>
         <section aria-label="業務用エアコンのリースの要点" className="bg-blue-50 border border-blue-100 rounded-xl p-5 mb-6">
           <p className="text-gray-800 leading-relaxed mb-3">
