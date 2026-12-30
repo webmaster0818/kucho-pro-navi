@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
-const CHECKED = "2026-12-15";
+const CHECKED = "2026-12-30";
 const SRC_LABEL = "国土交通省の公式資料";
 
 const MLIT_SPEC = "https://www.mlit.go.jp/gobuild/content/001967513.pdf";
@@ -14,11 +14,12 @@ const MLIT_ABOUT = "https://www.mlit.go.jp/gobuild/content/001992225.pdf";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guide/hvac-duct/" },
-  title: "ダクトとは｜空調ダクトの種類（長方形・スパイラル・フレキシブル）と圧力の区分・材料",
-  description: "ダクトは、空気調和設備や換気設備で空気を送る管路です。国土交通省の公共建築工事標準仕様書（機械設備工事編）による低圧・高圧1・高圧2ダクトの区分、長方形ダクト・スパイラルダクト・フレキシブルダクトの違い、建築設備設計基準のダクト設計の考え方を公式資料（2026年12月15日確認）で整理しました。",
+  title: "ダクトとは｜空調ダクトの種類（長方形・スパイラル・フレキシブル）と低圧・高圧の区分・板厚",
+  description: "ダクトは、空気調和設備や換気設備で空気を送る管路です。長方形・スパイラル・フレキシブルの違い、低圧・高圧1・高圧2の圧力の区分、寸法別の板厚、JIS A 4009の対象、点検の周期を国土交通省の資料で整理しました。",
 };
 
 const faqs = [
+  { q: "スパイラルダクトとフレキシブルダクトの違いは何ですか？", a: "スパイラルダクトは、亜鉛鉄板をらせん状に巻いた円形のダクトです。フレキシブルダクトは曲げられるダクトで、国土交通省の標準仕様書では、吹出口・吸込口のボックスとの接続に使うものとしています。どちらも同じ標準仕様書に規定があり、保温するダクトに使うフレキシブルダクトは断熱材付きとします。" },
   {
     q: "空調ダクトの材質は何ですか？",
     a: "国土交通省の公共建築工事標準仕様書（機械設備工事編）では、空気調和設備及び換気設備に使用するダクト（空調ダクト及び換気ダクト）は亜鉛鉄板製としています。排煙ダクトは、亜鉛鉄板製又は1.5mm以上の鋼板製で、特記がなければ亜鉛鉄板製です。",
@@ -40,7 +41,8 @@ const faqs = [
 const sources = [
   { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）第3編第1章第14節", url: MLIT_SPEC },
   { label: "国土交通省「建築設備設計基準 令和9年版」（PDF）第4編第3章 ダクト設備", url: MLIT_DESIGN },
-  { label: "国土交通省「公共建築工事標準仕様書について」（PDF）", url: MLIT_ABOUT },
+  { label: "国土交通省「公共建築工事標準仕様書について」（PDF）※2026年12月15日確認", url: MLIT_ABOUT },
+  { label: "国土交通省「建築保全業務共通仕様書 令和5年版」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001707660.pdf" },
 ];
 
 export default function HvacDuctPage() {
@@ -80,6 +82,39 @@ export default function HvacDuctPage() {
         />
 
         <DataTable
+          caption="ダクトの板厚（亜鉛鉄板製・最小の厚さ）"
+          head={["板厚", "長方形・低圧（長辺）", "長方形・高圧1と高圧2（長辺）", "スパイラル・低圧（呼称寸法）", "スパイラル・高圧1と高圧2（呼称寸法）"]}
+          rows={[
+            ["0.5mm", "450mm以下", "―", "450mm以下", "200mm以下"],
+            ["0.6mm", "450mmを超え750mm以下", "―", "450mmを超え710mm以下", "200mmを超え560mm以下"],
+            ["0.8mm", "750mmを超え1,500mm以下", "450mm以下", "710mmを超え1,000mm以下", "560mmを超え800mm以下"],
+            ["1.0mm", "1,500mmを超え2,200mm以下", "450mmを超え1,200mm以下", "1,000mmを超え1,250mm以下", "800mmを超え1,000mm以下"],
+            ["1.2mm", "2,200mmを超えるもの", "1,200mmを超えるもの", "―", "1,000mmを超え1,250mm以下"],
+          ]}
+          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」の表3.1.14・表3.1.15・表3.1.23を当サイトが1つの表にまとめました。両端の寸法が異なる長方形ダクトは、大きいほうの寸法で決めます。厨房用排気ダクトの板厚は工事ごとの仕様書によります。2026年12月30日確認。"
+        />
+
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">JIS A 4009とは｜ダクトの構成部材の規格</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">JIS A 4009は「空気調和及び換気設備用ダクトの構成部材」という名称の日本産業規格です。国土交通省の標準仕様書は、グラスウール製の吹出口・吸込口ボックス、グラスウール製ダクト（円形ダクト）、その接続に巻くグラスウール用アルミニウムテープを、この規格によるものとしています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">亜鉛鉄板そのものは別の規格で、標準仕様書はめっきの付着量をJIS G 3302「溶融亜鉛めっき鋼板及び鋼帯」のZ18以上としています。（国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」第3編1.14.2・1.14.7・1.14.10・2.2.5.4による。2026年12月30日確認。）</p>
+        </section>
+
+        <DataTable
+          caption="ダクトの点検の項目と周期（国の庁舎の例）"
+          head={["点検する部分", "点検の内容", "周期"]}
+          rows={[
+            ["ダクト・排気筒", "取付けの状況、変形、保温材の剥離・損傷。保温のないダクトは塗装の剥離と鉄板の腐食", "6か月ごと"],
+            ["接続部", "空気漏れ、ボルトの緩み・欠落、ガスケットのずれ・損傷", "6か月ごと"],
+            ["たわみ継手・吊り金物", "固定部の緩み、腐食・変形", "6か月ごと"],
+            ["吹出口・吸込口・ガラリ", "取付けの状況、汚れ、緩み、塗装の剥離・腐食", "6か月ごと"],
+            ["ダンパー（防火・防煙用を除く）", "作動の良否、損傷、異常音・異常振動", "1年ごと"],
+            ["外気取り入れ口", "取付けの状況、雨水などを防ぐ措置の状況", "1年ごと"],
+          ]}
+          note="国土交通省「建築保全業務共通仕様書 令和5年版」の表4.6.1を当サイトが要約しました。周期は、特に定めがない場合に使う「周期Ⅰ」です。すべて1年ごととする「周期Ⅱ」もあります。2026年12月30日確認。"
+        />
+
+        <DataTable
           caption="ダクトの曲がり・断面の変形に関する規定"
           head={["項目", "規定"]}
           rows={[
@@ -98,7 +133,7 @@ export default function HvacDuctPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>ダクトの抵抗は、全圧を基準として、直管ダクトの圧力損失と分岐・曲り部等の圧力損失を算定します。</span></li>
           </ul>
           <p className="text-xs text-gray-500 mt-3">国土交通省「建築設備設計基準 令和9年版」第4編第3章「ダクト設備」による。官庁施設の建築設備の実施設計に適用される基準です。2026年12月15日確認。</p>
-          <p className="text-sm text-gray-600 mt-4 leading-relaxed">ダクトの先に付ける吹出口・吸込口は<Link href="/guide/diffuser/" className="text-[#1E40AF] underline">制気口とは</Link>、ダクトで室内機を隠す業務用エアコンは<Link href="/guide/type/duct/" className="text-[#1E40AF] underline">天井埋込ダクト形・ビルトイン形</Link>、ダクトを使う空調方式は<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、ダクトへ空気を送る大型の空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>、ダクト工事が含まれる工事の区分は<Link href="/guide/hvac-construction/" className="text-[#1E40AF] underline">空調設備工事とは</Link>でご説明しています。ダクトの接続部に設ける箱は<Link href="/guide/duct-chamber/" className="text-[#1E40AF] underline">チャンバーボックスとは</Link>、火災時にダクトを閉じる装置は<Link href="/guide/fire-damper/" className="text-[#1E40AF] underline">防火ダンパーとは</Link>、ダクトに接続する送風機は<Link href="/guide/sirocco-fan/" className="text-[#1E40AF] underline">シロッコファンとは</Link>をご覧ください。ダクトの抵抗と送風機の圧力は<Link href="/guide/static-pressure/" className="text-[#1E40AF] underline">静圧とは</Link>をご参照ください。直管と曲がりの計算例は<Link href="/guide/duct-pressure-loss/" className="text-[#1E40AF] underline">ダクトの圧力損失とは</Link>に掲載しています。</p>
+          <p className="text-sm text-gray-600 mt-4 leading-relaxed">ダクトの先に付ける吹出口・吸込口は<Link href="/guide/diffuser/" className="text-[#1E40AF] underline">制気口とは</Link>、ダクトで室内機を隠す業務用エアコンは<Link href="/guide/type/duct/" className="text-[#1E40AF] underline">天井埋込ダクト形・ビルトイン形</Link>、図面のSA・RA・OA・EAは<Link href="/guide/air-symbols/" className="text-[#1E40AF] underline">空調ダクトの記号の意味</Link>、ダクトを使う空調方式は<Link href="/guide/central-hvac/" className="text-[#1E40AF] underline">セントラル空調とは</Link>、ダクトへ空気を送る大型の空調機は<Link href="/guide/air-handling-unit/" className="text-[#1E40AF] underline">エアハンドリングユニットとは</Link>、ダクト工事が含まれる工事の区分は<Link href="/guide/hvac-construction/" className="text-[#1E40AF] underline">空調設備工事とは</Link>でご説明しています。ダクトの接続部に設ける箱は<Link href="/guide/duct-chamber/" className="text-[#1E40AF] underline">チャンバーボックスとは</Link>、火災時にダクトを閉じる装置は<Link href="/guide/fire-damper/" className="text-[#1E40AF] underline">防火ダンパーとは</Link>、ダクトに接続する送風機は<Link href="/guide/sirocco-fan/" className="text-[#1E40AF] underline">シロッコファンとは</Link>をご覧ください。ダクトの抵抗と送風機の圧力は<Link href="/guide/static-pressure/" className="text-[#1E40AF] underline">静圧とは</Link>をご参照ください。直管と曲がりの計算例は<Link href="/guide/duct-pressure-loss/" className="text-[#1E40AF] underline">ダクトの圧力損失とは</Link>に掲載しています。</p>
         </section>
 
         <Faqs faqs={faqs} />

@@ -5,16 +5,17 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
-const CHECKED = "2026-12-15";
-const SRC_LABEL = "国土交通省・ダイキン工業の公式資料";
+const CHECKED = "2026-12-30";
+const SRC_LABEL = "国土交通省の公式資料";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guide/air-handling-unit/" },
-  title: "エアハンドリングユニット（エアハン・AHU）とは｜構成機器・種類と風量・外調機との違い",
-  description: "エアハンドリングユニット（エアハン・AHU）は、コイル・加湿器・送風機などを一つに納め、処理した空気をダクトで各室へ送る空調機です。構成機器、機種の種類と風量、騒音の基準を公式資料で整理しました。",
+  title: "エアハンドリングユニット（エアハン・AHU）とは｜仕組み・ユニット形とコンパクト形の違い・外調機との違い",
+  description: "エアハンドリングユニット（エアハン・AHU）は、コイル・加湿器・送風機などを一つに納め、処理した空気をダクトで各室へ送る空調機です。構成機器の仕組み、ユニット形とコンパクト形空気調和機の違い、機種の風量、点検の時期を公式資料で整理しました。",
 };
 
 const faqs = [
+  { q: "ユニット形空気調和機とエアハンドリングユニットは同じものですか？", a: "国土交通省の標準仕様書は、コイル・加湿器・送風機などを備える空調機を「ユニット形空気調和機」「コンパクト形空気調和機」と呼び、能力や風量の試験はJIS B 8632「エアハンドリングユニット」によるとしています。図面の記号は、ユニット形がACU、コンパクト形がACCです。" },
   {
     q: "エアハンドリングユニットとパッケージエアコンの違いは何ですか？",
     a: "エアハンドリングユニットは、別の場所に置いた熱源機器から冷水や温水を受け取り、空気を処理してダクトで送ります。パッケージエアコンは、室外機と室内機を冷媒配管でつなぐ個別空調です。冷媒を使う直膨式のエアハンドリングユニットもあります。",
@@ -35,11 +36,13 @@ const faqs = [
 
 const sources = [
   { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001967513.pdf" },
-  { label: "ダイキン工業「エアハンドリングユニット一覧」", url: "https://www.ac.daikin.co.jp/central/handling" },
-  { label: "ダイキン工業「コンパクトエアハンドリングユニット」", url: "https://www.ac.daikin.co.jp/central/handling/handling_comp" },
-  { label: "ダイキン工業「ターミナルタイプ／天井ビルトイン形」（エアハンドリングユニット）", url: "https://www.ac.daikin.co.jp/central/handling/handling_ceil" },
-  { label: "ダイキン工業 セントラル空調・産業用プロセス冷却「用語集」", url: "https://www.ac.daikin.co.jp/central/feature/dictionary" },
-  { label: "ダイキン工業「直膨式外気処理エアハン」", url: "https://www.ac.daikin.co.jp/central/handling/direct_expansion" },
+  { label: "ダイキン工業「エアハンドリングユニット一覧」※2026年12月15日確認", url: "https://www.ac.daikin.co.jp/central/handling" },
+  { label: "ダイキン工業「コンパクトエアハンドリングユニット」※2026年12月15日確認", url: "https://www.ac.daikin.co.jp/central/handling/handling_comp" },
+  { label: "ダイキン工業「ターミナルタイプ／天井ビルトイン形」（エアハンドリングユニット）※2026年12月15日確認", url: "https://www.ac.daikin.co.jp/central/handling/handling_ceil" },
+  { label: "ダイキン工業 セントラル空調・産業用プロセス冷却「用語集」※2026年12月15日確認", url: "https://www.ac.daikin.co.jp/central/feature/dictionary" },
+  { label: "ダイキン工業「直膨式外気処理エアハン」※2026年12月15日確認", url: "https://www.ac.daikin.co.jp/central/handling/direct_expansion" },
+  { label: "国土交通省「公共建築設備工事標準図（機械設備工事編）令和7年版」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001888832.pdf" },
+  { label: "国土交通省「建築保全業務共通仕様書 令和5年版」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001707660.pdf" },
 ];
 
 export default function AirHandlingUnitPage() {
@@ -70,6 +73,21 @@ export default function AirHandlingUnitPage() {
         />
 
         <DataTable
+          caption="ユニット形空気調和機とコンパクト形空気調和機の違い"
+          head={["項目", "ユニット形空気調和機", "コンパクト形空気調和機"]}
+          rows={[
+            ["図面の記号", "ACU", "ACC"],
+            ["対象の範囲", "騒音の表は設計風量30,000㎥/hまで。超える場合は工事ごとの仕様書による", "設計風量9,000㎥/h以下の床置形。給気用送風機の機外静圧は400Pa以下"],
+            ["水用コイルの通過面風速", "2.5m/s以下", "3.0m/s以下"],
+            ["送風機の吐出口風速", "15〜17m/s以下（設計風量により異なる）", "20m/s以下"],
+            ["ドレンパン", "厚さ1.5mm以上、排水管は呼び径32以上", "厚さ0.8mm以上、排水管は呼び径25以上"],
+            ["許容振動値", "全振幅15μm以下（垂直方向）", "全振幅10μm以下（垂直方向）"],
+            ["能力・風量などの試験", "JIS B 8632「エアハンドリングユニット」", "JIS B 8632「エアハンドリングユニット」"],
+          ]}
+          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」第3編1.7.1・1.7.2・1.7.8と、国土交通省「公共建築設備工事標準図（機械設備工事編）令和7年版」の記号の表から当サイトが抜粋しました。2026年12月30日確認。"
+        />
+
+        <DataTable
           caption="エアハンドリングユニットの種類（ダイキン工業の例）"
           head={["種類", "処理風量", "機種タイプ・特徴"]}
           rows={[
@@ -92,6 +110,20 @@ export default function AirHandlingUnitPage() {
             ["12,000㎥/hを超え18,000㎥/h以下", "70dB(A)"],
           ]}
           note="国土交通省の標準仕様書 表3.1.7から、全静圧300Pa以下の値を抜粋しました。機械室の位置を検討するときの参考になります。2026年12月15日確認。"
+        />
+
+        <DataTable
+          caption="エアハンドリングユニットの点検の内容と時期（国の庁舎の例）"
+          head={["点検する部分", "運転期間中に毎月", "冷房前と暖房前に加える項目"]}
+          rows={[
+            ["送風機", "ベルトの緩み・摩耗、軸受の異常音と給油、電動機の表面温度と電流", "羽根車の汚れ・腐食・回転バランス、電動機の絶縁抵抗"],
+            ["コイル（熱交換器）", "―", "冷温水コイル・蒸気コイルの汚損、腐食、損傷"],
+            ["加湿器", "作動の良否、汚れ・損傷。詰まりは必要に応じて清掃", "詰まりの点検と清掃"],
+            ["ドレンパン・排水", "汚れ・さび・腐食（冷房の期間中）", "汚れ・さび・腐食（冷房の前）、排水の詰まり"],
+            ["プレフィルター", "ろ材の詰まり・損傷、枠の変形・腐食", "―"],
+            ["本体・固定部", "―", "亀裂・沈下、固定ボルトの緩み、外気取り入れ口の取付け"],
+          ]}
+          note="国土交通省「建築保全業務共通仕様書 令和5年版」の4.4.4と表4.4.4を当サイトが要約しました。2026年12月30日確認。"
         />
 
         <section className="mb-8">

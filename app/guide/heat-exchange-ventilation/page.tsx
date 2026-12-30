@@ -5,13 +5,13 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
-const CHECKED = "2026-12-13";
-const SRC_LABEL = "ダイキン工業・三菱電機・厚生労働省の公式ページ・資料";
+const CHECKED = "2026-12-30";
+const SRC_LABEL = "国土交通省の公式資料";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guide/heat-exchange-ventilation/" },
-  title: "全熱交換器とは｜仕組み・換気扇との違い・業務用の形と選び方",
-  description: "全熱交換器は、換気で捨てる室内の熱と湿気を、取り入れる外気に移しながら給気と排気を同時に行う換気機器です。三菱電機のロスナイは約5〜8割の熱エネルギーを回収します。換気扇との違い、1人あたり毎時30㎥の換気量の計算、業務用の形を公式資料（2026年12月13日確認）で整理しました。",
+  title: "全熱交換器とは｜仕組み・換気扇との違い・業務用の種類（回転形・天井隠ぺい形）と効率・点検",
+  description: "全熱交換器は、換気で捨てる室内の熱と湿気を、取り入れる外気に移しながら給気と排気を同時に行う換気機器です。換気扇との違い、回転形・天井隠ぺい形・床置形の種類と交換効率、熱交換素子の仕様、必要換気量の計算、点検の周期を公式資料で整理しました。",
 };
 
 const faqs = [
@@ -35,37 +35,40 @@ const faqs = [
 
 const sources = [
   {
-    "label": "三菱電機「ロスナイとは」",
+    "label": "三菱電機「ロスナイとは」※2026年12月13日確認",
     "url": "https://www.mitsubishielectric.co.jp/ldm/ventilationfan/about/lossnay.html"
   },
   {
-    "label": "ダイキン工業「業務用換気機器（全熱交換器）」",
+    "label": "ダイキン工業「業務用換気機器（全熱交換器）」※2026年12月13日確認",
     "url": "https://www.ac.daikin.co.jp/va"
   },
   {
-    "label": "ダイキン工業「全熱交換器ユニット ベンティエール」",
+    "label": "ダイキン工業「全熱交換器ユニット ベンティエール」※2026年12月13日確認",
     "url": "https://www.ac.daikin.co.jp/va/kinou1"
   },
   {
-    "label": "ダイキン工業「ベンティエール ラインアップ／機能・特長一覧」",
+    "label": "ダイキン工業「ベンティエール ラインアップ／機能・特長一覧」※2026年12月13日確認",
     "url": "https://www.ac.daikin.co.jp/va/kinou1/lineup"
   },
   {
-    "label": "ダイキン工業「ベンティエール 省エネ換気（エアコン連動）」",
+    "label": "ダイキン工業「ベンティエール 省エネ換気（エアコン連動）」※2026年12月13日確認",
     "url": "https://www.ac.daikin.co.jp/va/kinou1/shouene"
   },
   {
-    "label": "ダイキン工業「ベンティエール 気流制御」（換気の3方式）",
+    "label": "ダイキン工業「ベンティエール 気流制御」（換気の3方式）※2026年12月13日確認",
     "url": "https://www.ac.daikin.co.jp/va/kinou1/kiryu"
   },
   {
-    "label": "ダイキン工業「ベンティエール 天井吊形」",
+    "label": "ダイキン工業「ベンティエール 天井吊形」※2026年12月13日確認",
     "url": "https://www.ac.daikin.co.jp/va/school"
   },
   {
-    "label": "厚生労働省「『換気の悪い密閉空間』を改善するための換気の方法」（PDF）",
+    "label": "厚生労働省「『換気の悪い密閉空間』を改善するための換気の方法」（PDF）※2026年12月13日確認",
     "url": "https://www.mhlw.go.jp/content/10900000/000618969.pdf"
-  }
+  },
+  { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001967513.pdf" },
+  { label: "国土交通省「公共建築設備工事標準図（機械設備工事編）令和7年版」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001888832.pdf" },
+  { label: "国土交通省「建築保全業務共通仕様書 令和5年版」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001707660.pdf" },
 ];
 
 export default function HeatExchangeVentilationPage() {
@@ -117,6 +120,24 @@ export default function HeatExchangeVentilationPage() {
           <h2 className="text-xl font-bold text-gray-800 mb-3">熱と湿気を回収する仕組み</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">三菱電機のロスナイは、特殊加工紙の仕切板でできた熱交換器（ロスナイエレメント）に、排出する空気と取り入れる外気を通します。紙が熱と湿気を通す性質を利用し、温度（顕熱）と湿度（潜熱）を移します。取り入れる外気と排出する空気は仕切板で分けられています。</p>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">冬は、捨てる空気の暖かさと湿り気を冷たく乾いた外気に移します。夏は、室内の涼しさを使って外気の暑さと湿気を和らげます。</p>
+        </section>
+
+        <DataTable
+          caption="全熱交換器の種類と効率・騒音（公共建築工事の仕様）"
+          head={["種類", "対象の風量", "全熱の交換効率", "許容騒音レベル"]}
+          rows={[
+            ["回転形全熱交換器", "2,000㎥/h以上", "75％以上（面風速2.5m/s）", "―"],
+            ["天井隠ぺい形ユニット", "1,000㎥/h未満", "冷房60.0％以上、暖房65.0％以上", "40dB(A)"],
+            ["床置形ユニット（回転形）", "500㎥/h以上6,000㎥/h以下", "77.4％以上（風速2.5m/s）", "45〜70dB(A)"],
+            ["床置形ユニット（静止形）", "500㎥/h以上6,000㎥/h以下", "冷房58.0％以上、暖房60.0％以上", "45〜70dB(A)"],
+          ]}
+          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」第3編第1章第9節から当サイトが抜粋しました。効率は、工事ごとの仕様書に定めがない場合の値で、給気と排気の量が同じ条件です。床置形の騒音は風量により異なります。「ユニット」は全熱交換ユニット、床置形のかっこ内は熱交換エレメントの形です。天井隠ぺい形はカセット形を除きます。2026年12月30日確認。"
+        />
+
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">熱交換素子（エレメント）と図面の記号</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">熱を移す部分は、熱交換エレメント（素子）と呼びます。標準仕様書は、難燃性又はこれと同等以上の性能を持ち、衛生上支障がなく、交換できるものとしています。回転形のエレメントには駆動装置が付きます。全熱交換ユニットは、エレメントと送風機をケーシングに納めた機器で、換気の方法を自動で切り換える機能を備えるものとしています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の標準図では、HEARが全熱交換器、HEUが全熱交換ユニットを表します。（国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」第3編1.9.2・1.9.3、国土交通省「公共建築設備工事標準図（機械設備工事編）令和7年版」による。2026年12月30日確認。）</p>
         </section>
 
         <DataTable
@@ -177,6 +198,19 @@ export default function HeatExchangeVentilationPage() {
   ]
 ]}
           note="ダイキン工業「全熱交換器ユニット ベンティエール ラインアップ」「天井吊形」による。受注生産の形を含みます。2026年12月13日確認。"
+        />
+
+        <DataTable
+          caption="天井隠ぺい形全熱交換ユニットの点検の周期（国の庁舎の例）"
+          head={["点検する部分", "点検の内容", "周期"]}
+          rows={[
+            ["フィルター", "詰まり、損傷", "6か月ごと"],
+            ["熱交換エレメント", "詰まり、損傷", "6か月ごと"],
+            ["固定金具・固定ボルト", "劣化、緩み", "6か月ごと"],
+            ["本体・点検口、保温材", "さび・腐食・変形・破損", "1年ごと"],
+            ["送風機", "異常音、異常振動", "1年ごと"],
+          ]}
+          note="国土交通省「建築保全業務共通仕様書 令和5年版」の表4.4.10(B)から、回転形だけの項目を除いて当サイトが要約しました。風量1,000㎥/h未満で、カセット形を除く機器の表です。周期は、特に定めがない場合に使う「周期Ⅰ」です。2026年12月30日確認。"
         />
 
         <section className="mb-8">
