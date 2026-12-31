@@ -35,7 +35,7 @@ const faqs = [
 
 const sources = [
   {
-    "label": "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）",
+    "label": "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF・2026年12月31日確認）",
     "url": "https://www.mlit.go.jp/gobuild/content/001967513.pdf"
   },
   {
@@ -49,6 +49,26 @@ const sources = [
   {
     "label": "厚生労働省「建築物環境衛生管理基準について」",
     "url": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei10/"
+  },
+  {
+    "label": "国土交通省「建築保全業務共通仕様書 令和5年版」（PDF・2026年12月31日確認）",
+    "url": "https://www.mlit.go.jp/gobuild/content/001707660.pdf"
+  },
+  {
+    "label": "気象庁「過去の気象データ検索」平年値（年・月ごとの値）旭川（2026年12月31日確認）",
+    "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=12&block_no=47407"
+  },
+  {
+    "label": "気象庁「過去の気象データ検索」平年値（年・月ごとの値）札幌（2026年12月31日確認）",
+    "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=14&block_no=47412"
+  },
+  {
+    "label": "気象庁「過去の気象データ検索」平年値（年・月ごとの値）青森（2026年12月31日確認）",
+    "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=31&block_no=47575"
+  },
+  {
+    "label": "気象庁「過去の気象データ検索」平年値（年・月ごとの値）東京（2026年12月31日確認）",
+    "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
   }
 ];
 
@@ -59,7 +79,7 @@ export default function HumidifierPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "空調の加湿器" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">空調用の加湿器の種類｜気化式と蒸気式の違い</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2026-12-31" label="国土交通省・気象庁の公式資料（法令と厚生労働省の資料は2026年12月17日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">空調用の加湿器は、空調機や換気装置の中に組み込み、部屋へ送る空気に水分を加える装置です。国土交通省の標準仕様書は、建物の空調に使う大型の空気調和機（ユニット形）の加湿の方式を、水を染み込ませた部材に風を通す「水気化式」と、蒸気を吹き込む「蒸気噴霧式」のどちらかと定めています。</p>
           <p className="text-gray-800 leading-relaxed mt-3">必要な加湿量は、取り入れる外気の量で決まります。外が5℃・湿度50%のとき、室内を22℃・40%に保つには、外気を1人あたり毎時30㎥取り入れる30人の部屋で、1時間に約4.2kgの水分が必要です（当サイトの計算）。</p>
@@ -88,6 +108,21 @@ export default function HumidifierPage() {
           ]}
           note="当サイトの計算。外気5℃・相対湿度50%（水分量 約2.7g/kg）、室内22℃・40%（約6.5g/kg）、空気の密度1.2kg/㎥、外気は1人あたり毎時30㎥と仮定しました。人の呼吸などによる水分、隙間風、加湿した水が空気に混ざる割合は含めていません。"
         />
+        <DataTable
+          caption="地域ごとの1月の外気と必要な加湿量の計算例（30人・外気 毎時900㎥）"
+          head={["地点", "1月の平均気温", "1月の平均湿度", "外気の水分量", "必要な加湿量（1時間）"]}
+          rows={[
+            ["旭川", "−7.0℃", "82%", "約1.9g/kg", "約5.0kg"],
+            ["札幌", "−3.2℃", "69%", "約2.1g/kg", "約4.8kg"],
+            ["青森", "−0.9℃", "78%", "約2.8g/kg", "約4.1kg"],
+            ["東京", "5.4℃", "51%", "約2.8g/kg", "約4.1kg"],
+          ]}
+          note="気温と湿度は気象庁の平年値（1991〜2020年）。加湿量は当サイトの計算で、水分量は1月の平均蒸気圧（旭川3.1hPa、札幌3.4hPa、青森・東京4.5hPa）と標準の気圧から求め、室内22℃・40%（約6.6g/kg）、空気の密度1.2kg/㎥と仮定しました。2026年12月31日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">相対湿度が高い地域でも加湿は必要か</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">旭川の1月の平均湿度は82%で、東京の51%より高い値です。それでも、外気に含まれる水分は東京より少なく、同じ室内の温度と湿度を保つための加湿量は旭川のほうが多くなります。加湿量は相対湿度の数字ではなく、外気の水分量で比べます（上の表の計算による）。</p>
+        </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">卓上の加湿器では足りないのか</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">上の計算では、10人の部屋でも1時間に約1.4kgの水分が必要です。水1kgはおよそ1Lのため、8時間で約11Lの給水になります。卓上の加湿器で補う場合は、1時間あたりの加湿量の合計と、給水の手間を先に確かめてください。</p>
@@ -104,6 +139,17 @@ export default function HumidifierPage() {
             ["独立した業務用加湿器を置く", "エアコンとは別に運転する", "給水の方法、湿度計の位置、清掃の担当"],
           ]}
           note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版」の記載をもとに、確認したいことと独立した加湿器の行は当サイトが補いました。2026年12月17日確認。"
+        />
+        <DataTable
+          caption="空調機に組み込んだ加湿器の点検項目"
+          head={["点検する箇所", "内容", "時期"]}
+          rows={[
+            ["加湿器の詰まり", "詰まりの有無を点検し、清掃する", "シーズンイン・シーズンオン（オンは必要に応じて）"],
+            ["加湿器の作動", "作動の良否を点検する", "シーズンイン・シーズンオン"],
+            ["加湿器の汚れ", "汚れ、損傷などの有無を点検する", "シーズンオン"],
+            ["加湿用の給水", "給水止弁の開閉、漏れと汚れの有無を確かめる", "シーズンオン"],
+          ]}
+          note="国土交通省「建築保全業務共通仕様書 令和5年版」表4.4.4（ユニット形空気調和機・コンパクト形空気調和機）をもとに要約。シーズンインは冷房・暖房の運転期間が始まる前に年各1回、シーズンオンは運転期間中に毎月1回の点検です。同じ仕様書では、パッケージエアコンに組み込んだ加湿器の点検は個別の指定（特記）によるとされているため、保守契約に含まれるかを確認してください。2026年12月31日確認。"
         />
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">加湿器の点検と清掃の頻度</h2>

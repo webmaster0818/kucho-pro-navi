@@ -35,11 +35,11 @@ const faqs = [
 
 const sources = [
   {
-    "label": "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）",
+    "label": "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF・2026年12月31日確認）",
     "url": "https://www.mlit.go.jp/gobuild/content/001967513.pdf"
   },
   {
-    "label": "国土交通省「建築設備設計基準 令和9年版」（PDF）",
+    "label": "国土交通省「建築設備設計基準 令和9年版」（PDF・2026年12月31日確認）",
     "url": "https://www.mlit.go.jp/gobuild/content/002049379.pdf"
   },
   {
@@ -55,7 +55,7 @@ export default function VavCavPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "CAV・VAV" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">CAV・VAVとは｜定風量と変風量の空調の違い</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2026-12-31" label="国土交通省の公式資料（環境省の資料は2026年12月16日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">CAVは、送る風の量を一定に保つ定風量方式（Constant Air Volume）、VAVは、部屋の冷暖房の負荷に合わせて風の量を変える変風量方式（Variable Air Volume）です。どちらも、空調機からダクトで各室へ空気を送る設備で使う言葉です。</p>
           <p className="text-gray-800 leading-relaxed mt-3">温度の調整の仕方が違います。CAVは風量を変えず、送る空気の温度で調整します。VAVは主に風量で調整し、使っていない部屋や負荷の小さい時間帯の送風を減らせるため、送風機の電力を抑えやすい方式です。</p>
@@ -90,6 +90,24 @@ export default function VavCavPage() {
           <h2 className="text-xl font-bold text-gray-800 mb-3">VAVが風量を決める流れ</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">標準仕様書にあるVAV用の制御装置（DDC）の機能では、室内の温度が設定値になるように必要な風量を計算し、ユニットの吹出し風量をその値に合わせます。計算した風量とダンパーの開度は空調機側の制御装置にも送られ、空調機は各ユニットの要求風量の合計と開度の状態から、送風機の回転数を決めます。</p>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">部屋の側で風量を絞るだけでは、ダクトの圧力が上がり、送風機の電力は大きく減りません。ユニットの動きと送風機の回転数の制御がつながっているかどうかが、省エネルギーの分かれ目です。</p>
+        </section>
+        <DataTable
+          caption="VAVと組み合わせる空調機側の制御"
+          head={["制御の名称", "動き"]}
+          rows={[
+            ["給気風量制御（吐出圧制御）", "給気ダクトの静圧が設定値になるように、送風機の回転数をインバータで変える"],
+            ["給気風量制御（VAV制御）", "各VAVの要求風量の合計と開度の状態から、送風機の回転数をインバータで変える"],
+            ["給気温度ロードリセット制御", "各VAVの風量などから系統の負荷を判断し、送る空気の設定温度を自動で変える"],
+            ["外気取入・還気ダンパー制御", "風量が変わる運転でも必要な外気を取り入れられるように、2つのダンパーを動かす"],
+            ["CO2制御", "室内の二酸化炭素の濃度が設定値を超えない範囲で、外気の取入れを抑える"],
+            ["ウォーミングアップ制御", "起動から一定の時間、外気を遮断して運転する。外気が室内の冷却に有効な場合は取り入れる"],
+          ]}
+          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」表4.1.7「空調機用DDC機能」をもとに要約。2026年12月31日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">据付け後の風量の調整と測定</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の標準仕様書は、総合試運転調整の項目に風量調整、室内の気流の測定、騒音の測定などを挙げ、どれを行うかは工事ごとの指定（特記）によるとしています。CAV・VAVを設ける工事では、見積もりの段階で風量調整が含まれるかを確かめてください。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">ダクトに風量測定口を設ける場合の個数は、取り付ける辺の寸法が300mm以下で1個、300mmを超え700mm以下で2個、700mmを超えるもので3個とされています。取付け位置は特記によります。</p>
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">風量を75%にした場合の試算</h2>

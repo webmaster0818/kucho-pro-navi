@@ -75,6 +75,8 @@ const sources = [
   { label: "三菱電機 4方向天井カセット形〈i-スクエアタイプ〉（店舗・事務所用パッケージエアコン Mr.SLIM）", url: MEL_4WAY },
   { label: "三菱電機 パッケージエアコン 室内ユニット取扱説明書（PL-ZRP・EA3形ほか）「人感ムーブアイ」「風よけ・風あて」", url: MEL_MANUAL },
   { label: "ダイキン工業 天井埋込形エアコン「S-ラウンドフロータイプ」（スカイエア 室内機ラインアップ）", url: DK_SRF },
+  { label: "厚生労働省 法令等データベース「事務所衛生基準規則」（2026年12月31日確認）", url: "https://www.mhlw.go.jp/web/t_doc?dataId=74089000&dataType=0&pageNo=1" },
+  { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF・2026年12月31日確認）", url: "https://www.mlit.go.jp/gobuild/content/001967513.pdf" },
 ];
 
 export default function WindbreakPage() {
@@ -86,7 +88,7 @@ export default function WindbreakPage() {
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
           業務用エアコンの風除け｜直接風を避ける機能と選ぶときの注意点
         </h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2026-12-31" label="厚生労働省・国土交通省の公式資料（メーカーの資料は2026年11月19日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">
             天井カセット形の業務用エアコンには、人に風が直接当たるのを避ける機能を持つ機種があります。三菱電機の Mr.SLIM 4方向天井カセット形は「風よけ機能」で風あたりを抑え、人感ムーブアイと別売の左右ルーバーユニットが連動して風向を自動で調整します。ダイキンの S-ラウンドフローは、4つの吹出口ごとに風向を個別に設定できます。
@@ -108,6 +110,22 @@ export default function WindbreakPage() {
           note="三菱電機の4方向天井カセット形〈i-スクエアタイプ〉のページより（2.7m〜4.5mまで天井高に対応と案内）。3・2方向設定には別売の吹出口シャッタープレートが必要で、高温多湿環境での3・2方向や低天井の選択は露付き・露たれの原因になるため行わないよう注記されています。"
         />
 
+        <DataTable
+          caption="事務所の風当たりに関する基準（事務所衛生基準規則）"
+          head={["項目", "内容"]}
+          rows={[
+            ["風の当たり方", "空調や換気の設備から室に流れ込む空気が、特定の労働者に直接、継続して及ばないようにする（第5条第2項）"],
+            ["気流の速さ", "室の気流を毎秒0.5m以下とする（第5条第2項）"],
+            ["測る位置", "通常の使用時間中に、室の中央部の床上75cm以上120cm以下の位置で測る"],
+            ["測定器", "毎秒0.2m以上の気流を測定できる風速計"],
+          ]}
+          note="厚生労働省の法令等データベース「事務所衛生基準規則」をもとに要約。空気調和設備または機械換気設備を設けている事務所の事業者に対する規定です。2026年12月31日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">風が当たる席があるときの確かめ方</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">基準の測定は室の中央部で行います。特定の席だけに風が当たる場合は、その席の風速も測り、風向きの設定を変える前と後で比べてください。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の標準仕様書は、マルチパッケージ形空気調和機（ビル用マルチ）の天井パネルについて、吹出部は気流の方向を調節できる構造とすることとしています。まず風向きの設定を確かめ、それでも当たる場合に、席の移動や機種の入れ替えを検討します。</p>
+        </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">見積もり・入れ替えのときに伝えること</h2>
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">

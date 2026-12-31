@@ -141,6 +141,14 @@ const sources = [
   { label: "パナソニック フル暖 XEPHY（寒冷地向け）", url: "https://panasonic.co.jp/hvac-cc/biz/products/pac/outdoor-xephy-cold-region/" },
   { label: "パナソニック セット品番 フル暖 XEPHY × 4方向天井カセット形", url: "https://panasonic.co.jp/hvac-cc/biz/products/pac/set-number/in01_out03.html" },
   { label: "三菱重工 暖ガンハイパーインバータ（寒冷地向けタイプ）", url: `${MHI}dangan-hyper-inverter/` },
+  { label: "気象庁「過去の気象データ検索」平年値（年・月ごとの値）旭川（2026年12月31日確認）", url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=12&block_no=47407" },
+  { label: "気象庁「過去の気象データ検索」平年値（年・月ごとの値）札幌（2026年12月31日確認）", url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=14&block_no=47412" },
+  { label: "気象庁「過去の気象データ検索」平年値（年・月ごとの値）青森（2026年12月31日確認）", url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=31&block_no=47575" },
+  { label: "気象庁「過去の気象データ検索」平年値（年・月ごとの値）秋田（2026年12月31日確認）", url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=32&block_no=47582" },
+  { label: "気象庁「過去の気象データ検索」平年値（年・月ごとの値）仙台（2026年12月31日確認）", url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=34&block_no=47590" },
+  { label: "気象庁「過去の気象データ検索」平年値（年・月ごとの値）長野（2026年12月31日確認）", url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=48&block_no=47610" },
+  { label: "国土交通省「建築設備設計基準 令和9年版」（PDF・2026年12月31日確認）", url: "https://www.mlit.go.jp/gobuild/content/002049379.pdf" },
+  { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF・2026年12月31日確認）", url: "https://www.mlit.go.jp/gobuild/content/001967513.pdf" },
 ];
 
 export default function ColdRegionPage() {
@@ -152,7 +160,7 @@ export default function ColdRegionPage() {
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
           寒冷地向け業務用エアコン5社比較｜暖房できる外気温と霜取り中の暖房
         </h1>
-        <UpdatedNote checked="2026-12-04" label="スゴ暖・ズバ暖のメーカー公式ページ" />
+        <UpdatedNote checked="2026-12-31" label="気象庁・国土交通省の公式資料（スゴ暖・ズバ暖のメーカー公式ページは2026年12月4日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">
             <strong>スゴ暖とズバ暖の違い：</strong>
@@ -202,6 +210,29 @@ export default function ColdRegionPage() {
           note="各社公式ページ（2026年11月1日確認）より。測定条件は各社で異なるため、数字どうしを単純に比べることはできません。条件は下の各シリーズの欄と出典で確認してください。"
         />
 
+        <DataTable
+          caption="寒冷地の1月の気温と積雪（気象庁の平年値）"
+          head={["地点", "平均気温", "日最低気温の平均", "最深積雪"]}
+          rows={[
+            ["旭川", "−7.0℃", "−11.7℃", "72cm"],
+            ["札幌", "−3.2℃", "−6.4℃", "76cm"],
+            ["青森", "−0.9℃", "−3.5℃", "83cm"],
+            ["秋田", "0.4℃", "−2.1℃", "30cm"],
+            ["仙台", "2.0℃", "−1.3℃", "10cm"],
+            ["長野", "−0.4℃", "−3.9℃", "26cm"],
+          ]}
+          note="気象庁「過去の気象データ検索」の平年値（統計期間1991〜2020年）の1月の値。2026年12月31日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">設置する地域の気温とカタログの外気温を比べる</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">北海道の旭川でも、1月の日最低気温の平年値は−11.7℃で、5シリーズが案内する暖房運転の下限（−25℃。ダイキンと日立は湿球温度の表記）より高い値です。ただし平年値は30年間の平均のため、冷え込む日はこれより下がります。機種を選ぶときは、平均の気温に加えて、設置する市町村で過去に記録した最低気温も気象庁のデータで確かめてください。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">暖房できる外気温の下限と、能力を保てる外気温は別の数字です。必要な能力は、寒い日の外気温での暖房能力を業者に示してもらって比べます。</p>
+        </section>
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">雪と凍結の対策を設計で確かめる</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の建築設備設計基準は、寒冷地では気温・風向・風速などの気象条件を考慮して、設備機器や配管が凍結で破損しないように対策を講じること、多雪地では降雪量や風向などを考慮して雪害対策を検討することとしています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">最深積雪の平年値は、青森で83cm、札幌で76cm、旭川で72cm（いずれも1月）です。室外機が雪に埋まらない高さの架台にできるか、雪を下ろす場所や吹きだまりから離せるかを、現地調査で確認してください。同省の標準仕様書も、パッケージ形空気調和機の屋外機を据え付ける際に、ショートサーキットや障害物の影響がないことを確認するとしています。</p>
+        </section>
         <h2 className="text-xl font-bold text-gray-800 mb-4">シリーズ別の特長</h2>
         <div className="space-y-4 mb-8">
           {series.map((s) => (

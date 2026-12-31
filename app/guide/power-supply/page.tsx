@@ -47,12 +47,16 @@ const sources = [
     "url": "https://laws.e-gov.go.jp/law/335AC0000000139"
   },
   {
-    "label": "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）",
+    "label": "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF・2026年12月31日確認）",
     "url": "https://www.mlit.go.jp/gobuild/content/001967513.pdf"
   },
   {
     "label": "国土交通省「公共建築工事見積標準書式（設備工事編）令和8年3月改定」（PDF）",
     "url": "https://www.mlit.go.jp/common/001226711.pdf"
+  },
+  {
+    "label": "国土交通省「建築保全業務共通仕様書 令和5年版」（PDF・2026年12月31日確認）",
+    "url": "https://www.mlit.go.jp/gobuild/content/001707660.pdf"
   }
 ];
 
@@ -63,7 +67,7 @@ export default function PowerSupplyPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "業務用エアコンの電源" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">業務用エアコンの電源｜三相200Vと単相200Vの違い</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2026-12-31" label="国土交通省の公式資料（法令は2026年12月17日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">業務用エアコンの電源は三相200V（動力）が中心で、小さい容量では単相200Vを選べる機種もあります。100Vのコンセントに差して使う家庭用の小型機とは異なり、分電盤から専用の回路を引くのが基本です。</p>
           <p className="text-gray-800 leading-relaxed mt-3">同じ消費電力でも、三相は単相より1本の電線に流れる電流が小さくなります。消費電力5kW・力率0.9で計算すると、三相200Vは約16.0A、単相200Vは約27.8Aです（当サイトの計算）。建物に三相の電源がない場合は、電源工事の要否が費用を左右します。</p>
@@ -120,6 +124,32 @@ export default function PowerSupplyPage() {
           </ul>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">同省が機器の見積もりに使う書式にも、相・電圧・冷房と暖房の消費電力・最大使用電流の記入欄があります。この書式では、屋内機と屋外機の間の電気配線は見積もりの対象外です。機器代の見積もりだけで判断せず、<Link href="/guide/estimate/" className="text-[#1E40AF] underline">業務用エアコンの見積書の見方</Link>で工事の範囲を確かめてください。</p>
         </section>
+        <DataTable
+          caption="三相200V・400Vの電動機の始動方式（国の標準仕様書）"
+          head={["電動機の出力", "始動方式", "例外"]}
+          rows={[
+            ["11kW未満", "直入始動（電源に直接つないで始動する）", "―"],
+            ["11kW以上", "始動装置による始動（スターデルタ、順次直入、パートワインディングなど）", "出力1kW当たりの始動時の入力が4.8kVA未満のものは、始動装置が不要"],
+          ]}
+          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」表2.1.9をもとに要約。特記がない場合の方式です。複数の電動機を使う機器は、同時に運転する電動機の合計出力で判断します。2026年12月31日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">三相の電線が1本切れたとき（欠相）の保護</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の標準仕様書は、機器附属の盤について、過負荷や欠相で過電流が生じたときに自動で止め、電動機の焼損を防ぐ保護装置を電動機ごとに設けることとしています。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">インバータ制御装置の場合は、過負荷・欠相・過電圧などの異常で電動機を停止する機能と、瞬時の電圧低下から自動で運転に戻る機能を備えることとしています。</p>
+        </section>
+        <DataTable
+          caption="業務用エアコンの電源に関する点検項目"
+          head={["点検する箇所", "内容", "時期"]}
+          rows={[
+            ["動力回路", "絶縁抵抗を測定し、良否を確かめる", "冷房の運転を始める前に年1回"],
+            ["端子", "緩みと変色の有無", "冷房の運転を始める前に年1回"],
+            ["操作盤", "盤内の汚れ、異物の付着、緩み、変形の有無", "冷房の運転を始める前に年1回"],
+            ["電源電圧", "供給される電圧の異常の有無と、運転中の電圧の変動が規定値内か", "冷房の運転を始める前に年1回"],
+            ["電流", "定格値以内か", "運転を始める前と、冷房・暖房の期間中は3か月に1回"],
+          ]}
+          note="国土交通省「建築保全業務共通仕様書 令和5年版」4.3.6・表4.3.6(A)（屋外機）をもとに要約。定格冷房標準能力56kW以下の空冷式が対象です。200V級の回路では、定格測定電圧250Vの絶縁抵抗計を使うとされています（表3.1.1）。2026年12月31日確認。"
+        />
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">契約前に確かめる手順</h2>
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed mb-3">

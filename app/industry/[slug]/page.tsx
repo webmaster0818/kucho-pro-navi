@@ -5,6 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import industriesData from "@/data/industries.json";
+import { DataTable } from "@/components/MakerParts";
 import companiesData from "@/data/companies.json";
 
 interface FAQ {
@@ -24,6 +25,10 @@ interface Industry {
   /** ページの最終変更日（出典の確認日 updated と別。未指定なら updated） */
   modified?: string;
   keyFacts?: string[];
+  /** 検索結果用の title・description（h1 と冒頭は title・description のまま） */
+  metaTitle?: string;
+  metaDescription?: string;
+  tables?: { caption: string; head: string[]; rows: string[][]; note?: string }[];
   sources?: { label: string; url: string }[];
   /** true のページは業者に番号を付けない（並びは順位ではない） */
   unranked?: boolean;
@@ -43,8 +48,8 @@ export async function generateMetadata(props: {
   if (!industry) return {};
   return {
     alternates: { canonical: `/industry/${slug}/` },
-    title: industry.title,
-    description: industry.description,
+    title: industry.metaTitle ?? industry.title,
+    description: industry.metaDescription ?? industry.description,
   };
 }
 
@@ -96,6 +101,10 @@ export default async function IndustryPage(props: {
             )}
           </div>
         )}
+
+        {industry.tables?.map((t) => (
+          <DataTable key={t.caption} caption={t.caption} head={t.head} rows={t.rows} note={t.note} />
+        ))}
 
         {/* Challenges */}
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-8">
