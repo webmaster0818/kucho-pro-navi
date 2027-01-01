@@ -38,6 +38,7 @@ const faqs = [
 ];
 
 const sources = [
+  { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF・2027年1月1日確認）", url: "https://www.mlit.go.jp/gobuild/content/001967513.pdf" },
   { label: "東京電力パワーグリッド「高調波流出電流計算書の提出」", url: TEPCO },
   { label: "東京電力パワーグリッド「高調波流出電流計算書」（ZIP：「高調波流出電流計算書」に基づく協議のお願い・高調波発生機器からの高調波流出電流計算資料ほか）", url: TEPCO_ZIP },
   { label: "国土交通省「建築設備設計基準 令和9年版」（PDF）第2編 受変電設備", url: MLIT_DESIGN },
@@ -50,7 +51,7 @@ export default function HarmonicsPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "高調波対策" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">高調波対策とは｜業務用エアコンの高調波と流出電流計算書・リアクトル</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2027-01-01" label="国土交通省の公式資料（東京電力パワーグリッドの資料は2026年12月15日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">高調波は、使用する電気（電圧）がひずむことで電気機器に悪影響を及ぼす現象です。東京電力パワーグリッドは、高調波はエアコン等の家電機器、パソコン等のOA機器、産業用機器など、高効率・省エネルギーの観点で普及した半導体応用機器から発生すると説明しています。</p>
           <p className="text-gray-800 leading-relaxed mt-3">高圧又は特別高圧で受電する建物で、インバーター式の業務用エアコンなどの高調波発生機器を新設・増設・更新するときは、「高圧又は特別高圧で受電する需要家の高調波抑制対策ガイドライン」に基づいて高調波流出電流計算書を提出し、電力会社（一般送配電事業者）と協議します。流出する高調波電流値が上限値を超える場合は、流出防止対策を求められます。</p>
@@ -81,6 +82,22 @@ export default function HarmonicsPage() {
           note="東京電力パワーグリッド「高調波発生機器からの高調波流出電流計算資料」の「機器明細・発生量算定計算諸元」による（主な適用例：汎用インバータ・エレベータ・冷凍空調機ほか一般）。ACLは交流リアクトル、DCLは直流リアクトルです。個々の機器の値はメーカーにご確認ください。2026年12月15日確認。"
         />
 
+        <DataTable
+          caption="国の仕様書が示すインバーターの高調波対策（いずれかによる）"
+          head={["対策", "内容"]}
+          rows={[
+            ["換算係数を下げた機器", "高調波抑制ガイドラインと技術指針による換算係数Kiを1.8以下にする。交流側リアクトル（ACL）で1.8とする対策は除く"],
+            ["JISの限度値を適用した機器", "JIS C 61000-3-2（1相当たりの入力電流が20A以下の機器の高調波電流の限度値）が適用された機器を使う"],
+            ["入力力率の高い機器", "基本波力率が1のときの入力力率が0.94以上のインバータ制御装置を使う"],
+            ["直流リアクトル等との組合せ", "基本波力率が1のときの入力力率が0.94以上となるように、直流リアクトル（DCL）等と組み合わせる"],
+          ]}
+          note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」第2編1.2.2「機器附属盤」(5)をもとに要約。設計図書に個別の指定（特記）がない場合の定めで、国の建築工事を対象にした仕様書です。2027年1月1日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">空調機の更新で対策を確認する順序</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">上の仕様書は、冷房能力14kW以上のパッケージエアコンの制御盤にも、この規定を使うとしています。機種を選ぶときは、リアクトルが内蔵か別売りか、換算係数がいくつかを仕様書やメーカーの回答で確かめます。リアクトルなしの換算係数は3.4、DCL付は1.8で、ほぼ半分の値です（上の表による）。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">同じ仕様書は、高調波とは別に、高周波ノイズの対策として入力側に零相リアクトルなどを設けるとしています。本体に内蔵されている機種は除きます。高調波用のリアクトルとは目的が異なるため、見積書では分けて確認してください。</p>
+        </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">計算書を出すときの注意点</h2>
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">

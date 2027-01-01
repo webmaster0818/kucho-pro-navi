@@ -35,7 +35,11 @@ const faqs = [
 
 const sources = [
   {
-    "label": "e-Gov法令検索「建築基準法施行令」（第20条の2・第20条の8）",
+    "label": "厚生労働省 法令等データベース 事務所衛生基準規則（第2条・第3条・第5条。2027年1月1日確認）",
+    "url": "https://www.mhlw.go.jp/web/t_doc?dataId=74089000&dataType=0&pageNo=1"
+  },
+  {
+    "label": "e-Gov法令検索「建築基準法施行令」（第20条の2・第20条の7・第20条の8。2027年1月1日確認）",
     "url": "https://laws.e-gov.go.jp/law/325CO0000000338"
   },
   {
@@ -47,7 +51,7 @@ const sources = [
     "url": "https://www.mitsubishielectric.co.jp/ldm/ventilationfan/knowledge/detail_01.html"
   },
   {
-    "label": "厚生労働省「『換気の悪い密閉空間』を改善するための換気の方法」（PDF）",
+    "label": "厚生労働省「『換気の悪い密閉空間』を改善するための換気の方法」（PDF・2027年1月1日確認）",
     "url": "https://www.mhlw.go.jp/content/10900000/000618969.pdf"
   }
 ];
@@ -59,10 +63,10 @@ export default function AirChangeRatePage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "換気回数" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">換気回数とは｜計算方法と建築基準法の基準</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2027-01-01" label="建築基準法施行令・厚生労働省の公式資料（三菱電機の資料は2026年12月16日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">換気回数は、部屋の空気が1時間に何回分入れ替わるかを示す値です。換気量（㎥/h）を部屋の容積（㎥）で割って求め、単位は回/hで表します。0.5回/hなら、1時間に部屋の半分の空気が入れ替わる計算です。</p>
-          <p className="text-gray-800 leading-relaxed mt-3">建築基準法施行令第20条の8は、ホルムアルデヒド対策の機械換気設備について、住宅等の居室で0.5、その他の居室で0.3という係数を定めています。事務所や店舗は、原則として0.3回/hの側です。ただし、在室者の人数から求める換気量のほうが多くなる場合があり、両方の確認が要ります。</p>
+          <p className="text-gray-800 leading-relaxed mt-3">建築基準法施行令第20条の8は、ホルムアルデヒド対策の機械換気設備について、住宅等の居室で0.5、その他の居室で0.3という係数を定めています。事務所や店舗は、原則として0.3回/hの側です。ただし、家具などを販売する店舗の売場は、住宅等の居室に含まれ0.5になります。また、在室者の人数から求める換気量のほうが多くなる場合があり、両方の確認が要ります。</p>
         </div>
 
         <DataTable
@@ -75,6 +79,24 @@ export default function AirChangeRatePage() {
           ]}
           note="計算例は当サイトによります。2026年12月16日確認。"
         />
+        <DataTable
+          caption="人数から求める換気量（1時間・1分）と換気回数"
+          head={["在室人数", "換気量（1時間）", "換気量（1分）", "100㎡・天井高2.7mでの換気回数"]}
+          rows={[
+            ["1人", "30㎥/h", "0.5㎥/分", "約0.1回/h"],
+            ["5人", "150㎥/h", "2.5㎥/分", "約0.6回/h"],
+            ["10人", "300㎥/h", "5㎥/分", "約1.1回/h"],
+            ["20人", "600㎥/h", "10㎥/分", "約2.2回/h"],
+            ["30人", "900㎥/h", "15㎥/分", "約3.3回/h"],
+          ]}
+          note="1人当たり毎時30㎥は、厚生労働省がビル管理法の考え方に基づく必要換気量として示す値です。1分当たりの値は60で割り、換気回数は室容積270㎥で割って当サイトが計算しました。2027年1月1日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">室容積の求め方と、事務所の気積の基準</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">室容積は、床面積に天井の高さを掛けて求めます。天井の高さが場所によって違う部屋は、高さごとに分けて計算し、合計します。建築基準法施行令の換気回数の式も、有効換気量を「床面積×天井の高さ」で割る形です。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">室容積と似た言葉に「気積」があります。事務所衛生基準規則は、労働者を常時就業させる室の気積を1人につき10㎥以上と定め、設備が占める容積と、床から4mを超える高さの空間は除くとしています。100㎡・天井高2.7mの270㎥なら、設備の容積を除く前の計算で27人分です（当サイトの計算）。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">気積を満たしていても、換気量が足りるとは限りません。同規則は、空気調和設備や機械換気設備がある事務所では、供給する空気の二酸化炭素を100万分の1,000以下に調整するよう定めています。換気回数の計算とあわせて、二酸化炭素の濃度を測ると過不足を確かめられます（2027年1月1日確認）。</p>
+        </section>
         <DataTable
           caption="天井が高い居室の換気回数（ホルムアルデヒド対策）"
           head={["基準となる換気回数", "天井の高さ", "緩和後の換気回数"]}

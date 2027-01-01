@@ -16,8 +16,12 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    "q": "落雷証明書は気象庁で発行してもらえますか？",
+    "a": "気象庁は、落雷証明と罹災証明を発行していません。発行できるのは、気象官署で雷を観測した記録と、雷注意報の発表状況についての証明です。落雷証明書は、民間の気象会社に有料で発行しているところがあります。保険会社によって求める書類が異なるため、申請の前に保険会社へ確認してください（気象庁・2027年1月1日確認）。"
+  },
+  {
     "q": "雷が鳴ったらエアコンを止めたほうがよいですか？",
-    "a": "運転を止めるだけでは、電源線がつながっているため雷サージの影響は残ります。雷が近づく前に専用のブレーカーを切る方法もありますが、雷が鳴っている間は感電のおそれがあるため分電盤に触れないでください。業務用の機種は、電源を切った後の再開に予熱の時間が必要なことがあるため、取扱説明書を確認してください。"
+    "a": "運転を止めるだけでは、電源線がつながっているため雷サージの影響は残ります。雷が近づく前に専用のブレーカーを切る方法もありますが、雷が鳴っている間は感電のおそれがあるため分電盤に触れないでください。気象庁は、木造の建物の中では、すべての電気器具や天井・壁から1m以上離れるとさらに安全だと案内しています（2027年1月1日確認）。業務用の機種は、電源を切った後の再開に予熱の時間が必要なことがあるため、取扱説明書を確認してください。"
   },
   {
     "q": "落雷による故障は保険の対象になりますか？",
@@ -34,6 +38,22 @@ const faqs = [
 ];
 
 const sources = [
+  {
+    "label": "気象庁「気象証明・鑑定について」よくお寄せいただくご質問（2027年1月1日確認）",
+    "url": "https://www.jma.go.jp/jma/kishou/shinsei/shoumei/shoumei-faq.html"
+  },
+  {
+    "label": "気象庁「気象証明・鑑定について」手数料について（2027年1月1日確認）",
+    "url": "https://www.jma.go.jp/jma/kishou/shinsei/shoumei/shoumei4.html"
+  },
+  {
+    "label": "気象庁「雷の観測と統計」（2027年1月1日確認）",
+    "url": "https://www.jma.go.jp/jma/kishou/know/toppuu/thunder1-1.html"
+  },
+  {
+    "label": "国土交通省「建築保全業務共通仕様書 令和5年版」（PDF・2027年1月1日確認）",
+    "url": "https://www.mlit.go.jp/gobuild/content/001707660.pdf"
+  },
   {
     "label": "国土交通省「雷害対策設計施工要領（案）」平成31年3月（PDF）",
     "url": "https://www.mlit.go.jp/tec/it/denki/gijyutukijyun/H3103raigai_sekkeisekou.pdf"
@@ -63,7 +83,7 @@ export default function LightningPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "エアコンの落雷対策" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">エアコンの落雷対策｜雷サージの備えと落雷後の確認</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2027-01-01" label="気象庁・国土交通省の公式資料（その他の資料は2026年12月17日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">落雷でエアコンが故障する主な原因は、雷サージです。雷サージは、雷の影響で電線などに瞬間的に生じる高い電圧や大きな電流のことで、建物に直接落ちなくても、電源線や通信線を伝って基板などを壊すことがあります。</p>
           <p className="text-gray-800 leading-relaxed mt-3">プラグのある機器は、雷が近づく前にコンセントから抜く方法が勧められています。業務用エアコンは電源が端子に直接つながっている機種が多く、抜くことができません。分電盤に避雷器（SPD）を付け、落雷の後に動作を点検する備えが中心になります。</p>
@@ -109,6 +129,17 @@ export default function LightningPage() {
           <p className="text-sm text-gray-700 leading-relaxed mb-3">分離器の組み合わせと、接続する電線を短くすることは、国土交通省の要領にも記載があります。避雷器は被害を減らすための装置で、直撃を含むすべての落雷から機器を守れるものではありません。</p>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">高さ20mを超える建物には、建築基準法により避雷設備の設置が必要です。ただし、避雷針などの設備は建物と人を守るためのもので、エアコンの基板を雷サージから守るには別の対策が必要です。</p>
         </section>
+        <DataTable
+          caption="避雷器（SPD）の点検の内容と周期"
+          head={["点検する箇所", "内容", "周期"]}
+          rows={[
+            ["SPD本体", "変色、損傷の有無と、表示を確かめる", "1年ごと"],
+            ["SPD分離器", "表示を確かめる。表示機能がないものは導通を確かめる", "1年ごと"],
+            ["分電盤の漏電遮断器", "テストボタンで動作を確かめる", "1年ごと"],
+            ["回路の絶縁抵抗", "絶縁抵抗を測り、良否を確かめる", "1年ごと"],
+          ]}
+          note="国土交通省「建築保全業務共通仕様書 令和5年版」表3.2.2（分電盤・開閉器箱・照明制御盤）をもとに要約。国の施設の保全業務で使われる仕様書で、点検は電気工事業者などに依頼します。2027年1月1日確認。"
+        />
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">落雷の後にエアコンが動かないとき</h2>
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed mb-3">
@@ -119,6 +150,23 @@ export default function LightningPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>修理の前に、保険会社へ連絡して必要な写真と書類を確認する</span></li>
           </ul>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">国土交通省の要領は、落雷の影響を受けたときに臨時の点検を行うこと、点検の結果を記録することを求めています。避雷器を付けている場合は、エアコンとあわせて避雷器の状態も点検します。番号の調べ方は<Link href="/guide/error-code/" className="text-[#1E40AF] underline">業務用エアコンのエラーコード</Link>、室外機だけが止まっている場合は<Link href="/guide/outdoor-unit-not-running/" className="text-[#1E40AF] underline">室外機が動かないとき</Link>、依頼先は<Link href="/guide/repair/" className="text-[#1E40AF] underline">修理業者の選び方</Link>、台風への備えは<Link href="/guide/outdoor-unit-typhoon/" className="text-[#1E40AF] underline">室外機の台風対策</Link>に掲載しています。</p>
+        </section>
+
+        <DataTable
+          caption="保険の請求で雷の記録が必要なとき"
+          head={["書類・記録", "気象庁での扱い", "入手先・手数料"]}
+          rows={[
+            ["落雷証明書", "発行していない", "民間の気象会社に、有料で発行しているところがある"],
+            ["雷の観測記録の証明", "気象官署での雷の観測記録を証明する", "最寄りの気象台。証明書1通は用紙5枚まで書面申請5,300円、電子申請5,200円"],
+            ["雷注意報の発表状況の証明", "気象官署が発表した注意報の状況を証明する", "同上"],
+            ["ホームページの観測記録", "気象台と日付を指定して確認できる", "無料で閲覧できる。印刷したもので足りる保険会社もある"],
+          ]}
+          note="気象庁「気象証明・鑑定について」をもとに要約。雷を観測していない日や、雷注意報を発表していない日は証明書を発行できません。証明書の発行は通常2〜3週間程度です。2027年1月1日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">雷の多い季節と地域</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">気象庁の平年値（1991〜2020年）では、1年間に雷を観測した日数は、東北から北陸にかけての日本海沿岸で多く、金沢の45.1日が最多です。夏だけでなく冬にも雷が多いためです。月別では、宇都宮のような内陸部は夏に、金沢のような日本海側は冬に多くなります。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">避雷器の点検時期を決めるときは、内陸部なら夏の前、日本海側なら冬の前も候補になります。金沢と宇都宮の値は、観測が自動化される前の記録から求めた参考値です（気象庁「雷の観測と統計」、2027年1月1日確認）。</p>
         </section>
 
         <Faqs faqs={faqs} />

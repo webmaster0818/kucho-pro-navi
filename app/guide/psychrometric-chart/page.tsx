@@ -41,6 +41,10 @@ const sources = [
   {
     "label": "国立研究開発法人建築研究所 技術情報「第十一章 その他 第五節 湿り空気」Ver.03（PDF）",
     "url": "https://www.kenken.go.jp/becc/documents/house/11-5_210401_v03.pdf"
+  },
+  {
+    "label": "気象庁「過去の気象データ検索」平年値（年・月ごとの値）東京（2027年1月1日確認）",
+    "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
   }
 ];
 
@@ -51,7 +55,7 @@ export default function PsychrometricChartPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "湿り空気線図" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">湿り空気線図（空気線図）の見方｜読み取れる項目と状態の動き</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2027-01-01" label="気象庁の平年値（加湿器メーカー等の資料は2026年12月16日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">湿り空気線図は、1気圧のもとでの湿り空気の性質を1枚に表した図で、空気線図、h-x線図とも呼びます。横軸の乾球温度と縦軸の絶対湿度を基本に、相対湿度の曲線などが重なっています。値が2つ分かれば点の位置が決まり、残りの値を図から読み取れます。</p>
           <p className="text-gray-800 leading-relaxed mt-3">たとえば温度26℃・相対湿度50%の空気は、絶対湿度が約10.5g/kg、露点温度が約14.8℃です（当サイトの計算）。表面が14.8℃より冷たい配管や吹出口では、結露が起こる条件になります。</p>
@@ -94,6 +98,24 @@ export default function PsychrometricChartPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>気化式・水噴霧式の加湿：左上へ動きます。水の蒸発で熱が奪われるため、湿度が上がると同時に温度が下がります。</span></li>
           </ul>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">夏の冷房では、温度を下げる熱（顕熱）に加え、水分を結露させる熱（潜熱）も必要です。上の表で夏の外気と冷房中の室内を比べると、比エンタルピの差は37.4kJ/kgになります。外気の導入が冷房の負荷になるのはこのためです。</p>
+        </section>
+        <DataTable
+          caption="暖房の空気線図の例（東京の1月の外気を22℃・40%にする）"
+          head={["状態", "乾球温度", "相対湿度", "絶対湿度", "比エンタルピ", "線図上の動き"]}
+          rows={[
+            ["1. 外気", "5.4℃", "約50%", "2.8g/kg", "12.4kJ/kg", "出発点"],
+            ["2. 加熱だけで22℃", "22℃", "約17%", "2.8g/kg", "29.2kJ/kg", "右へ水平"],
+            ["3. 2に蒸気で加湿", "22℃", "40%", "6.6g/kg", "38.8kJ/kg", "ほぼ真上"],
+            ["2′. 加熱だけで31.5℃", "31.5℃", "約10%", "2.8g/kg", "38.8kJ/kg", "右へ水平"],
+            ["3′. 2′に水を気化させて加湿", "22℃", "40%", "6.6g/kg", "38.8kJ/kg", "左上（比エンタルピ一定）"],
+          ]}
+          note="外気は気象庁の平年値（1991〜2020年）の東京の1月で、平均気温5.4℃・平均蒸気圧4.5hPaから求めました（平均相対湿度の平年値は51%）。水を気化させる加湿は比エンタルピが変わらないと仮定しています。計算と標準の気圧の仮定は当サイトによります。2027年1月1日確認。"
+        />
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">暖房の線図から分かること</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">暖房では、温度を上げる加熱と、水分を足す加湿の2段階に分けて線を引きます。加熱だけでは絶対湿度が2.8g/kgのまま変わらないため、22℃まで暖めると相対湿度は約17%まで下がります。40%にするには、空気1kg当たり約3.8gの水分が必要です。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">水を気化させる加湿では、蒸発で空気の温度が下がります。この例で22℃に仕上げるには、加湿の前に31.5℃まで暖めておく計算です。どちらの加湿でも外気から仕上がりまでの比エンタルピの差は26.4kJ/kgで、全体として必要な熱量は変わりません。蒸気の加湿では、その一部を加湿器が受け持ちます（当サイトの計算）。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">風量が1,000㎥/hなら、必要な加湿量は安全率を含めずに約4.5kg/hです。機器の方式ごとの違いは<Link href="/guide/humidifier/" className="text-[#1E40AF] underline">空調用の加湿器の種類</Link>をご覧ください。</p>
         </section>
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">外気と還気の混合点を求める</h2>
