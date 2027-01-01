@@ -5,6 +5,9 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { KW_CLASSES, kwNeighbors, type KwClass } from "@/data/kw-classes";
 import { getHpClass } from "@/data/horsepower-classes";
 import { KwClassExtra, KW_EXTRA_FAQS } from "@/components/HpClassExtra";
+import { DataTable } from "@/components/MakerParts";
+
+const MLIT_DESIGN = "https://www.mlit.go.jp/gobuild/content/002049379.pdf";
 
 export default function KwClassArticle({ c }: { c: KwClass }) {
   const { prev, next } = kwNeighbors(c.slug);
@@ -22,7 +25,7 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
       q: `${c.kw}ちょうどの業務用エアコンはありますか？`,
       a: exact
         ? `あります。${c.classModel}が冷房能力${c.classKw}のクラスです。P形の型番は「冷房能力kW×10」の規則なので、${c.classModel}＝${c.classKw}と読み替えられます。`
-        : `${c.kw}ちょうどのクラスはありません。業務用エアコンはP形（冷房能力kW×10）のクラス単位で展開されるため、${c.kw}が必要な場合は能力が下回らない${c.classKw}の${c.classModel}を選ぶのが基本です。`,
+        : c.exactNote ?? `${c.kw}ちょうどのクラスはありません。業務用エアコンはP形（冷房能力kW×10）のクラス単位で展開されるため、${c.kw}が必要な場合は能力が下回らない${c.classKw}の${c.classModel}を選ぶのが基本です。`,
     },
     {
       q: `なぜ「${c.calcHp}」と「${c.classHp}」の2つの数字が出てくるのですか？`,
@@ -32,7 +35,7 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
       ? [
           {
             q: `${c.kw}クラスの適用面積の目安は？`,
-            a: `${c.kw}に対応する機種クラス${c.classHp}（${c.classModel}）の目安は${c.area}です。ただし厨房の有無・窓の向き・天井高・人の多さ・機器の発熱・建物の断熱性で必要能力は変わるため、目安として扱ってください。`,
+            a: `${c.kw}に対応する機種クラス${c.classHp}（${c.classModel}）の目安は${c.area}です。${c.loadItems ? "ただし、必要な能力は窓・照明・人・室内の機器・すきま風・外気などの負荷で変わるため、目安として扱ってください。" : "ただし厨房の有無・窓の向き・天井高・人の多さ・機器の発熱・建物の断熱性で必要能力は変わるため、目安として扱ってください。"}`,
           },
         ]
       : []),
@@ -121,22 +124,24 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
         </section>
 
         <section className="mb-10">
-          <h2 className="text-xl font-bold text-gray-800 mb-4">{c.kw}クラスの適用面積と主な用途</h2>
+          <h2 className="text-xl font-bold text-gray-800 mb-4">{c.kw}クラスの適用面積{c.usage || !c.area ? "と主な用途" : "の目安"}</h2>
           {c.area ? (
             <>
               <div className="bg-gray-50 rounded-xl p-6">
-                <p className="mb-3">
+                <p className={c.usage ? "mb-3" : undefined}>
                   <span className="font-semibold text-[#1E40AF]">適用面積の目安：</span>
                   {c.area}
                   <span className="text-gray-500 text-sm">（機種クラス{c.classHp}・{c.classModel}の目安）</span>
                 </p>
-                <p>
-                  <span className="font-semibold text-[#1E40AF]">主な用途：</span>
-                  {c.usage}
-                </p>
+                {c.usage && (
+                  <p>
+                    <span className="font-semibold text-[#1E40AF]">主な用途：</span>
+                    {c.usage}
+                  </p>
+                )}
               </div>
               <p className="text-gray-600 text-sm mt-4 leading-relaxed">
-                これはダイキン公式の表の一般事務所（算出基準冷房負荷105〜230W/㎡）の目安です。同じ面積でも、以下の条件に当てはまる場合は必要な能力が上がります。
+                これはダイキン公式の表の一般事務所（算出基準冷房負荷105〜230W/㎡）の目安です。{c.loadItems ? "同じ面積でも、窓・照明・人数などの条件によって必要な能力は変わります。" : "同じ面積でも、以下の条件に当てはまる場合は必要な能力が上がります。"}
               </p>
             </>
           ) : (
@@ -146,6 +151,46 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
           )}
         </section>
 
+        {c.loadItems ? (
+          <section className="mb-10">
+            <h2 className="text-xl font-bold text-gray-800 mb-4">必要な能力を決める冷房負荷の8項目</h2>
+            <p className="text-gray-600 text-sm mb-4 leading-relaxed">
+              国土交通省の建築設備設計基準では、空気調和機の能力を決めるために空調の熱負荷を計算します。冷房の計算に入る負荷は次の8項目です。床面積が同じ部屋でも、これらの負荷が違えば必要な能力は変わります。
+            </p>
+            <DataTable
+              head={["負荷の項目", "熱の種類"]}
+              rows={[
+                ["構造体", "顕熱"],
+                ["ガラス面", "顕熱"],
+                ["照明", "顕熱"],
+                ["人体", "潜熱と顕熱"],
+                ["その他の室内負荷", "潜熱と顕熱"],
+                ["すきま風", "潜熱と顕熱"],
+                ["外気", "潜熱と顕熱"],
+                ["ダクト・配管など", "ダクトと配管の表面、空気の漏れ、送風機とポンプの運転、間欠空調による蓄熱"],
+              ]}
+              note="官庁施設の建築設備の設計に使われる基準です。"
+            />
+            <p className="text-gray-600 text-sm leading-relaxed">
+              見積もりを受け取ったら、{c.kw}という能力が床面積からの目安なのか、これらの負荷を計算した結果なのかを施工業者に確認してください。暖房負荷の項目は
+              <Link href="/guide/heat-load/" className="text-[#1E40AF] underline">
+                熱負荷計算とは
+              </Link>
+              、用途別の床面積の目安は
+              <Link href="/guide/horsepower/" className="text-[#1E40AF] underline">
+                馬力選びガイド
+              </Link>
+              にまとめています。
+            </p>
+            <p className="text-xs text-gray-500 mt-3 leading-relaxed">
+              出典：国土交通省「
+              <a href={MLIT_DESIGN} target="_blank" rel="nofollow noopener" className="text-[#1E40AF] underline">
+                建築設備設計基準 令和9年版
+              </a>
+              」第4編第1章第1節・第2節（2027年1月1日確認）
+            </p>
+          </section>
+        ) : (
         <section className="mb-10">
           <h2 className="text-xl font-bold text-gray-800 mb-4">必要な能力が上振れする条件</h2>
           <ul className="space-y-2 text-sm text-gray-700">
@@ -164,6 +209,7 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
             にまとめています。
           </p>
         </section>
+        )}
 
         <KwClassExtra slug={c.slug} />
 
@@ -178,7 +224,7 @@ export default function KwClassArticle({ c }: { c: KwClass }) {
               <p className="font-bold text-[#1E40AF] mb-1">
                 {hp.hp}（{hp.classKw}・{hp.model}）
               </p>
-              <p className="text-sm text-gray-600">適用面積 {hp.area}／{hp.usage}</p>
+              <p className="text-sm text-gray-600">適用面積 {hp.area}{c.loadItems ? "" : `／${hp.usage}`}</p>
             </Link>
           </section>
         )}

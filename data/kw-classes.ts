@@ -24,6 +24,8 @@ export type KwClass = {
   title?: string;      // 検索語に合わせて個別に調整したタイトル
   description?: string;
   answer?: string;     // 冒頭の要点に足す文
+  exactNote?: string;  // 「ちょうどの機種はあるか」の答え（掲載値だけで書く場合）
+  loadItems?: boolean; // 能力が変わる条件を国交省の冷房負荷8項目で示す（2027-01-01）
 };
 
 export const KW_CLASSES: KwClass[] = [
@@ -95,8 +97,10 @@ export const KW_CLASSES: KwClass[] = [
     classModel: "P280形",
     classKw: "28.0kW",
     area: "一般事務所で122〜267㎡",
-    usage: "大型工場・倉庫・ホール",
     hpSlug: "10-bariki",
+    description: "業務用エアコンの25kWは、1馬力≒2.8kWで換算すると約8.9馬力です。実際に選ぶ機種クラスは10馬力（P280形・28.0kW）が目安で、広さの目安は一般事務所で122〜267㎡です。能力を決める冷房負荷の8項目も、国土交通省の基準でご説明します。",
+    exactNote: "P形の並びでは、8馬力のP224形（22.4kW）の次が10馬力のP280形（28.0kW）で、25kWはその間にあたります。25kWが必要な場合は、能力が下回らないP280形が目安です。",
+    loadItems: true,
   },
 ];
 
