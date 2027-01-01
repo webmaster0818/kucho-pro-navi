@@ -5,13 +5,13 @@ import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
   title:
-    "エアコンフロンティアの口コミ・評判は？業務用エアコンの料金・対応エリアを解説【2026年10月】",
+    "エアコンフロンティアの口コミ・評判は？業務用エアコンの料金・対応エリアを解説",
   description:
-    "業務用エアコン専門店「エアコンフロンティア」（運営：アトム冷熱工業）の口コミ・評判をまとめました。実際の利用者の声、料金やリースの仕組み、対応エリア、メリット・デメリット、向いている事業者まで中立的に解説します。",
+    "業務用エアコン専門店「エアコンフロンティア」（運営：アトム冷熱工業）の口コミ・評判をまとめました。リース料の目安（33万円の契約で5年なら月6,666円）、10年延長保証の対象外、キャンセルの条件、対応エリアを公式サイトで確認しています（2027年1月1日）。",
   alternates: { canonical: "/company/aircon-frontier" },
 };
 
-const UPDATED = "2026年12月2日";
+const UPDATED = "2027年1月1日";
 
 const toc = [
   { id: "summary", label: "エアコンフロンティアとは" },
@@ -88,15 +88,19 @@ const faqs = [
   },
   {
     q: "対応エリアはどこまでですか？",
-    a: "公式サイトでは全国（北海道〜沖縄）に対応するとされています。各地域のメーカー認定・提携工事店が施工を担当する体制のため、地域や時期によって対応スピードに差が出る場合があります。",
+    a: "公式サイトの施工対応地域は、北海道から沖縄までの全国で、離島は除かれます（2027年1月1日確認）。各地域のメーカー認定・提携工事店が施工を担当する体制のため、地域や時期によって対応スピードに差が出る場合があります。",
   },
   {
     q: "料金やリースの目安は？",
-    a: "本体価格に設置工事費を含む販売のほか、初期費用を抑えられるリース契約も用意されています。公式サイトでは月額リース料3,100円〜と表示されていますが（2026-10-21確認）、機種・台数・契約条件で変わるため、正式な金額は無料の現地調査・見積もりでご確認ください。",
+    a: "本体価格に設置工事費を含む販売のほか、初期費用を抑えられるリース契約も用意されています。公式サイトの通常リースの例では、物件金額33万円（税込）の場合、5年契約で月6,666円、7年契約で月5,247円です（2027年1月1日確認）。取付工事費には標準の金額を設けておらず、現地の下見のうえで見積もりが出ます。",
   },
   {
     q: "保証はありますか？",
-    a: "メーカー保証に加え、有償の延長保証（最長10年）を選べるとされています。保証範囲や年数は契約内容によって異なるため、見積もり時にご確認ください。",
+    a: "機器のメーカー保証は納入日から1年間です。有償の10年延長保証に入ると、メーカー保証の期間を含めて10年間、メーカー保証の対象となる故障の修理代と出張費が上限額の範囲で保証されます。建物側の配管や配線の不具合、落雷・水漏れ・天災による故障は対象外です（2027年1月1日確認）。",
+  },
+  {
+    q: "注文後にキャンセルや返品はできますか？",
+    a: "公式サイトによると、商品の発送予定の案内が届いた後は、受け取り前でもキャンセルできません。工事も、商品の手配後はキャンセル料がかかります。都合による返品・交換は受け付けておらず、初期不良は商品到着後7日以内に連絡すると交換の対象になります（2027年1月1日確認）。",
   },
   {
     q: "運営会社はどこですか？",
@@ -108,9 +112,9 @@ const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline:
-    "エアコンフロンティアの口コミ・評判は？業務用エアコンの料金・対応エリアを解説【2026年10月】",
+    "エアコンフロンティアの口コミ・評判は？業務用エアコンの料金・対応エリアを解説",
   datePublished: "2026-06-10",
-  dateModified: "2026-12-02",
+  dateModified: "2027-01-01",
   author: { "@type": "Organization", name: "空調プロナビ編集部" },
   publisher: { "@type": "Organization", name: "空調プロナビ" },
 };
@@ -152,7 +156,7 @@ export default function Page() {
           <div className="mt-4 flex items-center gap-3 text-sm text-slate-500">
             <span>空調プロナビ編集部</span>
             <span className="text-slate-300">|</span>
-            <time dateTime="2026-12-02">最終更新：{UPDATED}</time>
+            <time dateTime="2027-01-01">最終更新：{UPDATED}</time>
           </div>
         </header>
 
@@ -193,20 +197,20 @@ export default function Page() {
         {/* 即答 */}
         <div className="max-w-3xl mx-auto px-5 pt-8">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <p className="font-bold text-slate-900 mb-3">エアコンフロンティアとは（2026年12月2日確認）</p>
+            <p className="font-bold text-slate-900 mb-3">エアコンフロンティアとは（2027年1月1日確認）</p>
             <ul className="space-y-3 text-[0.95rem] leading-7 text-slate-700 list-disc pl-5">
               <li>
                 横浜市のアトム冷熱工業株式会社（創業1946年・特定建設業許可 第64687号）が運営する、業務用エアコンの機器販売と取り付け工事の専門サイトです。公式サイトによると2014年に開設されました。
               </li>
               <li>
-                工事は全国に対応し、本体は全国送料無料です（離島・一部地域とメーカーによっては送料がかかります）。リースは月額3,100円からの案内があります。
+                工事は離島を除く全国に対応し、本体は全国送料無料です（離島・一部地域とメーカーによっては送料がかかります）。通常リースは、物件金額33万円（税込）の例で、5年契約なら月6,666円です。
               </li>
               <li>
                 公式サイトは <a href="https://aircon-f.co.jp/" target="_blank" rel="nofollow noopener" className="text-teal-700 underline underline-offset-4">aircon-f.co.jp</a>、電話の受付は平日9:00〜17:30（0120-620-500）です。
               </li>
             </ul>
             <p className="mt-3 text-xs text-slate-400">
-              出典：<a href="https://aircon-f.co.jp/" target="_blank" rel="nofollow noopener" className="underline">エアコンフロンティア公式サイト</a>、<a href="https://aircon-f.co.jp/deals/lease.php" target="_blank" rel="nofollow noopener" className="underline">リースのご案内</a>（2026年12月2日確認）
+              出典：<a href="https://aircon-f.co.jp/" target="_blank" rel="nofollow noopener" className="underline">エアコンフロンティア公式サイト</a>、<a href="https://aircon-f.co.jp/deals/lease.php" target="_blank" rel="nofollow noopener" className="underline">リースのご案内</a>（開設年は2026年12月2日、ほかは2027年1月1日確認）
             </p>
           </div>
         </div>
@@ -272,7 +276,7 @@ export default function Page() {
                     ["運営会社", "アトム冷熱工業株式会社"],
                     ["本社所在地", "神奈川県横浜市中区弁天通2-21 アトム関内ビル4F"],
                     ["サービス開始", "2014年（会社の前身は1946年創業）"],
-                    ["対応エリア", "全国（各地域の認定・提携工事店が施工を担当）"],
+                    ["対応エリア", "全国（離島を除く。各地域の認定・提携工事店が施工を担当）"],
                     ["取扱メーカー", "ダイキン／三菱電機／三菱重工／日立／東芝／パナソニック ほか"],
                     ["保証", "メーカー保証＋有償の延長保証（最長10年）"],
                     ["受付時間", "平日 9:00〜17:30（電話：0120-620-500）"],
@@ -421,13 +425,63 @@ export default function Page() {
             <p className="leading-8 text-slate-700">
               業務用エアコンは、機種の馬力（能力）・台数・設置場所・既存機の撤去有無などで費用が大きく変わります。エアコンフロンティアでは、本体＋工事をまとめて購入する方法と、初期費用を抑えられる
               <strong className="font-semibold">リース契約</strong>
-              の両方が選べます。公式サイトのリース案内では「月額リース料3,100円〜」と表示されていますが、これはあくまで条件次第の下限の目安です（出典：<a href="https://aircon-f.co.jp/deals/lease.php" target="_blank" rel="nofollow noopener" className="underline">エアコンフロンティア公式「業務用エアコンをリースで！」</a>、2026-10-21確認）。
+              の両方が選べます。取付工事費は現場の状況で変わるため標準の金額は設けられておらず、下見のうえで見積もりが出ます。現場の図面や状況を伝えると、概算の工事費を教えてもらえます。
+            </p>
+            <h3 className="mt-7 mb-3 text-lg font-bold text-slate-900">リース料の目安</h3>
+            <p className="leading-8 text-slate-700">
+              公式サイトに載っている通常リースの例（リース会社A社・物件金額33万円・税込）では、月額は次のとおりです。物件金額には、機器代と工事代を含めることができます。
+            </p>
+            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200">
+              <table className="w-full text-[0.95rem]">
+                <thead>
+                  <tr className="bg-slate-50 text-slate-600">
+                    <th className="text-left font-semibold px-4 py-3">契約期間</th>
+                    <th className="text-right font-semibold px-4 py-3">月額</th>
+                    <th className="text-right font-semibold px-4 py-3">支払総額</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["4年", 48, 8052],
+                    ["5年", 60, 6666],
+                    ["6年", 72, 5808],
+                    ["7年", 84, 5247],
+                    ["8年", 96, 4851],
+                  ].map(([y, m, yen]) => (
+                    <tr key={String(y)} className="border-t border-slate-100">
+                      <td className="text-slate-700 px-4 py-3">{y}</td>
+                      <td className="text-right text-slate-700 px-4 py-3 tabular-nums">{Number(yen).toLocaleString("ja-JP")}円</td>
+                      <td className="text-right text-slate-700 px-4 py-3 tabular-nums">{(Number(yen) * Number(m)).toLocaleString("ja-JP")}円</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 leading-8 text-slate-700">
+              支払総額は、当サイトが月額に契約月数を掛けて計算した金額です。期間が長いほど月額は下がりますが、総額は増えます。公式サイトも、リースは一括購入より総額が割高になると説明しています。
+            </p>
+            <ul className="mt-4 space-y-2 list-disc pl-5 leading-8 text-slate-700">
+              <li>修理保証付きリースは月額が高くなります。同じ33万円の例では、5年契約で月7,194円です。</li>
+              <li>原則として途中解約はできません。やむを得ず解約する場合は、残りのリース料に相当する違約金と、機器の返却費用がかかります。</li>
+              <li>契約前に審査があり、0〜5日程度かかります。</li>
+              <li>満了後も使い続ける場合は、1年ごとの再リースになり、料金は年間リース料の10分の1です。修理保証は付きません。</li>
+            </ul>
+            <h3 className="mt-7 mb-3 text-lg font-bold text-slate-900">保証とキャンセルの条件</h3>
+            <ul className="space-y-2 list-disc pl-5 leading-8 text-slate-700">
+              <li>機器のメーカー保証は、納入日から1年間です。</li>
+              <li>有償の10年延長保証は、メーカー保証の期間を含めて10年間です。保証料は一括払いで、業態・営業時間・馬力によって決まります。</li>
+              <li>延長保証は、建物側の配管や配線の不具合、落雷・水漏れ・天災による故障、外観の傷や錆などを対象外としています。</li>
+              <li>商品の発送予定の案内が届いた後は、キャンセルできません。工事も、商品の手配後はキャンセル料がかかります。</li>
+              <li>都合による返品・交換はできません。初期不良は、商品到着後7日以内に連絡します。</li>
+            </ul>
+            <p className="mt-3 text-xs text-slate-400">
+              出典：エアコンフロンティア公式サイト「<a href="https://aircon-f.co.jp/deals/lease.php" target="_blank" rel="nofollow noopener" className="underline">業務用エアコンのリース</a>」「<a href="https://aircon-f.co.jp/deals/warranty.php" target="_blank" rel="nofollow noopener" className="underline">10年延長保証サービス</a>」「<a href="https://aircon-f.co.jp/guide/after_service.php" target="_blank" rel="nofollow noopener" className="underline">アフターサービス</a>」「<a href="https://aircon-f.co.jp/guide.php" target="_blank" rel="nofollow noopener" className="underline">ご利用ガイド</a>」「<a href="https://aircon-f.co.jp/weblog/faq/construction/100" target="_blank" rel="nofollow noopener" className="underline">工事費用についてのよくある質問</a>」（2027年1月1日確認）
             </p>
             <p className="mt-4 leading-8 text-slate-700">
               正確な金額は、無料の現地調査と見積もりでご確認ください。複数業者から相見積もりを取り、本体価格・工事費・保証年数・アフター対応を同じ条件で比較することをおすすめします。
             </p>
             <p className="mt-3 text-xs text-slate-400">
-              ※月額の目安は公式サイトの表示に基づきます。最新の料金・リース条件は公式の見積もりでご確認ください。
+              ※リースの料率と月額は、リース会社・物件金額・期間によって異なります。最新の料金・リース条件は公式の見積もりでご確認ください。
             </p>
           </section>
 

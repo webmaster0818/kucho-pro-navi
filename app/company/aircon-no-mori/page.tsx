@@ -5,7 +5,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
   title:
-    "エアコンの森の口コミ・評判は？運営会社・料金・対応エリアを公式情報で確認【2026年10月】",
+    "エアコンの森の口コミ・評判は？運営会社・料金・対応エリアを公式情報で確認",
   description:
     "エアコン通販「エアコンの森」（運営：株式会社サンゲート・東京都千代田区）の評判の確かめ方と、公式サイトに書かれている取付工事費・送料・対応エリア・支払い方法・延長保証・問い合わせ方法・注意点をまとめました（2026年10月20日確認）。",
   alternates: { canonical: "/company/aircon-no-mori" },
