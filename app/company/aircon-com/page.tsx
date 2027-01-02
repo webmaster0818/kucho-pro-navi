@@ -5,7 +5,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
   title:
-    "エアコンコムとは？業務用エアコンの販売・取付工事・リース・対応エリアを解説【2026年10月】",
+    "エアコンコムとは？業務用エアコンの販売・取付工事・リース・対応エリアを解説",
   description:
     "業務用エアコン専門通販「エアコンコム」（運営：株式会社エアリズム）の特徴・料金の仕組み・対応エリアをまとめました。全国の取付工事、リース、選ぶ際の一般的な注意点まで中立的に解説します。",
   alternates: { canonical: "/company/aircon-com" },

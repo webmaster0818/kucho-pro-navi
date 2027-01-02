@@ -5,7 +5,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
   title:
-    "空調エキスパートの口コミ・評判は？業務用エアコンの料金・対応エリアを解説【2026年10月】",
+    "空調エキスパートの口コミ・評判は？業務用エアコンの料金・対応エリアを解説",
   description:
     "業務用エアコン専門サイト「空調エキスパート」の口コミの確認状況、運営移管の経緯（テクノ菱和→アトム冷熱工業）、対応エリア、リースの仕組み、メリット・デメリットを中立的に解説します。",
   alternates: { canonical: "/company/kucho-expert" },
@@ -52,7 +52,7 @@ const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline:
-    "空調エキスパートの口コミ・評判は？業務用エアコンの料金・対応エリアを解説【2026年10月】",
+    "空調エキスパートの口コミ・評判は？業務用エアコンの料金・対応エリアを解説",
   datePublished: "2026-06-10",
   dateModified: "2026-10-23",
   author: { "@type": "Organization", name: "空調プロナビ編集部" },
