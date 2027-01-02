@@ -37,6 +37,7 @@ const sources = [
   { label: "ダイキン工業 セントラル空調・産業用プロセス冷却「用語集」", url: "https://www.ac.daikin.co.jp/central/feature/dictionary" },
   { label: "厚生労働省「建築物環境衛生管理基準について」", url: "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei10/" },
   { label: "厚生労働省「建築物における維持管理マニュアル」冷却塔及び冷却水の維持管理方法（PDF）", url: "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03b_0007.pdf" },
+  { label: "厚生労働省「レジオネラ症を予防するために必要な措置に関する技術上の指針」（PDF・2027年1月2日確認）", url: "https://www.mhlw.go.jp/content/11130500/001401928.pdf" },
   { label: "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/001967513.pdf" },
   { label: "国土交通省「建築設備設計基準」（PDF）", url: "https://www.mlit.go.jp/gobuild/content/002049379.pdf" },
   { label: "ダイキン工業「セントラル空調とは？」", url: "https://www.ac.daikin.co.jp/central/feature/about" },
@@ -50,7 +51,7 @@ export default function CoolingTowerPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "冷却塔" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">冷却塔（クーリングタワー）とは｜仕組みと点検・清掃の基準</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2027-01-02" label="厚生労働省の基準・指針・マニュアル（ほかの資料は2026年12月15日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">冷却塔は、空気と水を直接触れさせて水を冷やす装置で、クーリングタワーとも呼びます。冷凍機の凝縮器から熱を受け取った冷却水を冷やし、熱を大気中に放出して、水を循環して使えるようにします（ダイキン工業の用語集）。</p>
           <p className="text-gray-800 leading-relaxed mt-3">特定建築物では、冷却塔と冷却水の汚れの点検を使用開始時と使用期間中の1か月以内ごとに1回、冷却塔と冷却水の水管の清掃を1年以内ごとに1回行うことが求められます（厚生労働省）。</p>
@@ -100,6 +101,26 @@ export default function CoolingTowerPage() {
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>外気との熱交換に支障のない周囲の空間を確保し、必要に応じて騒音・振動、凍結を防ぐ措置をとります（国土交通省 建築設備設計基準）。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>据付けの際は、ショートサーキット（吹き出した空気の吸い込み）、障害物、水滴の飛散、騒音等の影響がないことを確認します（国土交通省 標準仕様書）。</span></li>
           </ul>
+        </section>
+
+        <DataTable
+          caption="クーリングタワーの年間の管理の流れ（厚生労働省のマニュアル）"
+          head={["時期", "行うこと"]}
+          rows={[
+            ["使用開始時", "化学的洗浄を行う。休止後に再開するときは、再開の前に殺菌などの処理をする"],
+            ["使用期間中", "冷却水の殺菌剤処理と、洗浄殺菌の効果を持続させる水処理を行う。毎月1回程度の物理的な洗浄と定期点検、レジオネラ属菌の検査を行う"],
+            ["使用終了時", "化学的洗浄を行う"],
+            ["菌の検出時", "レジオネラ属菌が100CFU/100mL以上検出された場合は、直ちに洗浄し、検出限界以下（10CFU/100mL未満）になったことを確認する"],
+            ["緊急時", "レジオネラ症患者の集団発生が確認・推定された場合は、検水を保存したうえで、直ちに化学的洗浄を行う"],
+          ]}
+          note="厚生労働省「建築物における維持管理マニュアル」の「冷却水系の維持管理」から当サイトが要約しました。薬剤の種類や濃度は冷却水系の材質と汚れの状況で異なります。2027年1月2日確認。"
+        />
+
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">清掃の手順と管理シートに残す項目</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">物理的な清掃では、冷却水の循環を止めて下部水槽の水を抜き、内部の汚れをデッキブラシなどで洗い流します。充塡材の汚れは高圧ジェット洗浄で落とし、水槽にたまった汚れは冷却水系に混入しないよう排水口から出します。すすいだ後に清水を張って運転を再開します。作業では保護マスク、保護メガネ、ゴム手袋などを着用します（厚生労働省のマニュアル）。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">同マニュアルの管理シートの例では、設置位置、型式（丸形・角形）、冷却能力、保有水量、設置年に加え、最も近い外気取入口・居室の窓・人が歩く場所までの距離、薬注の有無と方法、管理責任者を記録します。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">レジオネラ症の予防に関する厚生労働省の技術上の指針（平成15年告示第264号）は、冷却塔を設置する際、エアロゾル（細かい水滴）の放散量が少ない構造のものを採用し、風向きなどを考慮して外気取入口・居室の窓・人が活動する場所から十分な距離を置くことなどを求めています。維持管理では、1年に1回以上の清掃と完全換水を挙げています。</p>
         </section>
 
         <section className="mb-8">

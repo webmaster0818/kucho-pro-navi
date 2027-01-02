@@ -6,7 +6,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { DataTable, Faqs, Sources, UpdatedNote } from "@/components/MakerParts";
 
 const CHECKED = "2026-12-15";
-const SRC_LABEL = "厚生労働省の公式ページ・研修資料";
+const SRC_LABEL = "厚生労働省の公式ページ・研修資料、気象庁の平年値";
 
 const MHLW_STD = "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei10/";
 const MHLW_H25 = "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/kenkou/seikatsu-eisei/gijutukensyuukai/dl/h25_01.pdf";
@@ -38,6 +38,8 @@ const faqs = [
 ];
 
 const sources = [
+  { label: "気象庁「過去の気象データ検索」平年値（年・月ごとの値）東京（2027年1月2日確認）", url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662" },
+  { label: "厚生労働省「令和８年度冬季 急性呼吸器感染症（ARI）総合対策に関するQ&A」（2027年1月2日確認）", url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/infulenza/QA2026.html" },
   { label: "厚生労働省「建築物環境衛生管理基準について」", url: MHLW_STD },
   { label: "厚生労働省 平成25年度生活衛生関係技術担当者研修会 資料「建築物衛生の動向と課題」（鍵直樹・PDF）", url: MHLW_H25 },
   { label: "厚生労働省掲載 国立保健医療科学院「建築物衛生の動向と課題」（林基哉・PDF）", url: MHLW_NIPH },
@@ -50,7 +52,7 @@ export default function DryAirPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "エアコン暖房の乾燥対策" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">エアコン暖房の乾燥対策（事務所・店舗）｜湿度の基準と乾燥する原因</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2027-01-02" label="厚生労働省の公式ページ・気象庁の平年値（研修資料は2026年12月15日）" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">事務所や店舗の湿度の目安は、建築物衛生法の基準である相対湿度40%以上70%以下です（厚生労働省）。冬は湿度がこの基準を下回りやすく、厚生労働省に掲載されている資料では、特定建築物の立入検査で相対湿度の不適率が平成25年に約50%とされています。</p>
           <p className="text-gray-800 leading-relaxed mt-3">乾燥の主な原因は、換気過多と加湿不足と考えられています。加湿装置を設けて基準の範囲に保つことが対策の中心になります。</p>
@@ -67,6 +69,24 @@ export default function DryAirPage() {
           ]}
           note="厚生労働省「建築物環境衛生管理基準について」の「空気調和設備を設けている場合の空気環境の基準」から、温湿度と換気に関わる項目を抜き出しました。ほかに浮遊粉じん・一酸化炭素・ホルムアルデヒドの基準があります。2026年12月15日確認。"
         />
+
+        <DataTable
+          caption="暖房だけを使ったときの相対湿度の計算例（東京の1月の外気）"
+          head={["暖めた後の室温", "相対湿度", "40%との差"]}
+          rows={[
+            ["18℃", "約22%", "約18ポイント不足"],
+            ["20℃", "約19%", "約21ポイント不足"],
+            ["22℃", "約17%", "約23ポイント不足"],
+            ["24℃", "約15%", "約25ポイント不足"],
+          ]}
+          note="外気は気象庁の平年値（1991〜2020年）の東京の1月で、平均気温5.4℃・平均蒸気圧4.5hPa・平均相対湿度51%です。この外気を加湿せずに暖めた場合を、飽和水蒸気圧の近似式（Tetensの式）で当サイトが計算しました。人の呼吸などによる水分は含めていないため、実際の室内の湿度とは異なります。2027年1月2日確認。"
+        />
+
+        <section className="mb-8">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">エアコン暖房で湿度はどれくらい下がるか</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">東京の1月の平均的な外気を加湿せずに22℃まで暖めると、相対湿度は約17%になる計算です。空気に含まれる水分の量は変わらず、温度が上がるほど含むことのできる水分の上限が増えるため、相対湿度だけが下がります。同じ空気でも、設定温度を上げるほど湿度の数字は低くなります。</p>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">建築物衛生法の基準の下限は40%です。厚生労働省の急性呼吸器感染症のQ&amp;A（令和8年度）では、空気が乾燥すると気道粘膜の防御機能が低下するとして、乾燥しやすい室内では加湿器などで湿度50〜60%を保つことも効果的としています。</p>
+        </section>
 
         <DataTable
           caption="冬に湿度が不足する原因（厚生労働省に掲載されている研修資料より）"
