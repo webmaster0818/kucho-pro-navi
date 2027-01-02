@@ -99,7 +99,11 @@ const faqs = [
   },
   {
     q: "既設配管を使えるかどうかは、どうやって判断しますか？",
-    a: "各社とも、配管の種類・耐圧・老朽化の状態によっては再利用できないとしています。配管の太さや長さ、既設機の冷媒も関係するため、業者の現地調査で判断してもらい、見積書に「既設配管利用」か「配管新設」かを明記してもらうと比較しやすくなります。",
+    a: "メーカーの案内では、三菱電機が既設配管の種類や耐圧によって再利用できない場合があるとし、ダイキンは腐食などで老朽化した配管は新設が必要としています。現地調査で業者に確認を依頼し、見積書に「既設配管利用」か「配管新設」かを明記してもらってください。",
+  },
+  {
+    q: "既設配管を使うとき、配管洗浄は必ず必要ですか？",
+    a: "新しい機種の機能によります。国土交通省の公共建築改修工事標準仕様書は、既設配管内の油等の回収機能がないマルチパッケージ形空気調和機を新設する場合と、工事ごとの特記がある場合に、接続する既設配管の洗浄を行うとしています。公共建築の工事の基準のため、民間の建物では、選ぶ機種のメーカーの施工条件を業者にご確認ください。",
   },
 ];
 
@@ -115,7 +119,7 @@ const sources = [
 ];
 
 const sources1217 = [
-  { label: "国土交通省 公共建築改修工事標準仕様書（機械設備工事編）令和7年版（修補版） 第3編 1.2.1 マルチパッケージ形空気調和機", url: "https://www.mlit.go.jp/gobuild/content/001967517.pdf" },
+  { label: "国土交通省 公共建築改修工事標準仕様書（機械設備工事編）令和7年版（修補版） 第2編 2.4.6・2.9.7、第3編 1.2.1・2.1.13（PDF・2027年1月2日確認）", url: "https://www.mlit.go.jp/gobuild/content/001967517.pdf" },
   { label: "環境省「フロン排出抑制法」ポータルサイト 廃棄時回収", url: "https://www.env.go.jp/earth/furon/operator/haiki.html" },
   { label: "日立グローバルライフソリューションズ リニューアルへの対応", url: "https://www.hitachi-gls.co.jp/products/office/outunit/renewal.html" },
 ];
@@ -129,7 +133,7 @@ export default function RenewalModelPage() {
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
           業務用エアコンの更新専用機種と既設配管の再利用｜各社の対応
         </h1>
-        <UpdatedNote checked="2026-12-17" label="国土交通省・環境省・日立の公式ページ" />
+        <UpdatedNote checked="2027-01-02" label="国土交通省の公式資料" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">
             <strong>既設の冷媒配管は、種類・耐圧・老朽化の状態が新しい機種の条件に合えば、業務用エアコンの入れ替え後も使えます。</strong>天井裏やパイプシャフト内の配管撤去・敷設が不要になり、工期と工事の手間を抑えられます。メーカーの対応は、三菱電機の「リプレースFitマルチ」や三菱重工の「更新専用冷暖フリーマルチR-LXR4」のように入れ替え専用の機種を用意している場合と、ダイキン・日立のように通常の機種で既設配管の再利用に対応している場合の2通りです。
@@ -181,6 +185,20 @@ export default function RenewalModelPage() {
           ))}
         </div>
 
+        <DataTable
+          caption="既設配管を使うときの配管洗浄と試験（公共建築の改修工事の基準）"
+          head={["項目", "国の標準仕様書の内容"]}
+          rows={[
+            ["配管洗浄を行う場合", "工事ごとの特記がある場合と、既設配管内の油等の回収機能がない機種を新設する場合"],
+            ["既存の冷媒", "既設配管を再利用する場合、既存冷媒の種別は工事ごとの特記による"],
+            ["冷媒配管の接合", "原則としてろう付け。配管内に不活性ガスを通しながら行うなど、酸化を防ぐ措置をとる"],
+            ["新設した配管の試験", "既設配管と接続する前に行う"],
+            ["既設配管を含む部分の試験", "試験の方法と圧力は工事ごとの特記による"],
+            ["配管完了後の手順", "気密試験と真空脱気のあとに、冷媒を充塡する"],
+          ]}
+          note="国土交通省「公共建築改修工事標準仕様書（機械設備工事編）令和7年版（修補版）」第2編2.4.6・2.9.7、第3編1.2.1・2.1.13を要約。マルチパッケージ形空気調和機などを対象にした公共建築の工事の基準で、民間の工事に義務づけるものではありません。2027年1月2日確認。"
+        />
+
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">見積もりの前に確認したいこと</h2>
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
@@ -200,14 +218,14 @@ export default function RenewalModelPage() {
             <Link href="/guide/fron-law/" className="text-[#1E40AF] underline">フロン排出抑制法のガイド</Link>
             、高圧受電の建物で入れ替えるときの高調波の手続きは
             <Link href="/guide/harmonics/" className="text-[#1E40AF] underline">高調波対策とは</Link>
-            にまとめています。メーカーは本体価格を公表していないため、費用は業者の見積もりで確認してください。
+            にまとめています。
           </p>
         </section>
 
         <Faqs faqs={faqs} />
 
         <Sources sources={sources1217} checked="2026-12-17" label="公的機関・メーカー公式ページ" />
-        <Sources sources={sources} />
+        <Sources sources={sources} checked="2026-11-01" label="各メーカーの公式ページ" />
       </main>
       <SiteFooter />
     </>

@@ -21,7 +21,11 @@ const faqs = [
   },
   {
     "q": "シロッコファンが逆回転すると、風の向きは逆になりますか？",
-    "a": "三菱電機の基礎知識では、多翼ファンなどの遠心形は逆回転でも風の流れは同じとされています。プロペラファンは逆回転で風の流れが逆になります。シロッコファンは風の向きだけでは逆回転に気づきにくいため、風量の不足が続く場合は施工業者に点検をご依頼ください。"
+    "a": "三菱電機の基礎知識では、多翼ファンなどの遠心形は逆回転でも風の流れは同じとされています。プロペラファンは逆回転で風の流れが逆になります。国土交通省の建築保全業務共通仕様書は、送風機の点検項目に、電動機の回転方向が正しいことの確認（1年ごと）を挙げています。"
+  },
+  {
+    "q": "送風機のVベルトは、どのくらいの間隔で点検しますか？",
+    "a": "国土交通省の建築保全業務共通仕様書（令和5年版）は、送風機のVベルトの緩み・摩耗・損傷等の有無を6か月ごとに点検するとしています。ベルトを使わない電動機直動形は、この項目の対象外です。"
   },
   {
     "q": "ストレートシロッコファンとは何ですか？",
@@ -43,12 +47,16 @@ const sources = [
     "url": "https://www.mitsubishielectric.co.jp/ldm/industrialfan/airconditioning/st/"
   },
   {
-    "label": "文部科学省「学校施設の換気設備に関する調査研究報告書」第2章（ファンの種類）",
+    "label": "文部科学省「学校施設の換気設備に関する調査研究報告書」第2章（ファンの種類・2027年1月2日確認）",
     "url": "https://www.mext.go.jp/a_menu/shisetu/shuppan/04062201/013.htm"
   },
   {
     "label": "国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」（PDF）",
     "url": "https://www.mlit.go.jp/gobuild/content/001967513.pdf"
+  },
+  {
+    "label": "国土交通省「建築保全業務共通仕様書 令和5年版」表4.4.8 送風機（PDF・2027年1月2日確認）",
+    "url": "https://www.mlit.go.jp/gobuild/content/001707660.pdf"
   }
 ];
 
@@ -59,7 +67,7 @@ export default function SiroccoFanPage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         <Breadcrumb items={[{ label: "ガイド" }, { label: "シロッコファン" }]} />
         <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">シロッコファン（多翼送風機）とは｜仕組みと他のファンとの違い</h1>
-        <UpdatedNote checked={CHECKED} label={SRC_LABEL} />
+        <UpdatedNote checked="2027-01-02" label="国土交通省・文部科学省の公式資料" />
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <p className="text-gray-800 leading-relaxed">シロッコファンは、円筒状に並んだ多数の羽根を回し、遠心力で空気を送るファンです。多翼ファン、多翼送風機とも呼びます。小形でも圧力（静圧）を取れるため、天井裏などの狭い場所でダクトにつないで排気する用途に使われます。</p>
           <p className="text-gray-800 leading-relaxed mt-3">プロペラファンとの大きな違いは、風の向きと圧力です。プロペラファンは軸に沿って風を送り、多くの風量を得られますが、圧力は低めです。シロッコファンは軸と直角の方向へ風を送り、風量は少なめでも圧力が高いファンです（三菱電機）。</p>
@@ -87,7 +95,7 @@ export default function SiroccoFanPage() {
           <ul className="space-y-2 text-sm text-gray-700 leading-relaxed mb-3">
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>大きな静圧を取れるため、ダクトに接続する場合や、外部の風の影響を受ける場所でも給気・排気ができます。</span></li>
             <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>小形で風量と圧力を必要とする場所に使えます。</span></li>
-            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>騒音が大きく、価格は比較的高いとされています。静かさが必要な部屋では、箱形の外装に収めた消音ボックス付送風機が選択肢になります。</span></li>
+            <li className="flex items-start gap-2"><span className="text-[#1E40AF] mt-0.5">•</span><span>騒音が大きく、価格は比較的高いとされています。</span></li>
           </ul>
           <p className="text-sm text-gray-700 leading-relaxed mb-3">1つ目と3つ目の性質は文部科学省の報告書、2つ目は三菱電機の資料によります。</p>
         </section>
@@ -104,6 +112,19 @@ export default function SiroccoFanPage() {
             ["消音ボックス付送風機", "外装は厚さ0.8mm以上の鋼板。内側にグラスウール吸音ボード（40K・厚さ25mm）又は同等以上の材料を貼る"],
           ]}
           note="国土交通省「公共建築工事標準仕様書（機械設備工事編）令和7年版（修補版）」第3編1.11.1・1.11.3・2.1.18.1による。公共建築の工事に適用される仕様で、一般の換気扇の基準ではありません。2026年12月16日確認。"
+        />
+        <DataTable
+          caption="送風機の点検項目と周期（国の保全業務の仕様書）"
+          head={["点検する部分", "標準的な周期", "主な点検内容"]}
+          rows={[
+            ["Vベルト・Vプーリ", "6か月ごと", "電動機直動形を除く。ベルトの緩み・摩耗・損傷、プーリの摩耗・損傷と芯だしの良否"],
+            ["軸受", "6か月ごと", "発熱、異常音、異常振動"],
+            ["電動機", "6か月ごと", "発熱の異常（外部から調べられる場合）、絶縁抵抗、運転電流が定格値以下であること"],
+            ["電動機の回転方向", "1年ごと", "回転方向が正しいこと"],
+            ["羽根車", "1年ごと", "汚れ・変形・腐食、ボルトの緩み、ケーシング等に接触していないこと"],
+            ["天井吊りの金具", "6か月ごと", "脱落防止・吊り支持等の金具の緩みと腐食"],
+          ]}
+          note="国土交通省「建築保全業務共通仕様書 令和5年版」表4.4.8「送風機」の周期Ⅰ（標準的な点検周期）から主な項目を要約。シロッコファンに限らない送風機全般の項目で、国の建築物の保全業務に使われる仕様書です。2027年1月2日確認。"
         />
         <section className="mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-3">更新や修理を依頼するときに伝えること</h2>
